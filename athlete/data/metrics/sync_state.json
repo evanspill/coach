@@ -1,14 +1,14 @@
 {
-  "last_sync": "2026-11-28",
+  "last_sync": "2026-11-29",
   "last_report": {
     "window": [
       "2026-11-25",
-      "2026-11-28"
+      "2026-11-29"
     ],
     "counts": {
-      "whoop_daily": 3,
+      "whoop_daily": 74,
       "nutrition_daily": 0,
-      "whoop_backup_days": 0,
+      "whoop_backup_days": 7,
       "weigh_ins": 0,
       "sessions": 3
     },

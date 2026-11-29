@@ -1,7 +1,26 @@
 {
   "date": "2026-11-29",
   "status": "planned",
-  "readiness": null,
+  "readiness": {
+    "date": "2026-11-29",
+    "state": "green",
+    "reasons": [
+      "recovery under 67 with HRV trend in band"
+    ],
+    "recovery_score": null,
+    "hrv": {
+      "mean7_ln": null,
+      "baseline_ln": null,
+      "lower_band": null,
+      "upper_band": null,
+      "below_days": 0
+    },
+    "rhr_delta": null,
+    "joints": {},
+    "joint_flags": [],
+    "sustained_red": false,
+    "data_missing": []
+  },
   "weather": null,
   "planned_session_id": "2026-11-29-recovery",
   "planned_session": {
@@ -231,16 +250,263 @@
     "recovery_note": "",
     "shoe": null
   },
-  "session": null,
-  "changes": [],
-  "recovery_prescription": [],
-  "nutrition": null,
-  "fueling_cue": "",
+  "session": {
+    "id": "2026-11-29-recovery",
+    "date": "2026-11-29",
+    "start_time": "09:30",
+    "type": "recovery",
+    "title": "Recovery: Z1 walk + mobility",
+    "intent": "Promote recovery; nothing hard.",
+    "location": "home",
+    "route": "neighbourhood walk",
+    "expected_minutes": 50,
+    "key": false,
+    "carb_tier": "low",
+    "blocks": [
+      {
+        "kind": "run",
+        "title": "Zone 1 walk",
+        "items": [],
+        "run": [
+          {
+            "label": "Z1 walk",
+            "zone": "Z1",
+            "duration_min": 35.0,
+            "distance_mi": null,
+            "reps": 1,
+            "recovery_min": null,
+            "modality": "walk",
+            "terrain": "flat",
+            "pace_s_per_mi": [
+              883,
+              992
+            ],
+            "hr_bpm": [
+              109,
+              137
+            ]
+          }
+        ],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "mobility",
+        "title": "Mobility + PT routine (back, neck, shoulders)",
+        "items": [
+          {
+            "exercise_id": "foam_roll",
+            "sets": 1,
+            "reps": null,
+            "reps_max": null,
+            "duration_s": 300,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          },
+          {
+            "exercise_id": "hip_90_90",
+            "sets": 1,
+            "reps": 8,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": true,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          },
+          {
+            "exercise_id": "lower_trunk_rotation",
+            "sets": 1,
+            "reps": 10,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          },
+          {
+            "exercise_id": "thread_the_needle",
+            "sets": 1,
+            "reps": 8,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": true,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          },
+          {
+            "exercise_id": "childs_pose_traction",
+            "sets": 1,
+            "reps": 5,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": "5 slow breaths per rep",
+            "ramp": []
+          },
+          {
+            "exercise_id": "chin_tuck_fly",
+            "sets": 1,
+            "reps": 10,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          },
+          {
+            "exercise_id": "prone_t",
+            "sets": 1,
+            "reps": 10,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          },
+          {
+            "exercise_id": "oa_nod",
+            "sets": 1,
+            "reps": 10,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          },
+          {
+            "exercise_id": "thoracic_open_book",
+            "sets": 1,
+            "reps": 8,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": true,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      }
+    ],
+    "tests": [],
+    "recovery_note": "",
+    "shoe": null
+  },
+  "changes": [
+    {
+      "what": "None: recovery day as planned",
+      "why": "Green readiness; Z1 walk + PT mobility unchanged",
+      "kind": "small"
+    }
+  ],
+  "recovery_prescription": [
+    "'Evening mobility (coach)' in Hevy (~10 min; hips + T-spine; Venom heat first if the back is tight) + magnesium tonight",
+    "Bed 10-10:30 pm"
+  ],
+  "nutrition": {
+    "date": "2026-11-29",
+    "carb_tier": "low",
+    "kcal": 2330,
+    "protein_g": 180,
+    "fat_g": 72,
+    "carbs_g": 241,
+    "scaled": true,
+    "peri_workout": "Easy day: normal meals, protein at each; magnesium tonight.",
+    "note": "carbs scaled down proportionally: weekly target is tight; weekly target (chat: MacroFactor maintenance, 209 g protein / 94 g fat / 288 g carbs per day (2834 kcal))"
+  },
+  "fueling_cue": "Easy day: normal meals, protein at each; magnesium tonight.",
   "gear_alerts": [],
   "pushed": null,
   "handoffs": [],
   "approvals_pending": [],
-  "stale_sources": [],
+  "stale_sources": [
+    "weight: no weigh-in since 2026-11-23"
+  ],
   "generated_by": "claude",
   "notification": ""
 }
