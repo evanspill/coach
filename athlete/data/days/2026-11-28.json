@@ -3,9 +3,9 @@
   "status": "complete",
   "readiness": {
     "date": "2026-11-28",
-    "state": "unknown",
+    "state": "green",
     "reasons": [
-      "Whoop offline, readiness not scored"
+      "recovery >= 67"
     ],
     "recovery_score": null,
     "hrv": {
@@ -19,9 +19,7 @@
     "joints": {},
     "joint_flags": [],
     "sustained_red": false,
-    "data_missing": [
-      "whoop_recovery"
-    ]
+    "data_missing": []
   },
   "weather": null,
   "planned_session_id": "2026-11-28-squat-hyrox",
@@ -1167,8 +1165,8 @@
   },
   "changes": [
     {
-      "what": "None: plan runs as written",
-      "why": "Whoop offline (no recovery since 11-26), readiness not scored; no joint flags",
+      "what": "None: plan ran as written",
+      "why": "Whoop recovery came in after the session: Green; session already done (logged in Hevy), so nothing re-adjusted or re-pushed",
       "kind": "small"
     },
     {
@@ -1204,7 +1202,6 @@
   "handoffs": [],
   "approvals_pending": [],
   "stale_sources": [
-    "whoop: no recovery since 2026-11-26",
     "weight: no weigh-in since 2026-11-23"
   ],
   "generated_by": "claude",

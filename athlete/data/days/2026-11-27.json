@@ -1,7 +1,28 @@
 {
   "date": "2026-11-27",
-  "status": "waiting_for_recovery",
-  "readiness": null,
+  "status": "complete",
+  "readiness": {
+    "date": "2026-11-27",
+    "state": "unknown",
+    "reasons": [
+      "no Whoop recovery for this day (Whoop gap 11-27)"
+    ],
+    "recovery_score": null,
+    "hrv": {
+      "mean7_ln": null,
+      "baseline_ln": null,
+      "lower_band": null,
+      "upper_band": null,
+      "below_days": 0
+    },
+    "rhr_delta": null,
+    "joints": {},
+    "joint_flags": [],
+    "sustained_red": false,
+    "data_missing": [
+      "whoop_recovery"
+    ]
+  },
   "weather": {
     "date": "2026-11-27",
     "temp_f": null,
@@ -358,8 +379,8 @@
   },
   "changes": [
     {
-      "what": "None: long run + Z2 bike as planned",
-      "why": "Readiness pending today's Whoop recovery; no joint flags, no health events",
+      "what": "Long run + Z2 bike missed (athlete, 11-28); no make-up",
+      "why": "one missed session is not a replan; long-run growth restarts from the first-week distance next week",
       "kind": "small"
     }
   ],
