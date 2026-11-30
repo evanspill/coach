@@ -482,6 +482,11 @@
       "what": "None: recovery day as planned",
       "why": "Green readiness; Z1 walk + PT mobility unchanged",
       "kind": "small"
+    },
+    {
+      "what": "Outdoor golf round with friends (athlete, 11-30)",
+      "why": "unusually warm day; counts as the day's light activity plus rotation load",
+      "kind": "small"
     }
   ],
   "recovery_prescription": [
