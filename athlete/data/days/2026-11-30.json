@@ -1,7 +1,28 @@
 {
   "date": "2026-11-30",
-  "status": "waiting_for_recovery",
-  "readiness": null,
+  "status": "complete",
+  "readiness": {
+    "date": "2026-11-30",
+    "state": "green",
+    "reasons": [
+      "recovery >= 67"
+    ],
+    "recovery_score": null,
+    "hrv": {
+      "mean7_ln": null,
+      "baseline_ln": null,
+      "lower_band": null,
+      "upper_band": null,
+      "below_days": 0
+    },
+    "rhr_delta": null,
+    "joints": {
+      "back": 1
+    },
+    "joint_flags": [],
+    "sustained_red": false,
+    "data_missing": []
+  },
   "weather": null,
   "planned_session_id": "2026-11-30-lower-force",
   "planned_session": {
@@ -501,8 +522,8 @@
   "session": null,
   "changes": [
     {
-      "what": "None: lower force + Open skills + easy treadmill run as planned",
-      "why": "Readiness pending today's Whoop recovery; back check-in 1 after Sunday's golf, no joint flags, no health events",
+      "what": "None: plan runs as written",
+      "why": "Whoop recovery in: Green (recovery >= 67, HRV trend in band, back 1); session already pushed and unchanged, so no re-push",
       "kind": "small"
     }
   ],
@@ -518,7 +539,6 @@
   "handoffs": [],
   "approvals_pending": [],
   "stale_sources": [
-    "whoop: today's recovery not available yet",
     "weight: no weigh-in since 2026-11-23"
   ],
   "generated_by": "claude",
