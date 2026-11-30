@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "status": "planned",
+  "status": "waiting_for_recovery",
   "readiness": null,
   "weather": null,
   "planned_session_id": "2026-11-30-lower-force",
@@ -499,15 +499,28 @@
     "shoe": null
   },
   "session": null,
-  "changes": [],
-  "recovery_prescription": [],
+  "changes": [
+    {
+      "what": "None: lower force + Open skills + easy treadmill run as planned",
+      "why": "Readiness pending today's Whoop recovery; back check-in 1 after Sunday's golf, no joint flags, no health events",
+      "kind": "small"
+    }
+  ],
+  "recovery_prescription": [
+    "Normatec boots 20-30 min at the gym after the session",
+    "Evening 10-15 min soft tissue + mobility (hips/hamstrings/calves): foam roller, lacrosse ball, bands, Theragun",
+    "'Evening mobility (coach)' in Hevy (~10 min) + magnesium at night"
+  ],
   "nutrition": null,
-  "fueling_cue": "",
+  "fueling_cue": "Pre: 30-60 g carbs + sodium (LMNT) 60-90 min out; beet juice + matcha; during: 30-60 g carbs/h + sodium (session > 75 min); after: 40 g protein + carbs within 2 h.",
   "gear_alerts": [],
   "pushed": null,
   "handoffs": [],
   "approvals_pending": [],
-  "stale_sources": [],
+  "stale_sources": [
+    "whoop: today's recovery not available yet",
+    "weight: no weigh-in since 2026-11-23"
+  ],
   "generated_by": "claude",
   "notification": ""
 }
