@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-29",
+  "joints": {
+    "back": 1
+  },
+  "sleep_quality": null,
+  "fatigue": null,
+  "stress": null,
+  "soreness": null,
+  "mood": null,
+  "motivation": null,
+  "session_rpe": null,
+  "session_minutes": null,
+  "enjoyment": null,
+  "bar_speed_mps": null,
+  "session_pain": {},
+  "stiffness_up": [],
+  "sleep_note": null,
+  "notes": "No pain or tightness in the back after an outdoor golf round (athlete, Sun evening).",
+  "source": "chat"
+}

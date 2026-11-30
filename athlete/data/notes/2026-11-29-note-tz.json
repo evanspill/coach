@@ -1,0 +1,7 @@
+{
+  "id": "2026-11-29-note-tz",
+  "date": "2026-11-29",
+  "category": "logistics",
+  "text": "Athlete is on US Eastern time; the container clock is UTC. Chats after ~7 pm ET show the next UTC date: check TZ=America/New_York date and pass --date YYYY-MM-DD (ET) to coach commands in evening chats.",
+  "source": "coach"
+}

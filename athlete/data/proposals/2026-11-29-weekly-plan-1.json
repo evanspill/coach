@@ -10,12 +10,17 @@
   "after": null,
   "target": "week_plans/2026-W49",
   "payload": null,
-  "status": "pending",
+  "status": "approved",
   "history": [
     {
       "at": "2026-11-29",
       "status": "pending",
       "note": ""
+    },
+    {
+      "at": "2026-11-29",
+      "status": "approved",
+      "note": "athlete: plan looks good (chat 2026-11-29)"
     }
   ]
 }
