@@ -10,13 +10,13 @@
       "nutrition_daily": 0,
       "whoop_backup_days": 0,
       "weigh_ins": 0,
-      "sessions": 4
+      "sessions": 6
     },
     "stale": [
       "weight: no weigh-in since 2026-11-23"
     ],
     "errors": {},
-    "changed_files": 0,
+    "changed_files": 1,
     "recovery_today": true,
     "whoop_offline": false
   }
