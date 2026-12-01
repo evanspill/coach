@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-01",
   "families": {
     "hinge": {
       "family": "hinge",
@@ -18,6 +18,13 @@
           "session_pain": 0.0,
           "stiffness_up": false,
           "clean": true
+        },
+        {
+          "date": "2026-11-30",
+          "rung": 0,
+          "session_pain": 0.0,
+          "stiffness_up": false,
+          "clean": true
         }
       ],
       "history": [],
@@ -25,7 +32,7 @@
       "eccentric_tempo_until": null,
       "form_check_cleared": null,
       "pending_form_check": null,
-      "last_exposure_date": "2026-11-23",
+      "last_exposure_date": "2026-11-30",
       "last_exposure_clean": true
     },
     "squat": {
@@ -126,6 +133,13 @@
           "session_pain": 0.0,
           "stiffness_up": false,
           "clean": true
+        },
+        {
+          "date": "2026-11-30",
+          "rung": 0,
+          "session_pain": 0.0,
+          "stiffness_up": false,
+          "clean": true
         }
       ],
       "history": [],
@@ -133,7 +147,7 @@
       "eccentric_tempo_until": null,
       "form_check_cleared": null,
       "pending_form_check": null,
-      "last_exposure_date": "2026-11-28",
+      "last_exposure_date": "2026-11-30",
       "last_exposure_clean": true
     },
     "kipping": {

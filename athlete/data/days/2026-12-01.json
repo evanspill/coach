@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "status": "planned",
+  "status": "waiting_for_recovery",
   "readiness": null,
   "weather": null,
   "planned_session_id": "2026-12-01-upper-skill-metcon",
@@ -528,15 +528,28 @@
     "shoe": null
   },
   "session": null,
-  "changes": [],
-  "recovery_prescription": [],
+  "changes": [
+    {
+      "what": "None: upper strength + skill + metcon as planned",
+      "why": "Readiness pending today's Whoop recovery; back 1 at last check-in, no joint flags, no health events; 11-30 hinge and olympic exposures clean",
+      "kind": "small"
+    }
+  ],
+  "recovery_prescription": [
+    "Evening 10-15 min shoulder/T-spine soft tissue + mobility: Venom Shoulder or Theragun, lacrosse ball on pecs/lats, doorway pec stretch",
+    "'Evening mobility (coach)' in Hevy (~10 min) + magnesium at night",
+    "Lights out 10-10:30 pm"
+  ],
   "nutrition": null,
-  "fueling_cue": "",
+  "fueling_cue": "Pre: 30-60 g carbs + sodium (LMNT) 60-90 min out; during: 30-60 g carbs/h + sodium (session ~90 min); after: 40 g protein + carbs within 2 h.",
   "gear_alerts": [],
   "pushed": null,
   "handoffs": [],
   "approvals_pending": [],
-  "stale_sources": [],
+  "stale_sources": [
+    "whoop: today's recovery not available yet",
+    "weight: no weigh-in since 2026-11-23"
+  ],
   "generated_by": "claude",
   "notification": ""
 }
