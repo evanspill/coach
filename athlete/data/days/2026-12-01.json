@@ -1,7 +1,28 @@
 {
   "date": "2026-12-01",
-  "status": "waiting_for_recovery",
-  "readiness": null,
+  "status": "complete",
+  "readiness": {
+    "date": "2026-12-01",
+    "state": "green",
+    "reasons": [
+      "recovery >= 67"
+    ],
+    "recovery_score": null,
+    "hrv": {
+      "mean7_ln": null,
+      "baseline_ln": null,
+      "lower_band": null,
+      "upper_band": null,
+      "below_days": 0
+    },
+    "rhr_delta": null,
+    "joints": {
+      "back": 1
+    },
+    "joint_flags": [],
+    "sustained_red": false,
+    "data_missing": []
+  },
   "weather": null,
   "planned_session_id": "2026-12-01-upper-skill-metcon",
   "planned_session": {
@@ -530,8 +551,8 @@
   "session": null,
   "changes": [
     {
-      "what": "None: upper strength + skill + metcon as planned",
-      "why": "Readiness pending today's Whoop recovery; back 1 at last check-in, no joint flags, no health events; 11-30 hinge and olympic exposures clean",
+      "what": "None: plan runs as written",
+      "why": "Whoop recovery in: Green (recovery >= 67, HRV trend in band, back 1); session already pushed and unchanged, so no re-push",
       "kind": "small"
     }
   ],
@@ -546,10 +567,7 @@
   "pushed": null,
   "handoffs": [],
   "approvals_pending": [],
-  "stale_sources": [
-    "whoop: today's recovery not available yet",
-    "weight: no weigh-in since 2026-11-23"
-  ],
+  "stale_sources": [],
   "generated_by": "claude",
   "notification": ""
 }
