@@ -694,3 +694,11 @@ Each entry: **decision** - why - how to reverse.
       exercise only as a whole word ("rower" doesn't name the row).
     - An exercise prescribed at different reps in one session (a top set plus back-offs) has no single rep target, so
       its sets are never read as misses.
+
+109. **Last-used loads in whole pounds** (athlete report, 2026-11-30: seated leg curl and Smith calf raise showed in
+    Hevy as 145.06 / 70.11 lb). Exercises loaded from the last logged weight (`load_mode: last_used`: machines,
+    stacks, Smith, landmine) were filled as kg rounded to 0.1 with no `load_lb`, so the push fell back to sending
+    that kg and Hevy converted it to fractional pounds; DB/KB last-used loads were rounded in pounds but only the kg
+    was kept. Now every last-used load keeps both: DB/KB from `round_load`, everything else via `loads.logged_lb`
+    (the logged kg back in pounds, to the nearest 0.5 lb, so a 202.5 lb microplate load survives and float noise
+    doesn't), and the note reads in lb. `hevy_kg` then sends the exact conversion of those pounds (DECISIONS 107).

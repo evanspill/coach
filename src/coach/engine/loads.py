@@ -217,6 +217,12 @@ def bodyweight_warmup_reps(reps: int | None) -> int:
     return 2 if reps is None else max(1, min(3, round(reps / 3)))
 
 
+def logged_lb(load_kg: float) -> float:
+    """A logged weight back in the pounds it was entered in (Hevy stores kg; the athlete logs lb), to the nearest
+    0.5 lb so a microplate load such as 202.5 lb survives while float noise (145.06) does not."""
+    return round(kg_to_lb(load_kg) * 2) / 2
+
+
 def last_used(history: list[SessionRecord], exercise_id: str, today: dt.date) -> float | None:
     for s in sorted(history, key=lambda r: r.date, reverse=True):
         if s.date >= today:
