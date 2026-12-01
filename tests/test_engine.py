@@ -367,6 +367,14 @@ def test_hevy_weights_are_exact_pound_conversions():
     assert hevy_kg(50.0, None) == 50.0
 
 
+def test_logged_lb_recovers_entered_pounds():
+    from coach.engine.loads import logged_lb
+
+    assert logged_lb(145 * 0.45359237) == 145.0
+    assert logged_lb(65.8) == 145.0  # kg rounded to 0.1 still maps back to the entered pounds
+    assert logged_lb(202.5 * 0.45359237) == 202.5  # microplate loads survive
+
+
 def _sets_session(day, ex, kg, reps_list, plan_id):
     from coach.models import SessionRecord, SetRecord
 

@@ -180,13 +180,15 @@ def test_bodyweight_and_self_selected_warmups_push_without_a_weight(b1):
 
 
 def test_last_used_loads_round_dumbbells_and_keep_machine_numbers(b1):
+    """Machine loads come back as the whole pounds they were logged in, so Hevy shows 145 lb, not 145.06."""
     from coach.coaching.fill import Filler
+    from coach.integrations.push import hevy_kg
     from coach.models import Session, SessionBlock
 
     ctx, _, _ = b1
     hist = [
         _session(TODAY - dt.timedelta(days=4), 13.3, 12, ex="ytw_raise"),
-        _session(TODAY - dt.timedelta(days=3), 47.5, 12, ex="leg_press"),
+        _session(TODAY - dt.timedelta(days=3), 145 * 0.45359237, 12, ex="leg_press"),
     ]
     f = Filler(ctx.cfg.library, ctx.cfg.equipment.loading, hist, ctx.zones, TODAY)
     s = Session(
@@ -210,7 +212,9 @@ def test_last_used_loads_round_dumbbells_and_keep_machine_numbers(b1):
     f.fill(s)
     db, machine = s.blocks[0].items
     assert db.load_kg and db.load_kg != 13.3 and "last used" in db.load_note
-    assert machine.load_kg == 47.5 and "47.5 kg" in machine.load_note
+    assert db.load_lb is not None and db.load_lb == int(db.load_lb)
+    assert machine.load_lb == 145.0 and machine.load_kg == 65.8 and "145 lb" in machine.load_note
+    assert round(hevy_kg(machine.load_kg, machine.load_lb) / 0.45359237, 6) == 145.0
 
 
 # --- validator -----------------------------------------------------------------------------------------

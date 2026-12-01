@@ -6,6 +6,7 @@ import re
 from coach.engine import loads as L
 from coach.engine.paces import Zones
 from coach.engine.prescribe import rest_for
+from coach.engine.units import lb_to_kg
 from coach.models import Change, Session, SessionRecord
 from coach.models.library import ExerciseLibrary
 from coach.models.plans import RampSet
@@ -268,9 +269,15 @@ class Filler:
                             if ex.implement in {"dumbbell", "kettlebell"}
                             else None
                         )
-                        it.load_kg = lr.load_kg if lr and lr.load_kg else round(last, 1)
+                        if lr and lr.load_kg:
+                            it.load_kg, it.load_lb = lr.load_kg, lr.load_lb
+                        else:
+                            # machines, stacks, bars: the logged weight as the pounds it was entered in, so the
+                            # push sends exact pounds and Hevy shows 145 lb, not 145.06 (DECISIONS 107)
+                            lb = L.logged_lb(last)
+                            it.load_kg, it.load_lb = round(lb_to_kg(lb), 1), lb
                         it.load_note = (
-                            f"start at last used ({lr.note if lr else f'{last:g} kg'}), adjust to {it.rir:g} RIR"
+                            f"start at last used ({lr.note if lr else f'{it.load_lb:g} lb'}), adjust to {it.rir:g} RIR"
                             if it.rir is not None
                             else "last used"
                         )
