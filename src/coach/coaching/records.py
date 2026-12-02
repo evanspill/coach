@@ -70,6 +70,17 @@ def submit(
     if collection == "week_plans":
         ctx = build(store, cfg, today)
         settled = _settled_sessions(store, obj.sessions, today)
+        edited = [
+            s.date
+            for s in obj.sessions
+            if s.date in settled and s.model_dump(mode="json") != settled[s.date].model_dump(mode="json")
+        ]
+        if edited:  # never let an edit vanish silently: the coach must not report a change that wasn't saved
+            actions.append(
+                "kept the stored session of "
+                + ", ".join(map(str, edited))
+                + " (already past or under way): edits to it were not saved; give it a new session id to replace it"
+            )
         obj.sessions = [settled.get(s.date, s) for s in obj.sessions]
         finalize(ctx, [s for s in obj.sessions if s.date not in settled])
         actions.append("filled loads, paces, minutes and carb tiers")

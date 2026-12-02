@@ -708,4 +708,6 @@ Each entry: **decision** - why - how to reverse.
     store wrote them into its record. Now `records.submit` keeps the stored session of every day that is before
     today or not just `planned` (complete, waiting for recovery, paused), as long as the draft keeps that day's
     session id; only the remaining days are filled. A different session for such a day (a missed day turned into
-    rest) is new content and is filled as before. Red-flag stops stay protected by the store (DECISIONS 102).
+    rest) is new content and is filled as before. An edit that keeps a settled day's id is not saved, and `submit`
+    says so in its actions (so the coach never reports a change that didn't happen): replace the session with a new
+    id instead. Red-flag stops stay protected by the store (DECISIONS 102).
