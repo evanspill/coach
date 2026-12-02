@@ -415,3 +415,38 @@ def test_week_submit_reports_a_kept_red_flag_stop(b1):
     ctx.state.put("week_plans", week)
     assert ctx.state.day_record(day).session.type == "rest"
     assert ctx.state.week_plan(plan.week_id).session_on(day).type == "rest"
+
+
+def test_week_revision_keeps_days_already_settled():
+    """Replanning mid-week must not refill the loads of days already past or run (athlete report 2026-12-01:
+    a Tuesday replan rewrote Monday's trap bar prescription from Monday's own log). Days still ahead are
+    refilled as before."""
+    from coach.coaching import records
+    from coach.coaching.skills.plan_week import plan_week
+    from coach.sim.run import sandbox
+    from coach.sim.scenarios import world_at
+
+    with sandbox(keep=False):  # own state: the module-scoped b1 store is changed by the tests above
+        ctx = world_at(dt.date(2026, 11, 29))
+        plan = plan_week(ctx, dt.date(2026, 11, 30))
+        ctx.state.put("week_plans", plan)
+        loaded = [s.date for s in plan.sessions if any(i.load_kg for b in s.blocks for i in b.items)]
+        past, ahead = loaded[0], loaded[-1]
+        today = past + dt.timedelta(days=1)
+        assert ahead > today
+
+        def mark(day, status):
+            rec = ctx.state.day_record(day)
+            item = next(i for b in rec.planned_session.blocks for i in b.items if i.load_kg)
+            item.load_kg, item.load_note = 12.3, "as prescribed"
+            rec.status = status
+            ctx.state.put("day_records", rec)
+            return rec
+
+        done = mark(past, "complete")
+        mark(ahead, "planned")
+        records.submit(ctx.state, ctx.cfg, "week_plans", plan.model_dump(mode="json"), today)
+        kept = ctx.state.day_record(past)
+        assert kept.planned_session == done.planned_session and kept.changes == done.changes
+        refilled = ctx.state.day_record(ahead).planned_session
+        assert all(i.load_kg != 12.3 for b in refilled.blocks for i in b.items)

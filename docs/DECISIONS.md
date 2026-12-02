@@ -702,3 +702,10 @@ Each entry: **decision** - why - how to reverse.
     was kept. Now every last-used load keeps both: DB/KB from `round_load`, everything else via `loads.logged_lb`
     (the logged kg back in pounds, to the nearest 0.5 lb, so a 202.5 lb microplate load survives and float noise
     doesn't), and the note reads in lb. `hevy_kg` then sends the exact conversion of those pounds (DECISIONS 107).
+110. **A week revision leaves settled days alone** (athlete report, 2026-12-01: a Tuesday replan after a missed
+    session rewrote Monday's already-run trap bar prescription, 202.5 -> 230 lb, from Monday's own log). Saving a
+    week refilled every session from today's history, so a day already past or under way got new loads and the
+    store wrote them into its record. Now `records.submit` keeps the stored session of every day that is before
+    today or not just `planned` (complete, waiting for recovery, paused), as long as the draft keeps that day's
+    session id; only the remaining days are filled. A different session for such a day (a missed day turned into
+    rest) is new content and is filled as before. Red-flag stops stay protected by the store (DECISIONS 102).
