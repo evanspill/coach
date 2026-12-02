@@ -1,7 +1,28 @@
 {
   "date": "2026-12-02",
   "status": "planned",
-  "readiness": null,
+  "readiness": {
+    "date": "2026-12-02",
+    "state": "green",
+    "reasons": [
+      "recovery >= 67"
+    ],
+    "recovery_score": null,
+    "hrv": {
+      "mean7_ln": null,
+      "baseline_ln": null,
+      "lower_band": null,
+      "upper_band": null,
+      "below_days": 0
+    },
+    "rhr_delta": null,
+    "joints": {
+      "back": 1
+    },
+    "joint_flags": [],
+    "sustained_red": false,
+    "data_missing": []
+  },
   "weather": null,
   "planned_session_id": "2026-12-02-upper-skill-run",
   "planned_session": {
@@ -536,16 +557,551 @@
     "recovery_note": "",
     "shoe": null
   },
-  "session": null,
+  "session": {
+    "id": "2026-12-02-upper-skill-run",
+    "date": "2026-12-02",
+    "start_time": "09:30",
+    "type": "upper",
+    "title": "Upper strength + skill + metcon + easy treadmill run",
+    "intent": "Tuesday's missed key session moved as one piece (skill fresh, press + pull heavy, short metcon), then the week's second easy 1.2 mi run",
+    "location": "gym",
+    "route": null,
+    "expected_minutes": 105,
+    "key": true,
+    "carb_tier": "moderate",
+    "blocks": [
+      {
+        "kind": "warmup",
+        "title": "Upper prep: easy row, PT shoulder/serratus work, cuff, T-spine, scap pull-ups",
+        "items": [
+          {
+            "exercise_id": "row_erg",
+            "sets": 1,
+            "reps": null,
+            "reps_max": null,
+            "duration_s": 180,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": "Raise: easy and smooth (RPE 3-4), long spine; any erg works",
+            "ramp": []
+          },
+          {
+            "exercise_id": "band_pull_apart",
+            "sets": 1,
+            "reps": 15,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          },
+          {
+            "exercise_id": "scap_push_up",
+            "sets": 1,
+            "reps": 10,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": "serratus push-up (PT): push the floor away",
+            "ramp": []
+          },
+          {
+            "exercise_id": "band_serratus_flexion",
+            "sets": 1,
+            "reps": 8,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": "PT: elbows in, forearms parallel",
+            "ramp": []
+          },
+          {
+            "exercise_id": "cable_external_rotation",
+            "sets": 1,
+            "reps": 12,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "by feel",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": true,
+            "alternating": null,
+            "notes": "light (cuff primer, not a working set)",
+            "ramp": []
+          },
+          {
+            "exercise_id": "thoracic_open_book",
+            "sets": 1,
+            "reps": 6,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": true,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          },
+          {
+            "exercise_id": "pvc_pass_through",
+            "sets": 1,
+            "reps": 10,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": "overhead mobility (the PVC overhead squat screen showed shoulder flexion / T-spine is the limiter): wide grip, ribs down, narrow the grip a little each week",
+            "ramp": []
+          },
+          {
+            "exercise_id": "scap_pull_up",
+            "sets": 1,
+            "reps": 6,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "skill",
+        "title": "Skill primer (10-12 min, fresh, <= 70%)",
+        "items": [
+          {
+            "exercise_id": "hollow_hold",
+            "sets": 4,
+            "reps": 3,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 4.0,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 90,
+            "per_side": false,
+            "alternating": null,
+            "notes": "skill: Kipping pull-up; stop when mechanics degrade",
+            "ramp": []
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "strength",
+        "title": "",
+        "items": [
+          {
+            "exercise_id": "db_bench_press_neutral",
+            "sets": 4,
+            "reps": 5,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 2.0,
+            "load_kg": 34.0,
+            "load_lb": 75.0,
+            "load_note": "75 lb DBs",
+            "tempo": null,
+            "rest_s": 150,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": [
+              {
+                "reps": 5,
+                "load_kg": 15.9,
+                "load_lb": 35.0,
+                "pct": null
+              },
+              {
+                "reps": 3,
+                "load_kg": 22.7,
+                "load_lb": 50.0,
+                "pct": null
+              },
+              {
+                "reps": 1,
+                "load_kg": 29.5,
+                "load_lb": 65.0,
+                "pct": null
+              }
+            ]
+          },
+          {
+            "exercise_id": "strict_pull_up",
+            "sets": 4,
+            "reps": 5,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 2.0,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 150,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": [
+              {
+                "reps": 2,
+                "load_kg": null,
+                "load_lb": null,
+                "pct": null
+              }
+            ]
+          },
+          {
+            "exercise_id": "half_kneeling_landmine_press",
+            "sets": 3,
+            "reps": 8,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 3.0,
+            "load_kg": 18.1,
+            "load_lb": 40.0,
+            "load_note": "40 lb on the sleeve",
+            "tempo": null,
+            "rest_s": 150,
+            "per_side": false,
+            "alternating": null,
+            "notes": "overhead ladder exposure: smooth, ribs down, pain-free range",
+            "ramp": [
+              {
+                "reps": 5,
+                "load_kg": 9.1,
+                "load_lb": 20.0,
+                "pct": null
+              },
+              {
+                "reps": 3,
+                "load_kg": 13.6,
+                "load_lb": 30.0,
+                "pct": null
+              }
+            ]
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "hypertrophy",
+        "title": "",
+        "items": [
+          {
+            "exercise_id": "chest_supported_db_row",
+            "sets": 3,
+            "reps": 10,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 2.0,
+            "load_kg": 11.3,
+            "load_lb": 25.0,
+            "load_note": "25 lb DBs",
+            "tempo": null,
+            "rest_s": 90,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": [
+              {
+                "reps": 5,
+                "load_kg": 6.8,
+                "load_lb": 15.0,
+                "pct": null
+              }
+            ]
+          },
+          {
+            "exercise_id": "lateral_raise_db",
+            "sets": 1,
+            "reps": 15,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 2.0,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "by RIR (2)",
+            "tempo": null,
+            "rest_s": 90,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "conditioning",
+        "title": "Metcon ramp: easy erg building to workout pace, then one light practice round",
+        "items": [
+          {
+            "exercise_id": "bike_erg",
+            "sets": 1,
+            "reps": null,
+            "reps_max": null,
+            "duration_s": 150,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 60,
+            "per_side": false,
+            "alternating": null,
+            "notes": "2 min easy, last 30 s at the pace you'll hold in the workout. Any erg. Then one easy practice round of the workout's movements at light load, rest ~1 min and start.",
+            "ramp": []
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "conditioning",
+        "title": "10-min AMRAP",
+        "items": [],
+        "run": [],
+        "metcon": {
+          "name": "10-min AMRAP",
+          "format": "amrap",
+          "time_cap_min": 10.0,
+          "rounds": null,
+          "movements": [
+            {
+              "exercise_id": "strict_pull_up",
+              "sets": 1,
+              "reps": 5,
+              "reps_max": null,
+              "duration_s": null,
+              "distance_m": null,
+              "calories": null,
+              "rir": null,
+              "load_kg": null,
+              "load_lb": null,
+              "load_note": "bodyweight",
+              "tempo": null,
+              "rest_s": null,
+              "per_side": false,
+              "alternating": null,
+              "notes": null,
+              "ramp": []
+            },
+            {
+              "exercise_id": "db_hang_clean_and_press_low",
+              "sets": 1,
+              "reps": 10,
+              "reps_max": null,
+              "duration_s": null,
+              "distance_m": null,
+              "calories": null,
+              "rir": null,
+              "load_kg": null,
+              "load_lb": null,
+              "load_note": "by feel",
+              "tempo": null,
+              "rest_s": null,
+              "per_side": false,
+              "alternating": null,
+              "notes": null,
+              "ramp": []
+            },
+            {
+              "exercise_id": "ski_erg",
+              "sets": 1,
+              "reps": null,
+              "reps_max": null,
+              "duration_s": null,
+              "distance_m": null,
+              "calories": 12,
+              "rir": null,
+              "load_kg": null,
+              "load_lb": null,
+              "load_note": null,
+              "tempo": null,
+              "rest_s": null,
+              "per_side": false,
+              "alternating": null,
+              "notes": null,
+              "ramp": []
+            }
+          ],
+          "stimulus": "Glycolytic, ~85-90% effort, sustainable pace with short breaks; no grinding",
+          "scaling": "Only movements at or below current rungs/skill levels; scale reps before load",
+          "score_type": "rounds_reps"
+        },
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "run",
+        "title": "Easy treadmill run (Zone 2 by HR)",
+        "items": [],
+        "run": [
+          {
+            "label": "Zone 2 run",
+            "zone": "Z2",
+            "duration_min": null,
+            "distance_mi": 1.2,
+            "reps": 1,
+            "recovery_min": null,
+            "modality": "run",
+            "terrain": "flat",
+            "pace_s_per_mi": [
+              781,
+              864
+            ],
+            "hr_bpm": [
+              137,
+              152
+            ]
+          }
+        ],
+        "metcon": null,
+        "test_id": null,
+        "notes": "Go by Whoop Zone 2 HR (138-152); about 5.0 mph has held Zone 2. Treadmill distance counts."
+      },
+      {
+        "kind": "cooldown",
+        "title": "3-5 min walk",
+        "items": [
+          {
+            "exercise_id": "easy_cooldown",
+            "sets": 1,
+            "reps": null,
+            "reps_max": null,
+            "duration_s": 240,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": "easy walk",
+            "ramp": []
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      }
+    ],
+    "tests": [],
+    "recovery_note": "",
+    "shoe": null
+  },
   "changes": [],
-  "recovery_prescription": [],
+  "recovery_prescription": [
+    "After: Normatec boots 20-30 min at the gym if you have time (key session, ~105 min)",
+    "Evening 10-15 min soft tissue + mobility (T-spine/shoulders/hips): foam roller, lacrosse ball, bands, Theragun",
+    "'Evening mobility (coach)' in Hevy (~10 min) + magnesium at night; lights out 10-10:30 pm"
+  ],
   "nutrition": null,
-  "fueling_cue": "",
+  "fueling_cue": "Pre: 30-60 g carbs + sodium (LMNT) 60-90 min out; beet juice + matcha; during: 30-60 g carbs/h + sodium (session ~105 min); after: 40 g protein + carbs within 2 h.",
   "gear_alerts": [],
   "pushed": null,
   "handoffs": [],
   "approvals_pending": [],
   "stale_sources": [],
   "generated_by": "claude",
-  "notification": ""
+  "notification": "GREEN: recovery strong, HRV in range, back fine.\nToday: Upper strength + skill + metcon + easy treadmill run (~105 min, gym). DB bench 4x5 @ 75s, strict pull-ups 4x5, landmine press 40 lb; 10-min AMRAP; 1.2 mi Zone 2 by HR.\nFuel: pre 30-60 g carbs + LMNT; during 30-60 g carbs/h; after 40 g protein + carbs.\nTonight: Normatec if time; T-spine/shoulder mobility + magnesium; lights out 10-10:30.\nChanged: session as planned. Hinge ladder up one rung (trap bar low handle unlocked, 3 clean exposures); Olympic held until the overhead squat screen passes.\nMonthly science check: no rule changes. Please log RPE x/10 after key sessions."
 }

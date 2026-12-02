@@ -1,0 +1,33 @@
+{
+  "rule_id": "code.missed_reps_load",
+  "rule": "A work set that missed its prescribed reps counts as 0 RIR; the next load comes from the average of that exposure's work sets instead of the top set",
+  "origin": "coach",
+  "evidence_level": "practitioner",
+  "impact": "medium",
+  "verdict": "keep",
+  "summary": "No trial tests this exact rule; it is a conservative estimation heuristic. Reviews find RIR/RPE ratings valid but only moderately correlated with load and velocity, and reps-to-failure prediction degrades under fatigue except in very experienced lifters, so a set that fell short is best read as at or near failure. It errs low (the safe side) and fired for real overshoots on 2026-11-24 (incline press, landmine), so it is cheap and sensible. Re-check if it keeps loads flat for 3+ exposures while logged RIR says sets were easy.",
+  "sources": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38910451/",
+      "kind": "meta_analysis",
+      "direction": "context",
+      "note": "Systematic review (18 studies): RPE/RIR scales moderately correlate with velocity and %1RM; valid but imprecise for load progression"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39837320/",
+      "kind": "meta_analysis",
+      "direction": "supports",
+      "note": "Systematic review: reps-to-failure prediction is accurate when fresh but compromised under fatigue except in very experienced lifters, so estimates late in a session should err low"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38970765/",
+      "kind": "meta_analysis",
+      "direction": "context",
+      "note": "Meta-regression: strength gains similar across a wide RIR range, so a slightly conservative load costs little strength"
+    }
+  ],
+  "value_at_review": "v1",
+  "reviewed": "2026-12-02",
+  "review_after": "2027-12-02",
+  "proposal_id": null
+}
