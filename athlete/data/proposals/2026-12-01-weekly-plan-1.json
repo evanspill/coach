@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-01-weekly-plan-1",
+  "kind": "weekly_plan",
+  "created": "2026-12-01",
+  "created_by": "plan-week",
+  "title": "Week 2026-W49 plan (training)",
+  "what": "see week_plans/2026-W49",
+  "why": "Block 1 week 2. Goal: strict pull-ups 10 -> 12.5. Same skeleton as week 1: hinge + Open skills Monday, upper + skills + short metcon Tuesday, Zone 2 Wednesday (golf league night), bike sprints + upper + kipping Thursday (golf sim), long run + Z2 bike Friday, squat + Hyrox Saturday, recovery Sunday. Running restarts again from ~1 mi: three easy 1.2 mi runs (Mon/Wed/Fri, never back to back), the bike carries the rest of the aerobic work.",
+  "before": null,
+  "after": null,
+  "target": "week_plans/2026-W49",
+  "payload": null,
+  "status": "pending",
+  "history": [
+    {
+      "at": "2026-12-01",
+      "status": "pending",
+      "note": ""
+    }
+  ]
+}

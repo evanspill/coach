@@ -9,11 +9,11 @@
     "date": "2026-12-03",
     "start_time": "09:30",
     "type": "sprint_upper",
-    "title": "Bike sprints + upper aesthetics + kipping ladder",
+    "title": "Bike sprints + kipping ladder + upper accessories + Z2 bike",
     "intent": "Alactic bike sprints, kipping ladder, upper hypertrophy",
     "location": "gym",
     "route": null,
-    "expected_minutes": 65,
+    "expected_minutes": 80,
     "key": false,
     "carb_tier": "high",
     "blocks": [
@@ -242,70 +242,6 @@
         "title": "",
         "items": [
           {
-            "exercise_id": "incline_db_press",
-            "sets": 3,
-            "reps": 10,
-            "reps_max": null,
-            "duration_s": null,
-            "distance_m": null,
-            "calories": null,
-            "rir": 2.0,
-            "load_kg": 22.7,
-            "load_lb": 50.0,
-            "load_note": "50 lb DBs",
-            "tempo": null,
-            "rest_s": 90,
-            "per_side": false,
-            "alternating": null,
-            "notes": null,
-            "ramp": [
-              {
-                "reps": 5,
-                "load_kg": 11.3,
-                "load_lb": 25.0,
-                "pct": null
-              },
-              {
-                "reps": 3,
-                "load_kg": 18.1,
-                "load_lb": 40.0,
-                "pct": null
-              }
-            ]
-          },
-          {
-            "exercise_id": "lat_pulldown",
-            "sets": 3,
-            "reps": 10,
-            "reps_max": null,
-            "duration_s": null,
-            "distance_m": null,
-            "calories": null,
-            "rir": 2.0,
-            "load_kg": null,
-            "load_lb": null,
-            "load_note": "by RIR (2); warm-up ~50% x5, ~75% x3 of your working weight",
-            "tempo": null,
-            "rest_s": 90,
-            "per_side": false,
-            "alternating": null,
-            "notes": null,
-            "ramp": [
-              {
-                "reps": 5,
-                "load_kg": null,
-                "load_lb": null,
-                "pct": 0.5
-              },
-              {
-                "reps": 3,
-                "load_kg": null,
-                "load_lb": null,
-                "pct": 0.75
-              }
-            ]
-          },
-          {
             "exercise_id": "cable_fly",
             "sets": 1,
             "reps": 12,
@@ -316,13 +252,20 @@
             "rir": 2.0,
             "load_kg": null,
             "load_lb": null,
-            "load_note": "by RIR (2)",
+            "load_note": "by RIR (2); warm-up ~60% x5 of your working weight",
             "tempo": null,
             "rest_s": 90,
             "per_side": false,
             "alternating": null,
             "notes": null,
-            "ramp": []
+            "ramp": [
+              {
+                "reps": 5,
+                "load_kg": null,
+                "load_lb": null,
+                "pct": 0.6
+              }
+            ]
           },
           {
             "exercise_id": "rear_delt_fly_machine",
@@ -400,6 +343,31 @@
         "metcon": null,
         "test_id": null,
         "notes": ""
+      },
+      {
+        "kind": "run",
+        "title": "Erg top-up (aerobic volume without impact)",
+        "items": [],
+        "run": [
+          {
+            "label": "Z2 bike (after the upper work)",
+            "zone": "Z2",
+            "duration_min": 25.0,
+            "distance_mi": null,
+            "reps": 1,
+            "recovery_min": null,
+            "modality": "bike",
+            "terrain": "flat",
+            "pace_s_per_mi": null,
+            "hr_bpm": [
+              137,
+              152
+            ]
+          }
+        ],
+        "metcon": null,
+        "test_id": null,
+        "notes": "Gym bike or home; conversational effort."
       },
       {
         "kind": "cooldown",

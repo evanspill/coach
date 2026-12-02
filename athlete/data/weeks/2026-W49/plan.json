@@ -28,10 +28,22 @@
       "planned": "Woodway Curve sprints",
       "actual": "Echo bike sprints",
       "reason": "running restarts from a very low base with a past left groin/hip issue: same alactic stimulus without impact"
+    },
+    {
+      "field": "sessions",
+      "planned": "Tue upper strength + skill + 10-min AMRAP; Wed Zone 2 run + Z2 bike",
+      "actual": "Tue rest (missed); Wed upper strength + skill + 10-min AMRAP + easy 1.2 mi treadmill run (Z2 bike moved to Thu)",
+      "reason": "Tuesday missed (furnace repair at home). The key upper session (pull-up goal) moves whole to Wednesday rather than doubling anything; the run stays Wednesday so runs stay Mon/Wed/Fri, never back to back; the AMRAP stays (second glycolytic dose of the week, ~10 min, not very fatiguing before the golf league)"
+    },
+    {
+      "field": "sessions",
+      "planned": "Thu incline DB press + lat pulldown",
+      "actual": "dropped; Z2 bike 25 min added",
+      "reason": "24 h after Wednesday's heavy press and pull-ups: avoid stacking the same muscles; the Z2 bike moved from Wednesday keeps the aerobic volume"
     }
   ],
   "generated_by": "claude",
-  "approval": "approved",
+  "approval": "pending",
   "rationale": "Block 1 week 2. Goal: strict pull-ups 10 -> 12.5. Same skeleton as week 1: hinge + Open skills Monday, upper + skills + short metcon Tuesday, Zone 2 Wednesday (golf league night), bike sprints + upper + kipping Thursday (golf sim), long run + Z2 bike Friday, squat + Hyrox Saturday, recovery Sunday. Running restarts again from ~1 mi: three easy 1.2 mi runs (Mon/Wed/Fri, never back to back), the bike carries the rest of the aerobic work.",
   "illness_dates": [],
   "travel_dates": [],
