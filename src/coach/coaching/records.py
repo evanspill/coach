@@ -52,6 +52,30 @@ def _settled_sessions(store: Store, sessions: list, today: dt.date) -> dict:
     return out
 
 
+# fields `coach` fills (loads, warm-up ramps, eccentric tempo, paces, HR, minutes, carb tier): a draft that leaves
+# them out or carries older values hasn't edited the session
+_FILLED = {
+    "load_kg",
+    "load_lb",
+    "load_note",
+    "ramp",
+    "tempo",
+    "pace_s_per_mi",
+    "hr_bpm",
+    "expected_minutes",
+    "carb_tier",
+}
+
+
+def _authored(x: Any) -> Any:
+    """A session dump without the code-filled fields: what the coach actually wrote."""
+    if isinstance(x, dict):
+        return {k: _authored(v) for k, v in x.items() if k not in _FILLED}
+    if isinstance(x, list):
+        return [_authored(v) for v in x]
+    return x
+
+
 def submit(
     store: Store, cfg: Config, collection: str, payload, today: dt.date, key: str | None = None
 ) -> dict:
@@ -73,13 +97,15 @@ def submit(
         edited = [
             s.date
             for s in obj.sessions
-            if s.date in settled and s.model_dump(mode="json") != settled[s.date].model_dump(mode="json")
+            if s.date in settled
+            and _authored(s.model_dump(mode="json")) != _authored(settled[s.date].model_dump(mode="json"))
         ]
         if edited:  # never let an edit vanish silently: the coach must not report a change that wasn't saved
             actions.append(
                 "kept the stored session of "
                 + ", ".join(map(str, edited))
-                + " (already past or under way): edits to it were not saved; give it a new session id to replace it"
+                + " (already past or under way): the draft's changes to it were not saved; give it a new session id to"
+                " replace it"
             )
         obj.sessions = [settled.get(s.date, s) for s in obj.sessions]
         finalize(ctx, [s for s in obj.sessions if s.date not in settled])

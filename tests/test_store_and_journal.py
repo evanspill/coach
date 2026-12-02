@@ -458,13 +458,24 @@ def test_week_revision_keeps_days_already_settled():
             kept = ctx.state.day_record(day)
             assert kept.planned_session == before.planned_session and kept.changes == before.changes
         assert 12.3 not in loads(ctx.state.day_record(ahead).planned_session)
-        assert not any("edits to it were not saved" in a for a in res["actions"])
+        assert not any("were not saved" in a for a in res["actions"])
+
+        # a draft without the code-filled numbers (loads, minutes) hasn't edited anything: no warning
+        week = ctx.state.week_plan(plan.week_id)
+        for b in week.session_on(past).blocks:
+            for it in b.items:
+                it.load_kg = it.load_lb = it.load_note = None
+                it.ramp = []
+        week.session_on(past).expected_minutes = 0
+        res = submit(week)
+        assert not any("were not saved" in a for a in res["actions"])
+        assert ctx.state.day_record(past).planned_session == done.planned_session
 
         # an edit that keeps a settled day's id is not saved, and submit says so
         week = ctx.state.week_plan(plan.week_id)
         week.session_on(past).title = "Edited"
         res = submit(week)
-        assert any(str(past) in a and "edits to it were not saved" in a for a in res["actions"])
+        assert any(str(past) in a and "were not saved" in a for a in res["actions"])
         assert ctx.state.day_record(past).current_session().title == done.planned_session.title
 
         # a new session (new id) for a settled day is new content: filled from history as usual
