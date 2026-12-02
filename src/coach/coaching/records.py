@@ -33,6 +33,49 @@ class SubmitRefused(Exception):
         self.violations = violations
 
 
+def _settled_sessions(store: Store, sessions: list, today: dt.date) -> dict:
+    """Stored sessions of the days a week revision must not refill: before today, or already under way (not just
+    `planned`), when the draft keeps that day's session (same id). Refilling them from today's history would
+    rewrite what was prescribed (DECISIONS 110). A new session for such a day (e.g. a missed day turned into rest)
+    is filled as usual."""
+    out = {}
+    for s in sessions:
+        rec = store.day_record(s.date)
+        cur = rec.current_session() if rec is not None else None
+        if (
+            rec is not None
+            and cur is not None
+            and cur.id == s.id
+            and (s.date < today or rec.status != "planned")
+        ):
+            out[s.date] = cur
+    return out
+
+
+# fields `coach` fills (loads, warm-up ramps, eccentric tempo, paces, HR, minutes, carb tier): a draft that leaves
+# them out or carries older values hasn't edited the session
+_FILLED = {
+    "load_kg",
+    "load_lb",
+    "load_note",
+    "ramp",
+    "tempo",
+    "pace_s_per_mi",
+    "hr_bpm",
+    "expected_minutes",
+    "carb_tier",
+}
+
+
+def _authored(x: Any) -> Any:
+    """A session dump without the code-filled fields: what the coach actually wrote."""
+    if isinstance(x, dict):
+        return {k: _authored(v) for k, v in x.items() if k not in _FILLED}
+    if isinstance(x, list):
+        return [_authored(v) for v in x]
+    return x
+
+
 def submit(
     store: Store, cfg: Config, collection: str, payload, today: dt.date, key: str | None = None
 ) -> dict:
@@ -50,7 +93,22 @@ def submit(
 
     if collection == "week_plans":
         ctx = build(store, cfg, today)
-        finalize(ctx, obj.sessions)
+        settled = _settled_sessions(store, obj.sessions, today)
+        edited = [
+            s.date
+            for s in obj.sessions
+            if s.date in settled
+            and _authored(s.model_dump(mode="json")) != _authored(settled[s.date].model_dump(mode="json"))
+        ]
+        if edited:  # never let an edit vanish silently: the coach must not report a change that wasn't saved
+            actions.append(
+                "kept the stored session of "
+                + ", ".join(map(str, edited))
+                + " (already past or under way): the draft's changes to it were not saved; give it a new session id to"
+                " replace it"
+            )
+        obj.sessions = [settled.get(s.date, s) for s in obj.sessions]
+        finalize(ctx, [s for s in obj.sessions if s.date not in settled])
         actions.append("filled loads, paces, minutes and carb tiers")
         v = validate_week(obj, ctx.validation(obj))
         if v:

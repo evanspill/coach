@@ -415,3 +415,72 @@ def test_week_submit_reports_a_kept_red_flag_stop(b1):
     ctx.state.put("week_plans", week)
     assert ctx.state.day_record(day).session.type == "rest"
     assert ctx.state.week_plan(plan.week_id).session_on(day).type == "rest"
+
+
+def test_week_revision_keeps_days_already_settled():
+    """Replanning mid-week must not refill the loads of days already past or run (athlete report 2026-12-01:
+    a Tuesday replan rewrote Monday's trap bar prescription from Monday's own log). Days still ahead and just
+    planned are refilled as before; a new session for a settled day is filled; an edit that keeps a settled
+    day's id is not saved and is reported."""
+    from coach.coaching import records
+    from coach.coaching.skills.plan_week import plan_week
+    from coach.sim.run import sandbox
+    from coach.sim.scenarios import world_at
+
+    def loads(s):
+        return [i.load_kg for b in s.blocks for i in b.items if i.load_kg]
+
+    with sandbox(keep=False):  # own state: the module-scoped b1 store is changed by the tests above
+        ctx = world_at(dt.date(2026, 11, 29))
+        plan = plan_week(ctx, dt.date(2026, 11, 30))
+        ctx.state.put("week_plans", plan)
+        loaded = [s.date for s in plan.sessions if loads(s)]
+        past, paused, ahead = loaded[0], loaded[1], loaded[-1]
+        today = past + dt.timedelta(days=1)
+        assert today <= paused < ahead
+
+        def mark(day, status):
+            rec = ctx.state.day_record(day)
+            item = next(i for b in rec.planned_session.blocks for i in b.items if i.load_kg)
+            item.load_kg, item.load_note = 12.3, "as prescribed"
+            rec.status = status
+            ctx.state.put("day_records", rec)
+            return rec
+
+        done, held = mark(past, "complete"), mark(paused, "paused")
+        mark(ahead, "planned")
+
+        def submit(week):
+            return records.submit(ctx.state, ctx.cfg, "week_plans", week.model_dump(mode="json"), today)
+
+        res = submit(ctx.state.week_plan(plan.week_id))
+        for day, before in ((past, done), (paused, held)):
+            kept = ctx.state.day_record(day)
+            assert kept.planned_session == before.planned_session and kept.changes == before.changes
+        assert 12.3 not in loads(ctx.state.day_record(ahead).planned_session)
+        assert not any("were not saved" in a for a in res["actions"])
+
+        # a draft without the code-filled numbers (loads, minutes) hasn't edited anything: no warning
+        week = ctx.state.week_plan(plan.week_id)
+        for b in week.session_on(past).blocks:
+            for it in b.items:
+                it.load_kg = it.load_lb = it.load_note = None
+                it.ramp = []
+        week.session_on(past).expected_minutes = 0
+        res = submit(week)
+        assert not any("were not saved" in a for a in res["actions"])
+        assert ctx.state.day_record(past).planned_session == done.planned_session
+
+        # an edit that keeps a settled day's id is not saved, and submit says so
+        week = ctx.state.week_plan(plan.week_id)
+        week.session_on(past).title = "Edited"
+        res = submit(week)
+        assert any(str(past) in a and "were not saved" in a for a in res["actions"])
+        assert ctx.state.day_record(past).current_session().title == done.planned_session.title
+
+        # a new session (new id) for a settled day is new content: filled from history as usual
+        week = ctx.state.week_plan(plan.week_id)
+        week.session_on(past).id += "-v2"
+        submit(week)
+        new = ctx.state.day_record(past).current_session()
+        assert new.id.endswith("-v2") and 12.3 not in loads(new)
