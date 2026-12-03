@@ -164,6 +164,38 @@ def test_machine_segments_go_to_hevy_as_timed_exercises(b1):
     assert intervals_event(s, ctx) is None  # still no run segment: nothing for Intervals
 
 
+def test_a_z2_bike_day_reaches_hevy_through_the_push(b1):
+    """Bike days are typed run_easy: the run-type filter must not keep them out of Hevy (review of decision 111)."""
+    from coach.integrations.push import _push_sessions
+    from coach.models import Session
+    from coach.models.plans import RunSegment, SessionBlock
+
+    ctx, plan, _ = b1
+    bike = Session(
+        id="2026-12-05-z2-bike",
+        date=dt.date(2026, 12, 5),
+        type="run_easy",
+        title="Zone 2 bike",
+        intent="Zero-impact aerobic",
+        location="gym",
+        expected_minutes=45,
+        blocks=[
+            SessionBlock(
+                kind="run", run=[RunSegment(label="BikeErg Z2", zone="Z2", duration_min=45, modality="bike")]
+            )
+        ],
+    )
+    run = bike.model_copy(
+        update={
+            "id": "2026-12-06-run",
+            "blocks": [SessionBlock(kind="run", run=[RunSegment(label="Easy", zone="Z2", duration_min=30)])],
+        }
+    )
+    out = _push_sessions([bike, run], ctx, None, dry_run=True)
+    assert [h["session"] for h in out["hevy"]] == ["2026-12-05-z2-bike"]  # a pure run still skips Hevy
+    assert [e["session"] for e in out["intervals"]] == ["coach-2026-12-06-run"]
+
+
 def test_one_machine_per_segment_modality():
     from coach.config import check_config_consistency, load_config
 

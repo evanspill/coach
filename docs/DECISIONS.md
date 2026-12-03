@@ -720,4 +720,7 @@ Each entry: **decision** - why - how to reverse.
     every such segment as a timed exercise in block order: one set per rep (duration, or distance when the segment
     is sized in miles), the rep recovery as the rest, and the label, size, zone with its HR range and the block notes
     in the note. Run and walk segments stay with Intervals.icu (walks have no machine); sending machine segments to
-    Intervals as Ride workouts for the watch is a separate change. Pure run sessions still skip Hevy.
+    Intervals as Ride workouts for the watch is a separate change. Run-typed sessions (`run_easy`, `run_long`, ...)
+    skip Hevy unless they contain a machine segment: a Z2 bike day is typed `run_easy`, and a long run's bike
+    extension rides on `run_long`; their Hevy routine then holds just the machine work. Pure run sessions still skip
+    Hevy.

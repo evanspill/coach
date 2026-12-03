@@ -460,12 +460,12 @@ def _push_sessions(
         for s in sessions:
             if s.type == "rest":
                 continue
-            if s.location in {"gym", "travel", "home"} and s.type not in {
-                "run_easy",
-                "run_long",
-                "run_quality",
-                "race",
-            }:
+            # run sessions go to Intervals.icu only, unless part is on a machine (a Z2 bike day is typed run_easy;
+            # a long run's bike extension): Hevy then carries those segments (decision 111)
+            on_machine = any(ctx.cfg.library.machine_for(seg.modality) for seg in s.run_segments())
+            if s.location in {"gym", "travel", "home"} and (
+                on_machine or s.type not in {"run_easy", "run_long", "run_quality", "race"}
+            ):
                 r = hevy_routine(s, ctx, resolver, folder_id=this_week)
                 if r:
                     if dry_run or sources is None:
