@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "families": {
     "hinge": {
       "family": "hinge",
@@ -50,29 +50,22 @@
     },
     "press": {
       "family": "press",
-      "rung": 0,
-      "exposures": [
+      "rung": 1,
+      "exposures": [],
+      "history": [
         {
-          "date": "2026-11-16",
-          "rung": 0,
-          "session_pain": 0.0,
-          "stiffness_up": false,
-          "clean": true
-        },
-        {
-          "date": "2026-11-24",
-          "rung": 0,
-          "session_pain": 0.0,
-          "stiffness_up": false,
-          "clean": true
+          "date": "2026-12-02",
+          "from_rung": 0,
+          "to_rung": 1,
+          "reason": "advance: 3 clean exposures (pain <= 2/10, no stiffness rise)",
+          "evidence": 3
         }
       ],
-      "history": [],
       "hold_until": null,
       "eccentric_tempo_until": null,
       "form_check_cleared": null,
       "pending_form_check": null,
-      "last_exposure_date": "2026-11-24",
+      "last_exposure_date": "2026-12-02",
       "last_exposure_clean": true
     },
     "overhead": {
@@ -92,6 +85,13 @@
           "session_pain": 0.0,
           "stiffness_up": false,
           "clean": true
+        },
+        {
+          "date": "2026-12-02",
+          "rung": 0,
+          "session_pain": 0.0,
+          "stiffness_up": false,
+          "clean": true
         }
       ],
       "history": [],
@@ -99,7 +99,7 @@
       "eccentric_tempo_until": null,
       "form_check_cleared": null,
       "pending_form_check": null,
-      "last_exposure_date": "2026-11-28",
+      "last_exposure_date": "2026-12-02",
       "last_exposure_clean": true
     },
     "olympic": {
@@ -138,31 +138,24 @@
     },
     "kipping": {
       "family": "kipping",
-      "rung": 0,
-      "exposures": [
+      "rung": 1,
+      "exposures": [],
+      "history": [
         {
-          "date": "2026-11-23",
-          "rung": 0,
-          "session_pain": 0.0,
-          "stiffness_up": false,
-          "clean": true
-        },
-        {
-          "date": "2026-11-24",
-          "rung": 0,
-          "session_pain": 0.0,
-          "stiffness_up": false,
-          "clean": true
+          "date": "2026-12-02",
+          "from_rung": 0,
+          "to_rung": 1,
+          "reason": "advance: 3 clean exposures (pain <= 2/10, no stiffness rise)",
+          "evidence": 3
         }
       ],
-      "history": [],
       "hold_until": null,
       "eccentric_tempo_until": null,
       "form_check_cleared": null,
       "pending_form_check": null,
-      "last_exposure_date": "2026-11-24",
+      "last_exposure_date": "2026-12-02",
       "last_exposure_clean": true
     }
   },
-  "note": "2026-12-02: hinge advanced to rung 1 (trap bar low handle / RDL). Olympic eligible by count but held at rung 0: rung 1 includes the overhead squat, and the 11-22 PVC overhead squat screen was not competent (retest at the transition week)."
+  "note": "2026-12-03: overhead held at rung 0 despite 3 clean exposures: the PVC overhead squat screen (2026-11-22) showed limited shoulder flexion / T-spine; hold until the transition-week retest (notes 2026-11-22)"
 }
