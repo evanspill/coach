@@ -134,6 +134,46 @@ def test_hevy_and_intervals_payloads(b1):
     )
 
 
+def test_machine_segments_go_to_hevy_as_timed_exercises(b1):
+    """A Z2 bike after the lifting is a run-block segment: Intervals.icu takes only runs, so Hevy must carry it."""
+    from coach.integrations.push import RUN_TYPES, hevy_routine, intervals_event
+    from coach.models.plans import RunSegment, SessionBlock
+
+    ctx, plan, _ = b1
+    lift = next(s for s in plan.sessions if s.location == "gym" and s.type not in RUN_TYPES)
+    s = lift.model_copy(deep=True)
+    s.blocks.append(
+        SessionBlock(
+            kind="run",
+            title="Erg top-up",
+            notes="conversational effort",
+            run=[
+                RunSegment(label="Z2 bike", zone="Z2", duration_min=25, modality="bike", hr_bpm=(137, 152)),
+                RunSegment(label="Row", zone="Z3", duration_min=4, reps=3, recovery_min=2, modality="row"),
+                RunSegment(label="Cool walk", zone="Z1", duration_min=5, modality="walk"),
+            ],
+        )
+    )
+    before = len(hevy_routine(lift, ctx)["exercises"])
+    r = hevy_routine(s, ctx)
+    bike, row = r["exercises"][before:]  # the walk has no machine: left out
+    assert bike["sets"] == [{"type": "normal", "duration_seconds": 1500}]
+    assert "Z2 by HR 137-152 bpm" in bike["notes"] and "25:00" in bike["notes"]
+    assert "conversational effort" in bike["notes"]
+    assert len(row["sets"]) == 3 and row["rest_seconds"] == 120 and "3 x 4:00" in row["notes"]
+    assert intervals_event(s, ctx) is None  # still no run segment: nothing for Intervals
+
+
+def test_one_machine_per_segment_modality():
+    from coach.config import check_config_consistency, load_config
+
+    cfg = load_config()
+    assert cfg.library.machine_for("bike").id == "bike_erg" and cfg.library.machine_for("walk") is None
+    cfg.library.exercises["echo_bike"].segment_modality = "bike"
+    with pytest.raises(ValueError, match="one machine per modality"):
+        check_config_consistency(cfg)
+
+
 def test_every_cli_command_is_registered():
     from coach.cli import COMMANDS, build_parser
 

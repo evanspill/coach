@@ -111,6 +111,16 @@ def check_config_consistency(cfg: Config) -> None:
                 errors.append(f"exercise {ex.id}: requires unknown family '{fam}'")
         if ex.skill and ex.skill not in cfg.skills.skills:
             errors.append(f"exercise {ex.id}: skill '{ex.skill}' not in skills.yaml")
+    machines: dict[str, str] = {}
+    for ex in cfg.library.exercises.values():
+        if ex.segment_modality is None:
+            continue
+        if ex.segment_modality in machines:
+            errors.append(
+                f"exercise {ex.id}: segment_modality '{ex.segment_modality}' already used by "
+                f"'{machines[ex.segment_modality]}' (one machine per modality)"
+            )
+        machines.setdefault(ex.segment_modality, ex.id)
     for fam_name, family in cfg.progressions.families.items():
         for i, rung in enumerate(family.rungs):
             for ex_id in rung.exercises:

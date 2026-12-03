@@ -344,6 +344,7 @@ def hevy_routine(
                 if superset is not None:  # only per-side pairs are supersets; others send no superset_id
                     entry["superset_id"] = superset
                 exercises.append(entry)
+        exercises.extend(_machine_segments(b, ctx, resolver))
     if not exercises:
         return None
     return {
@@ -352,6 +353,46 @@ def hevy_routine(
         "notes": f"{s.intent} (~{s.expected_minutes} min). Check-in tag in notes: back X shoulder Y knee Z rpe N",
         "exercises": exercises,
     }
+
+
+def _machine_segments(b, ctx: Context, resolver: TemplateResolver) -> list[dict[str, Any]]:
+    """Run-block segments on a machine (bike, row, ski, stairs) as timed Hevy exercises: Intervals.icu only takes
+    the run segments, so without this a Z2 bike after the lifting reached neither app. Each rep is one set; the
+    zone and HR range go in the note. Run and walk segments are left to Intervals.icu."""
+    out: list[dict[str, Any]] = []
+    for seg in b.run:
+        ex = ctx.cfg.library.machine_for(seg.modality)
+        if ex is None:
+            continue
+        st: dict[str, Any] = {"type": "normal"}
+        if seg.distance_mi:
+            st["distance_meters"] = round(seg.distance_mi * 1609.344)
+            kind = "distance_duration"
+        else:
+            st["duration_seconds"] = int(round(seg.duration_min * 60))
+            kind = "duration"
+        size = f"{seg.distance_mi:g} mi" if seg.distance_mi else _mmss(seg.duration_min * 60)
+        note = " | ".join(
+            x
+            for x in [
+                seg.label if _plain(seg.label) != _plain(ex.name) else "",
+                f"{seg.reps} x {size}" if seg.reps > 1 else size,
+                f"{seg.zone}" + (f" by HR {seg.hr_bpm[0]}-{seg.hr_bpm[1]} bpm" if seg.hr_bpm else ""),
+                f"Rest {_mmss(seg.recovery_min * 60)} easy" if seg.recovery_min and seg.reps > 1 else "",
+                b.notes,
+            ]
+            if x
+        )
+        out.append(
+            {
+                "exercise_template_id": ex.hevy_template_id
+                or resolver.resolve(ex.hevy_name(), kind, "machine", "cardio"),
+                "rest_seconds": int(round((seg.recovery_min or 0) * 60)) if seg.reps > 1 else 0,
+                "notes": note,
+                "sets": [dict(st) for _ in range(seg.reps)],
+            }
+        )
+    return out
 
 
 def _mmss(sec: float) -> str:

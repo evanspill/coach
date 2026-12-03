@@ -711,3 +711,13 @@ Each entry: **decision** - why - how to reverse.
     rest) is new content and is filled as before. An edit that keeps a settled day's id is not saved, and `submit`
     says so in its actions (so the coach never reports a change that didn't happen): replace the session with a new
     id instead. Red-flag stops stay protected by the store (DECISIONS 102).
+111. **Machine segments go to Hevy** (athlete report, 2026-12-03: the 25 min Z2 bike after the upper accessories
+    showed in neither Hevy nor Garmin). Run-block segments are pushed only to Intervals.icu, and only when their
+    modality is `run`, while the Hevy routine is built from block items, so a bike/row/ski/stairs segment reached
+    neither app (the same for Z2 bike sessions and the bike extension after long runs). The library now marks the
+    exercise each machine segment is logged as (`segment_modality`: bike -> BikeErg, row -> RowErg, ski -> SkiErg,
+    stairs -> StairMaster; at most one per modality, checked by `coach validate config`), and `hevy_routine` adds
+    every such segment as a timed exercise in block order: one set per rep (duration, or distance when the segment
+    is sized in miles), the rep recovery as the rest, and the label, size, zone with its HR range and the block notes
+    in the note. Run and walk segments stay with Intervals.icu (walks have no machine); sending machine segments to
+    Intervals as Ride workouts for the watch is a separate change. Pure run sessions still skip Hevy.

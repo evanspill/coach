@@ -25,6 +25,8 @@ HevyLog = Literal["default", "inches"]
 # exercises); "alternating" = sides alternate within the set (one entry); "either" = both are fine, the
 # prescription's `alternating` picks (default split); "none" = bilateral / not per side.
 Sides = Literal["none", "split", "alternating", "either"]
+# Run-block segments on a machine (a Z2 bike after the lifting) are logged as this exercise in Hevy.
+SegmentModality = Literal["bike", "row", "ski", "stairs"]
 SIDES = ("Left", "Right")
 INCHES_SUFFIX = " (in)"
 # calorie efforts (erg tests, calorie intervals): Hevy has no calories field, so they are logged as reps = calories
@@ -74,6 +76,8 @@ class Exercise(Model):
         None  # short how-to, shown in the Hevy routine notes (the API can't set it on the exercise)
     )
     video_url: str | None = None  # demo video, shown next to the how-to
+    # the machine a run-block segment of this modality is done on (e.g. bike_erg for "bike"): at most one per modality
+    segment_modality: SegmentModality | None = None
     estimate_from: "EstimateFrom | None" = None
 
     def alternates(self, prescribed: bool | None = None) -> bool:
@@ -112,6 +116,10 @@ class ExerciseLibrary(Model):
 
     def __contains__(self, exercise_id: str) -> bool:
         return exercise_id in self.exercises
+
+    def machine_for(self, modality: str) -> Exercise | None:
+        """The exercise a run-block segment of this modality is logged as (bike -> BikeErg); None for run/walk."""
+        return next((ex for ex in self.exercises.values() if ex.segment_modality == modality), None)
 
     def parse_hevy_title(self, title: str) -> tuple[Exercise | None, str | None]:
         """A logged Hevy title -> (library exercise, side). Strips the ' (Left)'/' (Right)' suffix of per-side

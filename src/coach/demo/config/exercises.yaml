@@ -147,11 +147,11 @@ exercises:
   db_snatch: {name: DB snatch, equipment: [dumbbells], implement: dumbbell, muscles: [shoulders, glutes], tags: [full, overhead, power, conditioning, overhead_ballistic], requires: {overhead: 3}, regressions: [db_hang_clean_and_press_low, kb_swing], load_mode: last_used}
   db_hang_clean_and_press_low: {name: DB hang clean to front rack, equipment: [dumbbells], implement: dumbbell, muscles: [glutes, back], tags: [full, power, conditioning], regressions: [kb_swing], load_mode: last_used}
   # ---------- conditioning / Hyrox ----------
-  row_erg: {name: RowErg, equipment: [rowerg], tags: [conditioning, erg], load_mode: none, hevy_title: Rowing Machine}
-  ski_erg: {name: SkiErg, equipment: [skierg], tags: [conditioning, erg], load_mode: none, hevy_title: Ski Erg}
+  row_erg: {name: RowErg, segment_modality: row, equipment: [rowerg], tags: [conditioning, erg], load_mode: none, hevy_title: Rowing Machine}
+  ski_erg: {name: SkiErg, segment_modality: ski, equipment: [skierg], tags: [conditioning, erg], load_mode: none, hevy_title: Ski Erg}
   echo_bike: {name: Echo bike, equipment: [echo_bike], tags: [conditioning, erg], load_mode: none, hevy_title: Air Bike}
-  bike_erg: {name: BikeErg, equipment: [bikeerg], tags: [conditioning, erg], load_mode: none}
-  stairmaster: {name: StairMaster, equipment: [stairmaster], tags: [conditioning, erg], load_mode: none}
+  bike_erg: {name: BikeErg, segment_modality: bike, equipment: [bikeerg], tags: [conditioning, erg], load_mode: none}
+  stairmaster: {name: StairMaster, segment_modality: stairs, equipment: [stairmaster], tags: [conditioning, erg], load_mode: none}
   burpee: {name: Burpee, equipment: [bodyweight], tags: [full, conditioning], regressions: [step_back_burpee], load_mode: bodyweight}
   step_back_burpee: {name: Step-back burpee, equipment: [bodyweight], tags: [full, conditioning], load_mode: bodyweight}
   burpee_broad_jump: {name: Burpee broad jump, equipment: [bodyweight], tags: [full, conditioning, high_impact, plyo], regressions: [burpee], deload_swap: burpee, load_mode: bodyweight}
