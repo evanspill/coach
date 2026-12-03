@@ -344,6 +344,7 @@ def hevy_routine(
                 if superset is not None:  # only per-side pairs are supersets; others send no superset_id
                     entry["superset_id"] = superset
                 exercises.append(entry)
+        exercises.extend(_machine_segments(b, ctx, resolver))
     if not exercises:
         return None
     return {
@@ -352,6 +353,44 @@ def hevy_routine(
         "notes": f"{s.intent} (~{s.expected_minutes} min). Check-in tag in notes: back X shoulder Y knee Z rpe N",
         "exercises": exercises,
     }
+
+
+def _machine_segments(b, ctx: Context, resolver: TemplateResolver) -> list[dict[str, Any]]:
+    """Run-block segments on a machine (bike, row, ski, stairs) as timed Hevy exercises: Intervals.icu only takes
+    the run segments, so without this a Z2 bike after the lifting reached neither app. Each rep is one set; the
+    zone and HR range go in the note. Run and walk segments are left to Intervals.icu."""
+    out: list[dict[str, Any]] = []
+    for seg in b.run:
+        ex = ctx.cfg.library.machine_for(seg.modality)
+        if ex is None:
+            continue
+        # always a timed exercise (the machine's Hevy exercise is the same one the warm-ups use); a segment sized in
+        # miles leaves the set empty and gives the distance in the note
+        st: dict[str, Any] = {"type": "normal"}
+        if not seg.distance_mi and seg.duration_min:
+            st["duration_seconds"] = int(round(seg.duration_min * 60))
+        size = f"{seg.distance_mi:g} mi" if seg.distance_mi else _mmss((seg.duration_min or 0) * 60)
+        note = " | ".join(
+            x
+            for x in [
+                seg.label if _plain(seg.label) != _plain(ex.name) else "",
+                f"{seg.reps} x {size}" if seg.reps > 1 else size,
+                f"{seg.zone}" + (f" by HR {seg.hr_bpm[0]}-{seg.hr_bpm[1]} bpm" if seg.hr_bpm else ""),
+                f"Rest {_mmss(seg.recovery_min * 60)} easy" if seg.recovery_min and seg.reps > 1 else "",
+                b.notes,
+            ]
+            if x
+        )
+        out.append(
+            {
+                "exercise_template_id": ex.hevy_template_id
+                or resolver.resolve(ex.hevy_name(), "duration", "machine", "cardio"),
+                "rest_seconds": int(round((seg.recovery_min or 0) * 60)) if seg.reps > 1 else 0,
+                "notes": note,
+                "sets": [dict(st) for _ in range(seg.reps)],
+            }
+        )
+    return out
 
 
 def _mmss(sec: float) -> str:
@@ -419,12 +458,14 @@ def _push_sessions(
         for s in sessions:
             if s.type == "rest":
                 continue
-            if s.location in {"gym", "travel", "home"} and s.type not in {
-                "run_easy",
-                "run_long",
-                "run_quality",
-                "race",
-            }:
+            # run sessions go to Intervals.icu only, unless part is on a machine (a Z2 bike day is typed run_easy;
+            # a long run's bike extension): Hevy then carries those segments (decision 111)
+            on_machine = any(ctx.cfg.library.machine_for(seg.modality) for seg in s.run_segments())
+            # (any location: an outdoor long run's bike extension is ridden at the gym afterwards)
+            if on_machine or (
+                s.location in {"gym", "travel", "home"}
+                and s.type not in {"run_easy", "run_long", "run_quality", "race"}
+            ):
                 r = hevy_routine(s, ctx, resolver, folder_id=this_week)
                 if r:
                     if dry_run or sources is None:

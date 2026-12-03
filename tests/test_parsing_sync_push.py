@@ -134,6 +134,100 @@ def test_hevy_and_intervals_payloads(b1):
     )
 
 
+def test_machine_segments_go_to_hevy_as_timed_exercises(b1):
+    """A Z2 bike after the lifting is a run-block segment: Intervals.icu takes only runs, so Hevy must carry it."""
+    from coach.integrations.push import RUN_TYPES, hevy_routine, intervals_event
+    from coach.models.plans import RunSegment, SessionBlock
+
+    ctx, plan, _ = b1
+    lift = next(s for s in plan.sessions if s.location == "gym" and s.type not in RUN_TYPES)
+    s = lift.model_copy(deep=True)
+    s.blocks.append(
+        SessionBlock(
+            kind="run",
+            title="Erg top-up",
+            notes="conversational effort",
+            run=[
+                RunSegment(label="Z2 bike", zone="Z2", duration_min=25, modality="bike", hr_bpm=(137, 152)),
+                RunSegment(label="Row", zone="Z3", duration_min=4, reps=3, recovery_min=2, modality="row"),
+                RunSegment(label="Cool walk", zone="Z1", duration_min=5, modality="walk"),
+                RunSegment(label="Ski", zone="Z2", distance_mi=1, modality="ski"),
+            ],
+        )
+    )
+    before = len(hevy_routine(lift, ctx)["exercises"])
+    r = hevy_routine(s, ctx)
+    bike, row, ski = r["exercises"][before:]  # the walk has no machine: left out
+    assert (
+        ski["sets"] == [{"type": "normal"}] and "1 mi" in ski["notes"]
+    )  # timed exercise: distance in the note
+    assert bike["sets"] == [{"type": "normal", "duration_seconds": 1500}]
+    assert "Z2 by HR 137-152 bpm" in bike["notes"] and "25:00" in bike["notes"]
+    assert "conversational effort" in bike["notes"]
+    assert len(row["sets"]) == 3 and row["rest_seconds"] == 120 and "3 x 4:00" in row["notes"]
+    assert intervals_event(s, ctx) is None  # still no run segment: nothing for Intervals
+
+
+def test_a_z2_bike_day_reaches_hevy_through_the_push(b1):
+    """Bike days are typed run_easy: the run-type filter must not keep them out of Hevy (review of decision 111)."""
+    from coach.integrations.push import _push_sessions
+    from coach.models import Session
+    from coach.models.plans import RunSegment, SessionBlock
+
+    ctx, plan, _ = b1
+    bike = Session(
+        id="2026-12-05-z2-bike",
+        date=dt.date(2026, 12, 5),
+        type="run_easy",
+        title="Zone 2 bike",
+        intent="Zero-impact aerobic",
+        location="gym",
+        expected_minutes=45,
+        blocks=[
+            SessionBlock(
+                kind="run", run=[RunSegment(label="BikeErg Z2", zone="Z2", duration_min=45, modality="bike")]
+            )
+        ],
+    )
+    run = bike.model_copy(
+        update={
+            "id": "2026-12-06-run",
+            "blocks": [SessionBlock(kind="run", run=[RunSegment(label="Easy", zone="Z2", duration_min=30)])],
+        }
+    )
+    long_run = run.model_copy(
+        update={
+            "id": "2026-12-06-long",
+            "type": "run_long",
+            "location": "outdoor",
+            "blocks": [
+                SessionBlock(
+                    kind="run",
+                    run=[
+                        RunSegment(label="Long", zone="Z2", duration_min=60),
+                        RunSegment(label="Z2 bike", zone="Z2", duration_min=20, modality="bike"),
+                    ],
+                )
+            ],
+        }
+    )
+    out = _push_sessions([bike, run, long_run], ctx, None, dry_run=True)
+    # a pure run still skips Hevy; an outdoor long run's bike extension reaches it
+    assert [h["session"] for h in out["hevy"]] == ["2026-12-05-z2-bike", "2026-12-06-long"]
+    assert out["hevy"][1]["exercises"] == 1
+    assert [e["session"] for e in out["intervals"]] == ["coach-2026-12-06-run", "coach-2026-12-06-long"]
+
+
+def test_one_machine_per_segment_modality():
+    from coach.config import check_config_consistency, load_config
+
+    cfg = load_config()
+    assert cfg.library.machine_for("bike").id == "bike_erg" and cfg.library.machine_for("walk") is None
+    cfg.library.exercises["echo_bike"].segment_modality = "bike"
+    with pytest.raises(ValueError, match="one machine per modality"):
+        check_config_consistency(cfg)
+
+
 def test_every_cli_command_is_registered():
     from coach.cli import COMMANDS, build_parser
 
