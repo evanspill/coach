@@ -717,10 +717,11 @@ Each entry: **decision** - why - how to reverse.
     neither app (the same for Z2 bike sessions and the bike extension after long runs). The library now marks the
     exercise each machine segment is logged as (`segment_modality`: bike -> BikeErg, row -> RowErg, ski -> SkiErg,
     stairs -> StairMaster; at most one per modality, checked by `coach validate config`), and `hevy_routine` adds
-    every such segment as a timed exercise in block order: one set per rep (duration, or distance when the segment
-    is sized in miles), the rep recovery as the rest, and the label, size, zone with its HR range and the block notes
+    every such segment as a timed exercise in block order: one set per rep with its duration (always the machine's
+    timed Hevy exercise, the one the warm-ups use; a segment sized in miles gets an empty set and the distance in the
+    note), the rep recovery as the rest, and the label, size, zone with its HR range and the block notes
     in the note. Run and walk segments stay with Intervals.icu (walks have no machine); sending machine segments to
     Intervals as Ride workouts for the watch is a separate change. Run-typed sessions (`run_easy`, `run_long`, ...)
-    skip Hevy unless they contain a machine segment: a Z2 bike day is typed `run_easy`, and a long run's bike
-    extension rides on `run_long`; their Hevy routine then holds just the machine work. Pure run sessions still skip
+    skip Hevy unless they contain a machine segment, at any location: a Z2 bike day is typed `run_easy`, and a long run's bike
+    extension rides on an outdoor `run_long`; their Hevy routine then holds just the machine work. Pure run sessions still skip
     Hevy.

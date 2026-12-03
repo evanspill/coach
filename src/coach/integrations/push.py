@@ -364,14 +364,12 @@ def _machine_segments(b, ctx: Context, resolver: TemplateResolver) -> list[dict[
         ex = ctx.cfg.library.machine_for(seg.modality)
         if ex is None:
             continue
+        # always a timed exercise (the machine's Hevy exercise is the same one the warm-ups use); a segment sized in
+        # miles leaves the set empty and gives the distance in the note
         st: dict[str, Any] = {"type": "normal"}
-        if seg.distance_mi:
-            st["distance_meters"] = round(seg.distance_mi * 1609.344)
-            kind = "distance_duration"
-        else:
+        if not seg.distance_mi and seg.duration_min:
             st["duration_seconds"] = int(round(seg.duration_min * 60))
-            kind = "duration"
-        size = f"{seg.distance_mi:g} mi" if seg.distance_mi else _mmss(seg.duration_min * 60)
+        size = f"{seg.distance_mi:g} mi" if seg.distance_mi else _mmss((seg.duration_min or 0) * 60)
         note = " | ".join(
             x
             for x in [
@@ -386,7 +384,7 @@ def _machine_segments(b, ctx: Context, resolver: TemplateResolver) -> list[dict[
         out.append(
             {
                 "exercise_template_id": ex.hevy_template_id
-                or resolver.resolve(ex.hevy_name(), kind, "machine", "cardio"),
+                or resolver.resolve(ex.hevy_name(), "duration", "machine", "cardio"),
                 "rest_seconds": int(round((seg.recovery_min or 0) * 60)) if seg.reps > 1 else 0,
                 "notes": note,
                 "sets": [dict(st) for _ in range(seg.reps)],
@@ -463,8 +461,10 @@ def _push_sessions(
             # run sessions go to Intervals.icu only, unless part is on a machine (a Z2 bike day is typed run_easy;
             # a long run's bike extension): Hevy then carries those segments (decision 111)
             on_machine = any(ctx.cfg.library.machine_for(seg.modality) for seg in s.run_segments())
-            if s.location in {"gym", "travel", "home"} and (
-                on_machine or s.type not in {"run_easy", "run_long", "run_quality", "race"}
+            # (any location: an outdoor long run's bike extension is ridden at the gym afterwards)
+            if on_machine or (
+                s.location in {"gym", "travel", "home"}
+                and s.type not in {"run_easy", "run_long", "run_quality", "race"}
             ):
                 r = hevy_routine(s, ctx, resolver, folder_id=this_week)
                 if r:

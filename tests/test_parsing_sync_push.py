@@ -151,12 +151,16 @@ def test_machine_segments_go_to_hevy_as_timed_exercises(b1):
                 RunSegment(label="Z2 bike", zone="Z2", duration_min=25, modality="bike", hr_bpm=(137, 152)),
                 RunSegment(label="Row", zone="Z3", duration_min=4, reps=3, recovery_min=2, modality="row"),
                 RunSegment(label="Cool walk", zone="Z1", duration_min=5, modality="walk"),
+                RunSegment(label="Ski", zone="Z2", distance_mi=1, modality="ski"),
             ],
         )
     )
     before = len(hevy_routine(lift, ctx)["exercises"])
     r = hevy_routine(s, ctx)
-    bike, row = r["exercises"][before:]  # the walk has no machine: left out
+    bike, row, ski = r["exercises"][before:]  # the walk has no machine: left out
+    assert (
+        ski["sets"] == [{"type": "normal"}] and "1 mi" in ski["notes"]
+    )  # timed exercise: distance in the note
     assert bike["sets"] == [{"type": "normal", "duration_seconds": 1500}]
     assert "Z2 by HR 137-152 bpm" in bike["notes"] and "25:00" in bike["notes"]
     assert "conversational effort" in bike["notes"]
@@ -191,9 +195,27 @@ def test_a_z2_bike_day_reaches_hevy_through_the_push(b1):
             "blocks": [SessionBlock(kind="run", run=[RunSegment(label="Easy", zone="Z2", duration_min=30)])],
         }
     )
-    out = _push_sessions([bike, run], ctx, None, dry_run=True)
-    assert [h["session"] for h in out["hevy"]] == ["2026-12-05-z2-bike"]  # a pure run still skips Hevy
-    assert [e["session"] for e in out["intervals"]] == ["coach-2026-12-06-run"]
+    long_run = run.model_copy(
+        update={
+            "id": "2026-12-06-long",
+            "type": "run_long",
+            "location": "outdoor",
+            "blocks": [
+                SessionBlock(
+                    kind="run",
+                    run=[
+                        RunSegment(label="Long", zone="Z2", duration_min=60),
+                        RunSegment(label="Z2 bike", zone="Z2", duration_min=20, modality="bike"),
+                    ],
+                )
+            ],
+        }
+    )
+    out = _push_sessions([bike, run, long_run], ctx, None, dry_run=True)
+    # a pure run still skips Hevy; an outdoor long run's bike extension reaches it
+    assert [h["session"] for h in out["hevy"]] == ["2026-12-05-z2-bike", "2026-12-06-long"]
+    assert out["hevy"][1]["exercises"] == 1
+    assert [e["session"] for e in out["intervals"]] == ["coach-2026-12-06-run", "coach-2026-12-06-long"]
 
 
 def test_one_machine_per_segment_modality():
