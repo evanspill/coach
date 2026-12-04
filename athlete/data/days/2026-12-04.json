@@ -1,8 +1,26 @@
 {
   "date": "2026-12-04",
-  "status": "planned",
+  "status": "waiting_for_recovery",
   "readiness": null,
-  "weather": null,
+  "weather": {
+    "date": "2026-12-04",
+    "temp_f": null,
+    "dew_point_f": null,
+    "heat_sum": null,
+    "tier": "normal",
+    "icy": false,
+    "daylight": true,
+    "sunrise": "07:02",
+    "sunset": "16:21",
+    "pace_adjust_s_per_mi": [
+      0,
+      0
+    ],
+    "decision": "no forecast available: run as planned, check conditions at the door (ice or wet trail -> gym treadmill)",
+    "reasons": [
+      "weather data missing (Open-Meteo rate-limited, HTTP 429)"
+    ]
+  },
   "planned_session_id": "2026-12-04-long-run",
   "planned_session": {
     "id": "2026-12-04-long-run",
@@ -197,15 +215,29 @@
     "shoe": null
   },
   "session": null,
-  "changes": [],
-  "recovery_prescription": [],
+  "changes": [
+    {
+      "what": "None: long run + Z2 bike as planned",
+      "why": "Readiness pending today's Whoop recovery; HRV trend in range, resting HR at baseline, no joint flags, no health events; 12-03 kip swings logged clean (kipping rung 1)",
+      "kind": "small"
+    }
+  ],
+  "recovery_prescription": [
+    "Post-run: 10 min calves/hips/T-spine soft tissue (foam roller, lacrosse ball)",
+    "'Evening mobility (coach)' in Hevy (~10 min) + magnesium at night",
+    "Lights out 10-10:30 pm"
+  ],
   "nutrition": null,
-  "fueling_cue": "",
+  "fueling_cue": "Pre: 30-60 g carbs + sodium (LMNT) 60-90 min out; during: water + electrolytes, 30 g carbs if the session runs past ~75 min; after: 40 g protein + carbs within 2 h (high-carb day).",
   "gear_alerts": [],
   "pushed": null,
   "handoffs": [],
   "approvals_pending": [],
-  "stale_sources": [],
+  "stale_sources": [
+    "whoop: today's recovery not available yet",
+    "weight: no weigh-in since 2026-11-30",
+    "weather: Open-Meteo rate-limited (HTTP 429)"
+  ],
   "generated_by": "claude",
-  "notification": ""
+  "notification": "WAITING: Whoop recovery not in yet; HRV trend and resting HR look normal, no joint flags.\nToday: Long run (short, rebuilding) + Z2 bike (~90 min, Farmington River Trail then gym). 1.2 mi easy by HR (Zone 2), then 35 + 20 min Z2 bike.\nWeather: no forecast (weather service rate-limited); check at the door - ice or a wet trail -> gym treadmill.\nFuel: pre 30-60 g carbs + LMNT; water + electrolytes during; after 40 g protein + carbs.\nTonight: calves/hips/T-spine soft tissue + Evening mobility in Hevy; magnesium; lights out 10-10:30.\nTrain the plan as written; tell me when recovery is in and I'll finish the day."
 }

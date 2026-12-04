@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "families": {
     "hinge": {
       "family": "hinge",
@@ -139,7 +139,15 @@
     "kipping": {
       "family": "kipping",
       "rung": 1,
-      "exposures": [],
+      "exposures": [
+        {
+          "date": "2026-12-03",
+          "rung": 1,
+          "session_pain": 0.0,
+          "stiffness_up": false,
+          "clean": true
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
@@ -153,7 +161,7 @@
       "eccentric_tempo_until": null,
       "form_check_cleared": null,
       "pending_form_check": null,
-      "last_exposure_date": "2026-12-02",
+      "last_exposure_date": "2026-12-03",
       "last_exposure_clean": true
     }
   },
