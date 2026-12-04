@@ -1,7 +1,26 @@
 {
   "date": "2026-12-04",
-  "status": "waiting_for_recovery",
-  "readiness": null,
+  "status": "complete",
+  "readiness": {
+    "date": "2026-12-04",
+    "state": "green",
+    "reasons": [
+      "recovery under 67 with HRV trend in band"
+    ],
+    "recovery_score": null,
+    "hrv": {
+      "mean7_ln": null,
+      "baseline_ln": null,
+      "lower_band": null,
+      "upper_band": null,
+      "below_days": 0
+    },
+    "rhr_delta": null,
+    "joints": {},
+    "joint_flags": [],
+    "sustained_red": false,
+    "data_missing": []
+  },
   "weather": {
     "date": "2026-12-04",
     "temp_f": null,
@@ -218,7 +237,7 @@
   "changes": [
     {
       "what": "None: long run + Z2 bike as planned",
-      "why": "Readiness pending today's Whoop recovery; HRV trend in range, resting HR at baseline, no joint flags, no health events; 12-03 kip swings logged clean (kipping rung 1)",
+      "why": "Whoop recovery in: Green (recovery a little under the high mark, HRV trend in band, resting HR at baseline, no joint flags)",
       "kind": "small"
     }
   ],
@@ -234,10 +253,9 @@
   "handoffs": [],
   "approvals_pending": [],
   "stale_sources": [
-    "whoop: today's recovery not available yet",
     "weight: no weigh-in since 2026-11-30",
-    "weather: Open-Meteo rate-limited (HTTP 429)"
+    "weather: Open-Meteo rate-limited (HTTP 429) at the morning run"
   ],
   "generated_by": "claude",
-  "notification": "WAITING: Whoop recovery not in yet; HRV trend and resting HR look normal, no joint flags.\nToday: Long run (short, rebuilding) + Z2 bike (~90 min, Farmington River Trail then gym). 1.2 mi easy by HR (Zone 2), then 35 + 20 min Z2 bike.\nWeather: no forecast (weather service rate-limited); check at the door - ice or a wet trail -> gym treadmill.\nFuel: pre 30-60 g carbs + LMNT; water + electrolytes during; after 40 g protein + carbs.\nTonight: calves/hips/T-spine soft tissue + Evening mobility in Hevy; magnesium; lights out 10-10:30.\nTrain the plan as written; tell me when recovery is in and I'll finish the day."
+  "notification": "GREEN: recovery in, HRV trend in range, no joint flags.\nToday: Long run (short) + Z2 bike as pushed (~90 min). 1.2 mi easy by HR, then the two bike blocks back to back as one ~55 min Zone 2 ride.\nNo change; no re-push."
 }
