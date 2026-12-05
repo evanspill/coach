@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-05",
+  "results": [
+    {
+      "kind": "hyrox_sim",
+      "score_type": "rounds_reps",
+      "time_s": null,
+      "rounds": 1,
+      "extra_reps": 10,
+      "calories": null,
+      "rpe": null,
+      "open_workout": null,
+      "movement_notes": [
+        {
+          "note": "Hyrox threshold intervals, 20 min cap: completed one full round (all four stations with the 400 m runs) + 10 burpee broad jumps of round 2. Capped."
+        }
+      ],
+      "missing": [
+        "rpe"
+      ],
+      "raw_text_untrusted": "In today's Metcon I got through each station + 10 burpee broad jumps."
+    }
+  ]
+}
