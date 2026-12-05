@@ -143,6 +143,7 @@ def _plan_link(state: Store, s: SessionRecord, plans: dict | None = None) -> str
 METCON_PREFIX = "Metcon: "  # the per-metcon Hevy exercises (push.METCON_PREFIX, DECISIONS 112)
 # a capped for-time piece: the time box holds the cap and the notes say 'capped + 37 reps' (push's score note)
 _CAPPED = re.compile(r"\bcapped\b(?:\s*(?:\+|with|at|:)?\s*(\d+)\s*reps?\b)?", re.IGNORECASE)
+_NOT_CAPPED = re.compile(r"\b(?:not|never|n't|didn'?t\s+get|wasn'?t)\s+(?:get\s+)?capped\b", re.IGNORECASE)
 
 
 def metcon_results(s: SessionRecord) -> list[MetconResult]:
@@ -151,13 +152,15 @@ def metcon_results(s: SessionRecord) -> list[MetconResult]:
     out = []
     notes = s.notes_untrusted or ""
     rpe = parse_metcon_result(notes).get("rpe") if notes else None
-    capped = _CAPPED.search(notes)
+    capped = None if _NOT_CAPPED.search(notes) else _CAPPED.search(notes)
+    timed = sum(1 for st in s.sets if st.exercise_name.startswith(METCON_PREFIX) and st.duration_s)
     for st in s.sets:
         if not st.exercise_name.startswith(METCON_PREFIX):
             continue
         name = st.exercise_name[len(METCON_PREFIX) :]
         if st.duration_s and capped:  # the time box holds the cap: the score is the reps (CrossFit)
-            reps = int(capped.group(1)) if capped.group(1) else None
+            # one shared notes field: with two timed metcons the reps can't be told apart
+            reps = int(capped.group(1)) if capped.group(1) and timed == 1 else None
             res = MetconResult(
                 score_type="time_capped",
                 time_s=int(st.duration_s),
@@ -192,7 +195,9 @@ def _store_metcon_results(state: Store, sessions: list[SessionRecord], start: dt
         if log is not None or res:
             old = log.results if log else []
             new = [r for r in old if r.source != "hevy"] + res
-            if new != old:
+            if not new:  # nothing left (a Hevy-only day cleared): no empty record
+                state.delete("metcon_logs", day.isoformat())
+            elif new != old:
                 state.put("metcon_logs", MetconLog(date=day, results=new))
         day += dt.timedelta(days=1)
     return sum(len(r) for r in by_day.values())

@@ -1567,3 +1567,20 @@ def test_a_capped_for_time_score_keeps_its_reps():
     r = metcon_results(rec("Capped, rpe 8"))[0]  # reps not given: flagged, the RPE is not taken as reps
     assert r.score_type == "time_capped" and r.total_reps is None and r.missing == ["total_reps"]
     assert metcon_results(rec("felt good rpe 8"))[0].score_type == "time"
+    assert metcon_results(rec("not capped, 9:58"))[0].score_type == "time"
+    assert metcon_results(rec("didn't get capped"))[0].score_type == "time"
+    two = rec("capped + 37 reps")
+    two.sets.append(two.sets[0].model_copy(update={"exercise_name": "Metcon: Grace"}))
+    assert [r.total_reps for r in metcon_results(two)] == [None, None]  # can't tell whose reps
+
+
+def test_a_cleared_hevy_only_day_leaves_no_empty_record(home):
+    from coach.integrations.sync import _store_metcon_results
+    from coach.models.journal import MetconLog, MetconResult
+    from coach.store import Store
+
+    st = Store()
+    day = dt.date(2026, 12, 5)
+    st.put("metcon_logs", MetconLog(date=day, results=[MetconResult(source="hevy", total_reps=85)]))
+    _store_metcon_results(st, [], day, day)
+    assert st.get("metcon_logs", "2026-12-05") is None

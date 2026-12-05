@@ -759,6 +759,10 @@ Each entry: **decision** - why - how to reverse.
       scores: on every day of the synced window, that day's Hevy-read results are replaced by what Hevy holds now
       (a cleared score or a deleted workout removes them), only when the Hevy fetch succeeded; chat-logged results
       stay. When both exist for one workout, the Hevy score wins and the chat result adds RPE and notes (`review`).
+      This precedence is skill guidance for `review`, not code: chat results carry no workout name, so pairing them
+      with a Hevy result is a judgment call. "Capped" is read from the one workout-notes field Hevy has: "not
+      capped" / "didn't get capped" don't count, and with two timed metcons in one session both are marked capped
+      with the reps left `missing` (one notes field can't say which). A cleared Hevy-only day leaves no empty record.
     - **Follow-up, not enforced yet:** "the planned rounds must fit the cap" (design-session, after 2026-12-05's four
       Hyrox rounds with 1.6 km of running each in 20 min) is skill guidance only; a `coach validate` check would need
       per-movement time estimates and is left for a later change.
