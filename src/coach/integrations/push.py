@@ -16,7 +16,10 @@ from coach.models.library import SIDES
 RUN_TYPES = {"run_easy", "run_long", "run_quality", "race", "test"}
 
 
-METCON_TITLE = "Metcon"
+# Metcons are scored CrossFit style: total reps completed, typed into the reps box of a reps-only 'Metcon (reps)'
+# exercise, so the score lives in the exercise itself (DECISIONS 108). Every rep and calorie counts as one rep, every
+# metre as one rep. The old timed 'Metcon' exercise only held the time cap.
+METCON_TITLE = "Metcon (reps)"
 TIMED_GENERIC = {"warm up", "stretching"}  # Hevy's generic exercises are timed: reps go in the note
 EQUIPMENT = {
     "barbell": "barbell",
@@ -186,6 +189,26 @@ def hevy_kg(load_kg: float, load_lb: float | None, pair: int = 1) -> float:
     return round(load_kg * pair, 2)
 
 
+def metcon_rep_count(m) -> int:
+    """One movement's reps toward a CrossFit-style total: each rep, calorie or metre counts as one."""
+    return m.reps or m.calories or m.distance_m or 0
+
+
+def metcon_score_note(mc) -> str:
+    """How to score a metcon in the reps box: total reps completed, the CrossFit way."""
+    per_round = sum(metcon_rep_count(m) for m in mc.movements)
+    parts = ["SCORE = total reps completed, in the reps box (each rep, calorie or metre = 1 rep)."]
+    if per_round:
+        total = f"; all {mc.rounds} rounds = {per_round * mc.rounds}" if mc.rounds else ""
+        parts.append(f"One round = {per_round} reps{total} (1 round + 10 more = {per_round + 10}).")
+    if mc.score_type == "time":
+        parts.append(
+            "Finished under the cap? Enter the full rep count and add your finish time to the workout notes."
+        )
+    parts.append("Add RPE to the workout notes.")
+    return " ".join(p for p in parts if p)
+
+
 def hevy_routine(
     s: Session, ctx: Context, resolver: TemplateResolver | None = None, folder_id=None
 ) -> dict | None:
@@ -214,10 +237,10 @@ def hevy_routine(
             )
             exercises.append(
                 {
-                    "exercise_template_id": resolver.resolve(METCON_TITLE, "duration", "other", "full_body"),
+                    "exercise_template_id": resolver.resolve(METCON_TITLE, "reps_only", "other", "full_body"),
                     "notes": f"METCON: {mc.name}. {mc.format.upper()} {mc.time_cap_min:g} min cap. {moves}. Stimulus: {mc.stimulus}. Scaling: {mc.scaling}. "
-                    "Log your score in the workout notes (e.g. 'score 5+7 rpe 8').",
-                    "sets": [{"type": "normal", "duration_seconds": int(mc.time_cap_min * 60)}],
+                    + metcon_score_note(mc),
+                    "sets": [{"type": "normal"}],  # the athlete types the total reps here
                 }
             )
             continue

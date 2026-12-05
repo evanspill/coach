@@ -725,3 +725,15 @@ Each entry: **decision** - why - how to reverse.
     skip Hevy unless they contain a machine segment, at any location: a Z2 bike day is typed `run_easy`, and a long run's bike
     extension rides on an outdoor `run_long`; their Hevy routine then holds just the machine work. Pure run sessions still skip
     Hevy.
+
+112. **Metcon scores live in the Hevy exercise, as total reps** (athlete request, 2026-12-05: "log the number of
+    reps instead of the time ... mimic how CrossFit scores total reps"). The metcon was pushed as a timed custom
+    `Metcon` exercise prefilled with the time cap, and the score went in the workout notes, where nothing reads it
+    reliably. `hevy_routine` now pushes every metcon as a reps-only custom `Metcon (reps)` exercise with one empty
+    set: the athlete types the total reps completed into the reps box, so the score syncs with the session set.
+    Counting follows CrossFit's reps-scored events: each rep and each calorie is one rep; each metre is one rep too
+    (a convention, chosen so distance stations still count when a piece is capped). The note gives the reps in one
+    round, the total for all rounds and a worked "1 round + 10" example. Time-scored pieces use the same box (a capped
+    for-time score is reps in CrossFit too); a finish under the cap adds the time to the workout notes. Running between
+    stations that is only described in the stimulus text is not counted. Costs one custom-exercise slot; the old
+    `Metcon` exercise stays in Hevy with its history.

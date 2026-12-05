@@ -1407,3 +1407,33 @@ def test_push_day_archives_earlier_weeks(b1):
     good.approval = "approved"
     res = push_day(good.sessions[0], ctx, src, good, dry_run=False)
     assert res["hevy_archived"] and world.routines["r-old"]["folder_id"] is not None
+
+
+def test_metcon_is_scored_as_total_reps_in_hevy(b1):
+    from coach.integrations.push import METCON_TITLE, TemplateResolver, hevy_routine, metcon_score_note
+    from coach.models import Metcon, Prescription
+
+    ctx, plan, _ = b1
+    resolver = TemplateResolver()
+    s = next(s for s in plan.sessions if any(b.metcon for b in s.blocks))
+    r = hevy_routine(s, ctx, resolver)
+    mc = next(e for e in r["exercises"] if e["notes"].startswith("METCON"))
+    assert mc["sets"] == [{"type": "normal"}]  # reps box left empty for the score
+    assert "total reps" in mc["notes"] and METCON_TITLE in resolver.would_create
+
+    hyrox = Metcon(
+        name="Hyrox intervals",
+        format="intervals",
+        time_cap_min=20,
+        rounds=4,
+        movements=[
+            Prescription(exercise_id="burpee_broad_jump", sets=1, reps=10),
+            Prescription(exercise_id="row_erg", sets=1, distance_m=500),
+            Prescription(exercise_id="echo_bike", sets=1, calories=15),
+        ],
+        stimulus="threshold",
+        score_type="time",
+    )
+    note = metcon_score_note(hyrox)
+    assert "One round = 525 reps; all 4 rounds = 2100" in note and "(1 round + 10 more = 535)" in note
+    assert "finish time" in note
