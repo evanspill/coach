@@ -18,7 +18,8 @@ RUN_TYPES = {"run_easy", "run_long", "run_quality", "race", "test"}
 
 # Every unique metcon is its own Hevy exercise ('Metcon: <name>'), so its scores line up over time like a lift's
 # (DECISIONS 112). The score goes in the exercise: a time-scored piece in a time box, a load-scored piece in the weight
-# box, everything else as total reps in the reps box (each rep, calorie or metre = 1 rep, CrossFit style).
+# box, everything else as total reps in the reps box: each rep or calorie = 1 rep, every 10 m = 1 rep rounded down (the
+# CrossFit Open's rule, 24.2), so a 500 m row is worth 50 reps rather than outweighing every other station.
 METCON_PREFIX = "Metcon: "
 METCON_EXERCISE_TYPE = {"time": "duration", "load": "weight_reps"}  # anything else: reps_only
 TIMED_GENERIC = {"warm up", "stretching"}  # Hevy's generic exercises are timed: reps go in the note
@@ -190,9 +191,13 @@ def hevy_kg(load_kg: float, load_lb: float | None, pair: int = 1) -> float:
     return round(load_kg * pair, 2)
 
 
+METRES_PER_REP = 10
+METCON_COUNT_RULE = "each rep or calorie = 1 rep; every 10 m = 1 rep, rounded down"
+
+
 def metcon_rep_count(m) -> int:
-    """One movement's reps toward a CrossFit-style total: each rep, calorie or metre counts as one."""
-    return m.reps or m.calories or m.distance_m or 0
+    """One movement's reps toward a CrossFit-style total: each rep or calorie is one, every 10 m is one."""
+    return m.reps or m.calories or (m.distance_m or 0) // METRES_PER_REP
 
 
 def metcon_signature(mc) -> str:
@@ -222,7 +227,7 @@ def metcon_title(mc, registry: dict) -> str:
 
 def metcon_score_note(mc) -> str:
     """How to enter this metcon's score in its exercise."""
-    rule = "each rep, calorie or metre = 1 rep"
+    rule = METCON_COUNT_RULE
     per_round = sum(metcon_rep_count(m) for m in mc.movements)
     rounds = ""
     if per_round:
@@ -657,7 +662,7 @@ def push_routine(name: str, ctx: Context, sources: Sources | None, dry_run: bool
     ids = ctx.state.get("push_ids") or {}
     resolver = TemplateResolver(sources.hevy if sources else None, read_only=dry)
     folders = FolderResolver(sources.hevy if sources else None, ids, read_only=dry)
-    r = hevy_routine(s, ctx, resolver, folder_id=folders.resolve(FOLDER_STANDING))
+    r = hevy_routine(s, ctx, resolver, folder_id=folders.resolve(FOLDER_STANDING), metcons=ids)
     if r is None:
         return {"error": f"item set '{name}' has no exercises"}
     r["title"] = f"{s.title} (coach)"
