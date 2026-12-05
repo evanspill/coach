@@ -143,7 +143,9 @@ def _plan_link(state: Store, s: SessionRecord, plans: dict | None = None) -> str
 METCON_PREFIX = "Metcon: "  # the per-metcon Hevy exercises (push.METCON_PREFIX, DECISIONS 112)
 # a capped for-time piece: the time box holds the cap and the notes say 'capped + 37 reps' (push's score note)
 _CAPPED = re.compile(r"\bcapped\b(?:\s*(?:\+|with|at|:)?\s*(\d+)\s*reps?\b)?", re.IGNORECASE)
-_NOT_CAPPED = re.compile(r"\b(?:not|never|n't|didn'?t\s+get|wasn'?t)\s+(?:get\s+)?capped\b", re.IGNORECASE)
+_NOT_CAPPED = re.compile(
+    r"\b(?:not|never|\w+n't|didnt|wasnt|isnt)\s+(?:get\s+|be\s+|been\s+)?capped\b", re.IGNORECASE
+)
 
 
 def metcon_results(s: SessionRecord) -> list[MetconResult]:

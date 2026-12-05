@@ -1568,7 +1568,8 @@ def test_a_capped_for_time_score_keeps_its_reps():
     assert r.score_type == "time_capped" and r.total_reps is None and r.missing == ["total_reps"]
     assert metcon_results(rec("felt good rpe 8"))[0].score_type == "time"
     assert metcon_results(rec("not capped, 9:58"))[0].score_type == "time"
-    assert metcon_results(rec("didn't get capped"))[0].score_type == "time"
+    for n in ("didn't get capped", "isn't capped", "couldn't be capped", "wasnt capped"):
+        assert metcon_results(rec(n))[0].score_type == "time", n
     two = rec("capped + 37 reps")
     two.sets.append(two.sets[0].model_copy(update={"exercise_name": "Metcon: Grace"}))
     assert [r.total_reps for r in metcon_results(two)] == [None, None]  # can't tell whose reps
