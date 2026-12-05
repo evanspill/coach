@@ -233,12 +233,33 @@
     "recovery_note": "",
     "shoe": null
   },
-  "session": null,
+  "session": {
+    "id": "2026-12-04-rest-missed",
+    "date": "2026-12-04",
+    "start_time": "09:30",
+    "type": "rest",
+    "title": "Rest (missed: contractors at home)",
+    "intent": "Unplanned rest: athlete was dealing with contractors at home; the short long run + Z2 bike was not done",
+    "location": "home",
+    "route": null,
+    "expected_minutes": 0,
+    "key": false,
+    "carb_tier": "low",
+    "blocks": [],
+    "tests": [],
+    "recovery_note": "",
+    "shoe": null
+  },
   "changes": [
     {
       "what": "None: long run + Z2 bike as planned",
       "why": "Whoop recovery in: Green (recovery a little under the high mark, HRV trend in band, resting HR at baseline, no joint flags)",
       "kind": "small"
+    },
+    {
+      "what": "Long run + Z2 bike missed; day becomes rest",
+      "why": "Athlete was dealing with contractors at home (reported 12-05). No make-up by doubling",
+      "kind": "replan"
     }
   ],
   "recovery_prescription": [
@@ -253,8 +274,7 @@
   "handoffs": [],
   "approvals_pending": [],
   "stale_sources": [
-    "weight: no weigh-in since 2026-11-30",
-    "weather: Open-Meteo rate-limited (HTTP 429) at the morning run"
+    "weight: no weigh-in since 2026-11-30"
   ],
   "generated_by": "claude",
   "notification": "GREEN: recovery in, HRV trend in range, no joint flags.\nToday: Long run (short) + Z2 bike as pushed (~90 min). 1.2 mi easy by HR, then the two bike blocks back to back as one ~55 min Zone 2 ride.\nNo change; no re-push."

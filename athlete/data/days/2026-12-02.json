@@ -1,6 +1,6 @@
 {
   "date": "2026-12-02",
-  "status": "planned",
+  "status": "complete",
   "readiness": {
     "date": "2026-12-02",
     "state": "green",
@@ -906,9 +906,9 @@
             "distance_m": null,
             "calories": null,
             "rir": 2.0,
-            "load_kg": null,
-            "load_lb": null,
-            "load_note": "by RIR (2)",
+            "load_kg": 4.5,
+            "load_lb": 10.0,
+            "load_note": "start at last used (10 lb DBs), adjust to 2 RIR",
             "tempo": null,
             "rest_s": 90,
             "per_side": false,
@@ -1046,7 +1046,7 @@
               864
             ],
             "hr_bpm": [
-              137,
+              138,
               152
             ]
           }
@@ -1089,7 +1089,13 @@
     "recovery_note": "",
     "shoe": null
   },
-  "changes": [],
+  "changes": [
+    {
+      "what": "10-min AMRAP and easy 1.2 mi treadmill run not done; strength, skill and accessories done",
+      "why": "Athlete ran out of time (reported 12-05). No make-up by doubling",
+      "kind": "small"
+    }
+  ],
   "recovery_prescription": [
     "After: Normatec boots 20-30 min at the gym if you have time (key session, ~105 min)",
     "Evening 10-15 min soft tissue + mobility (T-spine/shoulders/hips): foam roller, lacrosse ball, bands, Theragun",

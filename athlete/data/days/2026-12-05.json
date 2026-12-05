@@ -1,7 +1,26 @@
 {
   "date": "2026-12-05",
-  "status": "waiting_for_recovery",
-  "readiness": null,
+  "status": "complete",
+  "readiness": {
+    "date": "2026-12-05",
+    "state": "green",
+    "reasons": [
+      "recovery under 67 with HRV trend in band"
+    ],
+    "recovery_score": null,
+    "hrv": {
+      "mean7_ln": null,
+      "baseline_ln": null,
+      "lower_band": null,
+      "upper_band": null,
+      "below_days": 0
+    },
+    "rhr_delta": null,
+    "joints": {},
+    "joint_flags": [],
+    "sustained_red": false,
+    "data_missing": []
+  },
   "weather": null,
   "planned_session_id": "2026-12-05-squat-hyrox",
   "planned_session": {
@@ -1146,8 +1165,8 @@
   },
   "changes": [
     {
-      "what": "None yet: squat + Hyrox threshold pushed as planned",
-      "why": "Whoop recovery not in yet; HRV 7-day trend in band, resting HR at baseline, no joint flags. Adjustment finishes when recovery is in",
+      "what": "None: squat + Hyrox threshold as pushed",
+      "why": "Whoop recovery in: Green (recovery at the low end of the middle band, HRV trend in band, resting HR at baseline, no joint flags). Keep the 2 RIR honest on the squat; if the warm-up sets feel slow, stay at the lighter end",
       "kind": "small"
     }
   ],
@@ -1163,10 +1182,8 @@
   "handoffs": [],
   "approvals_pending": [],
   "stale_sources": [
-    "whoop: today's recovery not available yet",
-    "weight: no weigh-in since 2026-11-30",
-    "hevy: no session logged for 2026-12-04 (long run + Z2 bike) yet"
+    "weight: no weigh-in since 2026-11-30"
   ],
   "generated_by": "claude",
-  "notification": "WAITING: Whoop recovery not in yet; HRV trend and resting HR normal, no joint flags.\nToday: Squat + Hyrox threshold as pushed (~90 min, gym). SSB box squat 4x5 @ 2 RIR, 248 lb; 4 rounds Hyrox threshold intervals.\nFuel: high-carb day: carbs + sodium pre, carbs during, protein + carbs after.\nTonight: Normatec, hips/hamstrings/calves mobility, Evening mobility + magnesium.\nTell me when recovery is in."
+  "notification": "GREEN: recovery in, HRV trend in range, no joint flags (recovery on the low side: keep the squat at an honest 2 RIR).\nToday: Squat + Hyrox threshold as pushed (~90 min, gym).\nNo change; no re-push."
 }
