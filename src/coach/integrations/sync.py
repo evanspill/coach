@@ -1,13 +1,15 @@
 """`coach sync`: incremental, idempotent fetch -> normalize -> merge -> state/metrics/."""
 
 import datetime as dt
+import re
 
 from coach import clock
 from coach.config import Config, load_config
 from coach.engine.paces import Zones, build_zones, zone_minutes_from_hr
-from coach.engine.parsing import parse_checkin_tag
+from coach.engine.parsing import parse_checkin_tag, parse_metcon_result
 from coach.integrations.base import Sources
 from coach.models import Checkin, DailyMetrics, SessionRecord
+from coach.models.journal import MetconLog, MetconResult
 from coach.models.records import SyncState
 from coach.store import Store
 
@@ -138,6 +140,71 @@ def _plan_link(state: Store, s: SessionRecord, plans: dict | None = None) -> str
     return None
 
 
+METCON_PREFIX = "Metcon: "  # the per-metcon Hevy exercises (push.METCON_PREFIX, DECISIONS 112)
+# a capped for-time piece: the time box holds the cap and the notes say 'capped + 37 reps' (push's score note)
+_CAPPED = re.compile(r"\bcapped\b(?:\s*(?:\+|with|at|:)?\s*(\d+)\s*reps?\b)?", re.IGNORECASE)
+_NOT_CAPPED = re.compile(
+    r"\b(?:not|never|\w+n't|didnt|wasnt|isnt)\s+(?:get\s+|be\s+|been\s+)?capped\b", re.IGNORECASE
+)
+
+
+def metcon_results(s: SessionRecord) -> list[MetconResult]:
+    """Scores the athlete typed into a session's 'Metcon: <name>' exercises (time box, weight box or reps box).
+    RPE comes from the workout notes when given there. Empty sets (not scored) are skipped."""
+    out = []
+    notes = s.notes_untrusted or ""
+    rpe = parse_metcon_result(notes).get("rpe") if notes else None
+    capped = None if _NOT_CAPPED.search(notes) else _CAPPED.search(notes)
+    timed = sum(1 for st in s.sets if st.exercise_name.startswith(METCON_PREFIX) and st.duration_s)
+    for st in s.sets:
+        if not st.exercise_name.startswith(METCON_PREFIX):
+            continue
+        name = st.exercise_name[len(METCON_PREFIX) :]
+        if st.duration_s and capped:  # the time box holds the cap: the score is the reps (CrossFit)
+            # one shared notes field: with two timed metcons the reps can't be told apart
+            reps = int(capped.group(1)) if capped.group(1) and timed == 1 else None
+            res = MetconResult(
+                score_type="time_capped",
+                time_s=int(st.duration_s),
+                total_reps=reps,
+                missing=[] if reps is not None else ["total_reps"],
+            )
+        elif st.duration_s:
+            res = MetconResult(score_type="time", time_s=int(st.duration_s))
+        elif st.weight_kg:
+            res = MetconResult(score_type="load", load_kg=st.weight_kg, total_reps=st.reps)
+        elif st.reps:
+            res = MetconResult(score_type="total_reps", total_reps=st.reps)
+        else:
+            continue
+        kind = "hyrox_sim" if "hyrox" in name.lower() else "metcon"
+        out.append(res.model_copy(update={"name": name, "source": "hevy", "kind": kind, "rpe": rpe}))
+    return out
+
+
+def _store_metcon_results(state: Store, sessions: list[SessionRecord], start: dt.date, end: dt.date) -> int:
+    """Hevy is the source of truth for its own scores: on every day of the synced window, that day's Hevy-read results
+    are replaced by what Hevy holds now (none when a score was cleared or the workout deleted). Chat-logged results
+    stay. Call only when Hevy answered, so a failed fetch never wipes scores."""
+    by_day: dict[dt.date, list[MetconResult]] = {}
+    for s in sessions:
+        if res := metcon_results(s):
+            by_day.setdefault(s.date, []).extend(res)
+    day = start
+    while day <= end:
+        log = state.get("metcon_logs", day.isoformat())
+        res = by_day.get(day, [])
+        if log is not None or res:
+            old = log.results if log else []
+            new = [r for r in old if r.source != "hevy"] + res
+            if not new:  # nothing left (a Hevy-only day cleared): no empty record
+                state.delete("metcon_logs", day.isoformat())
+            elif new != old:
+                state.put("metcon_logs", MetconLog(date=day, results=new))
+        day += dt.timedelta(days=1)
+    return sum(len(r) for r in by_day.values())
+
+
 def sync(
     sources: Sources, state: Store | None = None, today: dt.date | None = None, cfg: Config | None = None
 ) -> dict:
@@ -236,6 +303,8 @@ def sync(
     for s in detail:
         s.planned_session_id = _plan_link(state, s, plans)
         items.append(("session", _session_key(s), s.date, s.model_dump(mode="json", exclude_none=True)))
+    if hevy_w is not None:
+        report["counts"]["metcon_scores"] = _store_metcon_results(state, hevy_w, start, today)
     for s in hevy_w or []:  # the tag is read from Hevy's own notes, never from a merged Garmin description
         tag = parse_checkin_tag(s.notes_untrusted)
         if tag:

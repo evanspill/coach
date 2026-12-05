@@ -77,6 +77,10 @@ class Availability(Model):
 class MetconResult(Model):
     kind: Literal["metcon", "hyrox_sim", "open", "benchmark"] = "metcon"
     score_type: str = "unknown"
+    name: str | None = None  # the metcon's name (its Hevy exercise is 'Metcon: <name>', DECISIONS 112)
+    source: Literal["chat", "hevy"] = "chat"  # hevy: read back by sync from the metcon's own exercise
+    total_reps: int | None = None  # CrossFit-style total (each rep or calorie = 1, every 10 m = 1)
+    load_kg: float | None = None  # load-scored pieces
     time_s: int | None = None
     rounds: int | None = None
     extra_reps: int | None = None

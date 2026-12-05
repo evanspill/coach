@@ -11,6 +11,10 @@ description: Check-in and reflection. Weekly - adherence, what went well and wha
 **Context:** `coach report <metric> --weeks N` (mileage, weight, hrv, rhr, recovery, sleep, e1rm, adherence,
 hard_sets), `coach record list|get` for `week_plans`, `day_records`, `checkins`, `metcon_logs`, `journal`, `block_goals`, `test_sets`,
 `athlete/data/notes.md`.
+Metcon scores: compare a workout with its own past results by `name` (each metcon is its own Hevy exercise,
+DECISIONS 112). When a day has both a `source: hevy` and a chat result for the same workout, the Hevy score wins
+(it is what the athlete typed into the exercise); the chat result adds RPE and movement notes. `time_capped` is
+ranked by `total_reps`, below every finished `time`, as CrossFit ranks a capped score.
 
 ## Weekly review contents
 Adherence (planned vs completed, where coach-initiated swaps aren't misses), running actual vs planned and 80/20,

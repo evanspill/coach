@@ -725,3 +725,46 @@ Each entry: **decision** - why - how to reverse.
     skip Hevy unless they contain a machine segment, at any location: a Z2 bike day is typed `run_easy`, and a long run's bike
     extension rides on an outdoor `run_long`; their Hevy routine then holds just the machine work. Pure run sessions still skip
     Hevy.
+
+112. **Every metcon is its own Hevy exercise, scored in the box that fits** (athlete requests, 2026-12-05: "log the
+    number of reps instead of the time ... mimic how CrossFit scores total reps"; "for time pieces should have a time
+    box ... create a new exercise for each unique Metcon" so scores can be compared over time like a lift's; "if a
+    workout already has a name, we should make sure to use that"). The metcon was pushed as one shared timed `Metcon`
+    exercise prefilled with the time cap, with the score in the workout notes, where nothing read it reliably.
+    - **One exercise per workout.** `hevy_routine` pushes each metcon as its own custom exercise `Metcon: <name>` with
+      one empty set for the score. "Same workout" = same format, cap, rounds, scoring and movements with their
+      reps/calories/distances; loads are left out because they follow the athlete's progress, like a lift's. The
+      signature -> title map lives in `push_ids` (`hevy-metcon:<signature>`, saved by live pushes only, standing
+      routines included), so a repeated workout always lands on its exercise and a different workout that reuses a
+      name gets a numbered title (`Metcon: 10-min AMRAP 2`) instead of mixing scores. Needs Hevy Pro (unlimited
+      custom exercises; the athlete has it). The old shared `Metcon` exercise stays in Hevy with its history.
+    - **Names.** A workout that matches an established one as written uses its official name: CrossFit benchmarks
+      ("the Girls" such as Fran, Grace, Helen, Cindy; Hero workouts such as Murph; CrossFit's 15 benchmark list) and
+      past Open workouts by number ("Open 24.2"). A scaled or modified version is not that workout and must not
+      carry the bare name (it gets "Fran (scaled: 65 lb, ring rows)" or its own name); the signature check numbers
+      it anyway if it does. Everything else gets a short, specific, reusable name.
+    - **Scoring follows CrossFit.** In the Open a for-time piece finished under the cap is scored by time, and a
+      capped one by total reps completed (with a tiebreak time); AMRAPs are scored by reps. Here the exercise type
+      follows `score_type`: `time` -> a duration exercise (finish time in the time box; capped -> the cap, plus
+      "capped + N reps" in the notes), `load` -> weight and reps, everything else -> reps only (total reps).
+    - **Counting** is fixed and stated in every note: each rep or calorie is one rep (Open calorie rows score the
+      monitor's calories); every 10 m is one rep, rounded down, as in Open 24.2 ("10 meters = 1 rep, rounded down").
+      The first version counted every metre as a rep, which let a 500 m row outweigh 15 burpees ~33:1 (code
+      review); at 10 m per rep it is worth 50. The note gives the reps in one round, the total for all rounds and a
+      "1 round + 10" example. Runs described only in the stimulus text are not counted.
+    - **Read back.** `coach sync` reads each `Metcon: <name>` set the athlete filled in (time, weight or reps; RPE
+      from the workout notes) into that day's `metcon_logs` as `source: hevy` results. A time with "capped" in the
+      workout notes is stored as `time_capped` with the reps from "capped + N reps" (`missing: total_reps` when no
+      count is given), so a capped piece never reads as a finish at the cap. Hevy is the source of truth for its own
+      scores: on every day of the synced window, that day's Hevy-read results are replaced by what Hevy holds now
+      (a cleared score or a deleted workout removes them), only when the Hevy fetch succeeded; chat-logged results
+      stay. When both exist for one workout, the Hevy score wins and the chat result adds RPE and notes (`review`).
+      This precedence is skill guidance for `review`, not code: chat results carry no workout name, so pairing them
+      with a Hevy result is a judgment call. "Capped" is read from the one workout-notes field Hevy has: "not
+      capped" / "didn't get capped" don't count, and with two timed metcons in one session both are marked capped
+      with the reps left `missing` (one notes field can't say which). A cleared Hevy-only day leaves no empty record.
+    - **Follow-up, not enforced yet:** "the planned rounds must fit the cap" (design-session, after 2026-12-05's four
+      Hyrox rounds with 1.6 km of running each in 20 min) is skill guidance only; a `coach validate` check would need
+      per-movement time estimates and is left for a later change.
+    Sources: CrossFit Open workout pages and standards on games.crossfit.com (2024 Open 24.2, 2025 Open 25.2/25.3);
+    CrossFit's 15 benchmark workouts (crossfit.com/essentials/crossfit-15-benchmarks).

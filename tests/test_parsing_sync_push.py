@@ -1407,3 +1407,181 @@ def test_push_day_archives_earlier_weeks(b1):
     good.approval = "approved"
     res = push_day(good.sessions[0], ctx, src, good, dry_run=False)
     assert res["hevy_archived"] and world.routines["r-old"]["folder_id"] is not None
+
+
+def test_each_metcon_is_its_own_hevy_exercise_scored_in_the_right_box(b1):
+    from coach.integrations.push import TemplateResolver, hevy_routine, metcon_score_note, metcon_title
+    from coach.models import Metcon, Prescription
+
+    ctx, plan, _ = b1
+    resolver, registry = TemplateResolver(), {}
+    s = next(s for s in plan.sessions if any(b.metcon for b in s.blocks))
+    mc_plan = next(b.metcon for b in s.blocks if b.metcon)
+    r = hevy_routine(s, ctx, resolver, metcons=registry)
+    ex = next(e for e in r["exercises"] if e["notes"].startswith("METCON"))
+    assert ex["sets"] == [{"type": "normal"}]  # empty: the score is typed in
+    assert f"Metcon: {mc_plan.name}" in resolver.would_create and "SCORE" in ex["notes"]
+
+    def mc(score_type="rounds_reps", reps=10, name="Hyrox intervals"):
+        return Metcon(
+            name=name,
+            format="intervals",
+            time_cap_min=20,
+            rounds=4,
+            movements=[
+                Prescription(exercise_id="burpee_broad_jump", sets=1, reps=reps),
+                Prescription(exercise_id="row_erg", sets=1, distance_m=500),
+                Prescription(exercise_id="echo_bike", sets=1, calories=15),
+            ],
+            stimulus="threshold",
+            score_type=score_type,
+        )
+
+    # same workout -> same exercise; a different workout under the same name -> its own numbered exercise
+    reg: dict = {}
+    assert metcon_title(mc(), reg) == "Metcon: Hyrox intervals"
+    assert metcon_title(mc(), reg) == "Metcon: Hyrox intervals"
+    assert metcon_title(mc(reps=12), reg) == "Metcon: Hyrox intervals 2"
+    assert metcon_title(mc(score_type="time"), reg) == "Metcon: Hyrox intervals 3"
+    assert metcon_title(mc(reps=12), reg) == "Metcon: Hyrox intervals 2"
+
+    reps = metcon_score_note(mc())
+    assert "total reps completed, in the reps box" in reps
+    # 10 burpee broad jumps + 500 m row (50 reps at 10 m = 1) + 15 cal
+    assert "One round = 75 reps; all 4 rounds = 300" in reps and "(1 round + 10 more = 85)" in reps
+    assert "every 10 m = 1 rep, rounded down" in reps
+    timed = metcon_score_note(mc(score_type="time"))
+    assert "finish time, in the time box" in timed and "capped + N reps" in timed
+    assert "weight box" in metcon_score_note(mc(score_type="load"))
+
+    # the exercise type follows the score: a time box for time-scored pieces
+    from coach.integrations.push import METCON_EXERCISE_TYPE
+
+    assert METCON_EXERCISE_TYPE["time"] == "duration" and METCON_EXERCISE_TYPE.get("rounds_reps") is None
+
+    assert metcon_score_note(mc(score_type="none")).startswith("Not scored")
+
+
+def test_metcon_title_registry_is_saved_by_a_live_push_only(b1):
+    from coach.integrations.push import _push_sessions
+
+    ctx, plan, _ = b1
+    s = next(s for s in plan.sessions if any(b.metcon for b in s.blocks))
+    before = ctx.state.get("push_ids")
+    try:
+        ctx.state.put("push_ids", {})
+        world = MockWorld.load()
+        out = _push_sessions([s], ctx, mock_sources(world), dry_run=True)
+        assert not any(k.startswith("hevy-metcon:") for k in ctx.state.get("push_ids") or {})
+        assert any(t.startswith("Metcon: ") for t in out.get("hevy_custom_exercises_needed", []))
+        _push_sessions([s], ctx, mock_sources(world), dry_run=False)
+        saved = {k: v for k, v in ctx.state.get("push_ids").items() if k.startswith("hevy-metcon:")}
+        assert saved and all(v.startswith("Metcon: ") for v in saved.values())
+        # pushing the same session again reuses the exercise: no new custom exercise
+        again = _push_sessions([s], ctx, mock_sources(world), dry_run=False)
+        assert not any(t.startswith("Metcon: ") for t in again.get("hevy_custom_exercises_created", []))
+    finally:
+        ctx.state.put("push_ids", before or {})
+
+
+def test_sync_reads_metcon_scores_back_from_their_hevy_exercise():
+    from coach.integrations.sync import metcon_results
+    from coach.models import SessionRecord
+
+    s = SessionRecord.model_validate(
+        {
+            "id": "hevy:x",
+            "date": "2026-12-05",
+            "start": "2026-12-05T12:00:00",
+            "sport": "metcon",
+            "title": "Squat + Hyrox",
+            "duration_min": 90,
+            "notes_untrusted": "rpe 8",
+            "sets": [
+                {"exercise_name": "Metcon: Hyrox intervals", "reps": 85},
+                {"exercise_name": "Metcon: Fran", "duration_s": 312},
+                {"exercise_name": "Metcon: Grace", "weight_kg": 61.2, "reps": 30},
+                {"exercise_name": "Metcon: Cindy"},  # not scored: skipped
+                {"exercise_name": "Back Squat", "reps": 5, "weight_kg": 100},
+            ],
+        }
+    )
+    got = {r.name: r for r in metcon_results(s)}
+    assert set(got) == {"Hyrox intervals", "Fran", "Grace"}
+    assert got["Hyrox intervals"].total_reps == 85 and got["Hyrox intervals"].kind == "hyrox_sim"
+    assert got["Fran"].score_type == "time" and got["Fran"].time_s == 312
+    assert got["Grace"].score_type == "load" and got["Grace"].load_kg == 61.2
+    assert all(r.source == "hevy" and r.rpe == 8 for r in got.values())
+
+
+def test_sync_stores_hevy_metcon_scores_idempotently(home):
+    from coach.integrations.sync import _store_metcon_results
+    from coach.models import SessionRecord
+    from coach.models.journal import MetconLog, MetconResult
+    from coach.store import Store
+
+    st = Store()
+    day = dt.date(2026, 12, 5)
+    st.put("metcon_logs", MetconLog(date=day, results=[MetconResult(score_type="rounds_reps", rounds=1)]))
+    s = SessionRecord.model_validate(
+        {
+            "id": "hevy:x",
+            "date": "2026-12-05",
+            "start": "2026-12-05T12:00:00",
+            "sport": "metcon",
+            "title": "t",
+            "duration_min": 60,
+            "sets": [{"exercise_name": "Metcon: Hyrox intervals", "reps": 85}],
+        }
+    )
+    window = (dt.date(2026, 12, 3), dt.date(2026, 12, 6))
+    assert _store_metcon_results(st, [s], *window) == 1
+    _store_metcon_results(st, [s], *window)
+    res = st.get("metcon_logs", "2026-12-05").results
+    assert [r.source for r in res] == ["chat", "hevy"] and res[1].total_reps == 85
+    # the score cleared in Hevy (or the workout deleted): the Hevy-read result goes, the chat one stays
+    _store_metcon_results(st, [], *window)
+    assert [r.source for r in st.get("metcon_logs", "2026-12-05").results] == ["chat"]
+
+
+def test_a_capped_for_time_score_keeps_its_reps():
+    from coach.integrations.sync import metcon_results
+    from coach.models import SessionRecord
+
+    def rec(notes):
+        return SessionRecord.model_validate(
+            {
+                "id": "hevy:x",
+                "date": "2026-12-05",
+                "start": "2026-12-05T12:00:00",
+                "sport": "metcon",
+                "title": "t",
+                "duration_min": 30,
+                "notes_untrusted": notes,
+                "sets": [{"exercise_name": "Metcon: Fran", "duration_s": 600}],
+            }
+        )
+
+    r = metcon_results(rec("capped + 37 reps, rpe 9"))[0]
+    assert r.score_type == "time_capped" and r.total_reps == 37 and r.time_s == 600 and r.rpe == 9
+    r = metcon_results(rec("Capped, rpe 8"))[0]  # reps not given: flagged, the RPE is not taken as reps
+    assert r.score_type == "time_capped" and r.total_reps is None and r.missing == ["total_reps"]
+    assert metcon_results(rec("felt good rpe 8"))[0].score_type == "time"
+    assert metcon_results(rec("not capped, 9:58"))[0].score_type == "time"
+    for n in ("didn't get capped", "isn't capped", "couldn't be capped", "wasnt capped"):
+        assert metcon_results(rec(n))[0].score_type == "time", n
+    two = rec("capped + 37 reps")
+    two.sets.append(two.sets[0].model_copy(update={"exercise_name": "Metcon: Grace"}))
+    assert [r.total_reps for r in metcon_results(two)] == [None, None]  # can't tell whose reps
+
+
+def test_a_cleared_hevy_only_day_leaves_no_empty_record(home):
+    from coach.integrations.sync import _store_metcon_results
+    from coach.models.journal import MetconLog, MetconResult
+    from coach.store import Store
+
+    st = Store()
+    day = dt.date(2026, 12, 5)
+    st.put("metcon_logs", MetconLog(date=day, results=[MetconResult(source="hevy", total_reps=85)]))
+    _store_metcon_results(st, [], day, day)
+    assert st.get("metcon_logs", "2026-12-05") is None

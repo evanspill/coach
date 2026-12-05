@@ -24,6 +24,15 @@ active joint flags from `coach readiness`.
   snatching.
 - Deload weeks: swap eccentric-heavy / high-impact work (`deload_swap`), cut volume ~40-50%, keep intensity.
 - Metcons state the **intended stimulus**, format, time cap and scaling; Hyrox pieces state run pace and stations.
+- **Metcon names are their Hevy exercise** (`Metcon: <name>`, DECISIONS 112), so scores line up over time. If the
+  workout matches an established one as written, use its official name: CrossFit benchmarks (Fran, Grace, Helen,
+  Cindy, Murph, the CrossFit 15 benchmarks) or past Open workouts ("Open 24.2"). A scaled or modified version gets a
+  qualified name ("Fran (scaled: 65 lb, ring rows)"), never the bare benchmark name. Otherwise give a short, specific
+  name and reuse it exactly whenever the same workout repeats. Pick `score_type` for the box it is logged in:
+  `time` (for time; capped = cap + reps in notes), `rounds_reps` (AMRAP/intervals: total reps), `load` (weight box).
+- **Size the work to fit the cap**: the planned rounds, including any running between stations, must be finishable
+  inside `time_cap_min` at the intended stimulus (2026-12-05: 4 Hyrox rounds with 1.6 km of running each could not
+  fit 20 min).
 - Main lifts: 1-3 RIR (people misjudge RIR by about one rep, so 0 RIR is for tests only). `coach` adds
   warm-up sets to every strength exercise (full ramp for main lifts, fewer for later or isolation work; none for
   holds, jumps, core/prehab or metcon movements, which the warm-up block covers). Don't write warm-up sets yourself.

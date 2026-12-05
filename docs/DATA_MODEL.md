@@ -55,7 +55,7 @@ erDiagram
 | **athlete-reported** | | | | |
 | `checkins` | doc | `Checkin` | `athlete/data/checkins/{key}.json` | check-ins entered in chat, by date |
 | `journal` | doc | `JournalEntry` | `athlete/data/journal/{key}.json` | athlete journal entries |
-| `metcon_logs` | doc | `MetconLog` | `athlete/data/metcons/{key}.json` | mixed-modal results, by date |
+| `metcon_logs` | doc | `MetconLog` | `athlete/data/metcons/{key}.json` | mixed-modal results, by date: chat-logged (`log`) and read back by `coach sync` from each metcon's own Hevy exercise (`source: hevy`, DECISIONS 112) |
 | `health_events` | doc | `HealthEvent` | `athlete/data/health/{key}.json` | red flags, illness, injuries |
 | `availability` | doc | `Availability` | `athlete/data/availability/{key}.json` | travel, gym closures, busy days |
 | `lab_results` | doc | `LabResult` | `athlete/data/labs/{key}.json` | bloodwork markers |
