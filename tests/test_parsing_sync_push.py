@@ -1534,7 +1534,36 @@ def test_sync_stores_hevy_metcon_scores_idempotently(home):
             "sets": [{"exercise_name": "Metcon: Hyrox intervals", "reps": 85}],
         }
     )
-    assert _store_metcon_results(st, [s]) == 1
-    _store_metcon_results(st, [s])
+    window = (dt.date(2026, 12, 3), dt.date(2026, 12, 6))
+    assert _store_metcon_results(st, [s], *window) == 1
+    _store_metcon_results(st, [s], *window)
     res = st.get("metcon_logs", "2026-12-05").results
     assert [r.source for r in res] == ["chat", "hevy"] and res[1].total_reps == 85
+    # the score cleared in Hevy (or the workout deleted): the Hevy-read result goes, the chat one stays
+    _store_metcon_results(st, [], *window)
+    assert [r.source for r in st.get("metcon_logs", "2026-12-05").results] == ["chat"]
+
+
+def test_a_capped_for_time_score_keeps_its_reps():
+    from coach.integrations.sync import metcon_results
+    from coach.models import SessionRecord
+
+    def rec(notes):
+        return SessionRecord.model_validate(
+            {
+                "id": "hevy:x",
+                "date": "2026-12-05",
+                "start": "2026-12-05T12:00:00",
+                "sport": "metcon",
+                "title": "t",
+                "duration_min": 30,
+                "notes_untrusted": notes,
+                "sets": [{"exercise_name": "Metcon: Fran", "duration_s": 600}],
+            }
+        )
+
+    r = metcon_results(rec("capped + 37 reps, rpe 9"))[0]
+    assert r.score_type == "time_capped" and r.total_reps == 37 and r.time_s == 600 and r.rpe == 9
+    r = metcon_results(rec("Capped, rpe 8"))[0]  # reps not given: flagged, the RPE is not taken as reps
+    assert r.score_type == "time_capped" and r.total_reps is None and r.missing == ["total_reps"]
+    assert metcon_results(rec("felt good rpe 8"))[0].score_type == "time"

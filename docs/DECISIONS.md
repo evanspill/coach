@@ -753,8 +753,12 @@ Each entry: **decision** - why - how to reverse.
       review); at 10 m per rep it is worth 50. The note gives the reps in one round, the total for all rounds and a
       "1 round + 10" example. Runs described only in the stimulus text are not counted.
     - **Read back.** `coach sync` reads each `Metcon: <name>` set the athlete filled in (time, weight or reps; RPE
-      from the workout notes) into that day's `metcon_logs` as `source: hevy` results, replacing earlier Hevy-read
-      results of that day and keeping chat-logged ones; empty sets are skipped.
+      from the workout notes) into that day's `metcon_logs` as `source: hevy` results. A time with "capped" in the
+      workout notes is stored as `time_capped` with the reps from "capped + N reps" (`missing: total_reps` when no
+      count is given), so a capped piece never reads as a finish at the cap. Hevy is the source of truth for its own
+      scores: on every day of the synced window, that day's Hevy-read results are replaced by what Hevy holds now
+      (a cleared score or a deleted workout removes them), only when the Hevy fetch succeeded; chat-logged results
+      stay. When both exist for one workout, the Hevy score wins and the chat result adds RPE and notes (`review`).
     - **Follow-up, not enforced yet:** "the planned rounds must fit the cap" (design-session, after 2026-12-05's four
       Hyrox rounds with 1.6 km of running each in 20 min) is skill guidance only; a `coach validate` check would need
       per-movement time estimates and is left for a later change.
