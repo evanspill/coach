@@ -16,10 +16,11 @@ from coach.models.library import SIDES
 RUN_TYPES = {"run_easy", "run_long", "run_quality", "race", "test"}
 
 
-# Metcons are scored CrossFit style: total reps completed, typed into the reps box of a reps-only 'Metcon (reps)'
-# exercise, so the score lives in the exercise itself (DECISIONS 108). Every rep and calorie counts as one rep, every
-# metre as one rep. The old timed 'Metcon' exercise only held the time cap.
-METCON_TITLE = "Metcon (reps)"
+# Every unique metcon is its own Hevy exercise ('Metcon: <name>'), so its scores line up over time like a lift's
+# (DECISIONS 112). The score goes in the exercise: a time-scored piece in a time box, a load-scored piece in the weight
+# box, everything else as total reps in the reps box (each rep, calorie or metre = 1 rep, CrossFit style).
+METCON_PREFIX = "Metcon: "
+METCON_EXERCISE_TYPE = {"time": "duration", "load": "weight_reps"}  # anything else: reps_only
 TIMED_GENERIC = {"warm up", "stretching"}  # Hevy's generic exercises are timed: reps go in the note
 EQUIPMENT = {
     "barbell": "barbell",
@@ -194,26 +195,66 @@ def metcon_rep_count(m) -> int:
     return m.reps or m.calories or m.distance_m or 0
 
 
+def metcon_signature(mc) -> str:
+    """What makes two metcons the same workout: format, cap, rounds, scoring and the movements with their reps,
+    calories and distances. Loads are left out (they follow the athlete's progress, like a lift's)."""
+    moves = ",".join(
+        f"{m.exercise_id}:{m.reps or ''}:{m.calories or ''}:{m.distance_m or ''}" for m in mc.movements
+    )
+    return f"{mc.format}|{mc.time_cap_min:g}|{mc.rounds or ''}|{mc.score_type}|{moves}"
+
+
+def metcon_title(mc, registry: dict) -> str:
+    """The Hevy exercise title for this metcon. The same workout always gets the same title; a different workout
+    that reuses a name gets a numbered title ('Metcon: 10-min AMRAP 2') so scores are never mixed. `registry` is
+    push_ids: 'hevy-metcon:<signature>' -> title."""
+    key = f"hevy-metcon:{metcon_signature(mc)}"
+    if key in registry:
+        return registry[key]
+    taken = {v for k, v in registry.items() if k.startswith("hevy-metcon:")}
+    base = f"{METCON_PREFIX}{mc.name}"
+    title, n = base, 2
+    while title in taken:
+        title, n = f"{base} {n}", n + 1
+    registry[key] = title
+    return title
+
+
 def metcon_score_note(mc) -> str:
-    """How to score a metcon in the reps box: total reps completed, the CrossFit way."""
+    """How to enter this metcon's score in its exercise."""
+    rule = "each rep, calorie or metre = 1 rep"
     per_round = sum(metcon_rep_count(m) for m in mc.movements)
-    parts = ["SCORE = total reps completed, in the reps box (each rep, calorie or metre = 1 rep)."]
+    rounds = ""
     if per_round:
         total = f"; all {mc.rounds} rounds = {per_round * mc.rounds}" if mc.rounds else ""
-        parts.append(f"One round = {per_round} reps{total} (1 round + 10 more = {per_round + 10}).")
+        rounds = f"One round = {per_round} reps{total} (1 round + 10 more = {per_round + 10})."
+    if mc.score_type == "none":
+        return "Not scored. Add RPE to the workout notes."
     if mc.score_type == "time":
-        parts.append(
-            "Finished under the cap? Enter the full rep count and add your finish time to the workout notes."
-        )
+        parts = [
+            "SCORE = finish time, in the time box.",
+            f"Capped? Enter the time cap ({mc.time_cap_min:g} min) and add 'capped + N reps' to the workout notes "
+            f"({rule}).",
+            rounds,
+        ]
+    elif mc.score_type == "load":
+        parts = ["SCORE = heaviest successful load, in the weight box (reps box = reps at that load)."]
+    else:
+        parts = [f"SCORE = total reps completed, in the reps box ({rule}).", rounds]
     parts.append("Add RPE to the workout notes.")
     return " ".join(p for p in parts if p)
 
 
 def hevy_routine(
-    s: Session, ctx: Context, resolver: TemplateResolver | None = None, folder_id=None
+    s: Session,
+    ctx: Context,
+    resolver: TemplateResolver | None = None,
+    folder_id=None,
+    metcons: dict | None = None,
 ) -> dict | None:
     lib = ctx.cfg.library
     resolver = resolver or TemplateResolver()
+    metcons = {} if metcons is None else metcons  # push_ids: metcon signature -> its Hevy exercise title
     exercises: list[dict[str, Any]] = []
     next_superset = 0
     rules = ctx.cfg.training.rules
@@ -237,10 +278,15 @@ def hevy_routine(
             )
             exercises.append(
                 {
-                    "exercise_template_id": resolver.resolve(METCON_TITLE, "reps_only", "other", "full_body"),
+                    "exercise_template_id": resolver.resolve(
+                        metcon_title(mc, metcons),
+                        METCON_EXERCISE_TYPE.get(mc.score_type, "reps_only"),
+                        "other",
+                        "full_body",
+                    ),
                     "notes": f"METCON: {mc.name}. {mc.format.upper()} {mc.time_cap_min:g} min cap. {moves}. Stimulus: {mc.stimulus}. Scaling: {mc.scaling}. "
                     + metcon_score_note(mc),
-                    "sets": [{"type": "normal"}],  # the athlete types the total reps here
+                    "sets": [{"type": "normal"}],  # empty: the athlete types the score here
                 }
             )
             continue
@@ -489,7 +535,7 @@ def _push_sessions(
                 s.location in {"gym", "travel", "home"}
                 and s.type not in {"run_easy", "run_long", "run_quality", "race"}
             ):
-                r = hevy_routine(s, ctx, resolver, folder_id=this_week)
+                r = hevy_routine(s, ctx, resolver, folder_id=this_week, metcons=ids)
                 if r:
                     if dry_run or sources is None:
                         out["hevy"].append(

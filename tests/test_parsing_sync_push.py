@@ -1409,31 +1409,50 @@ def test_push_day_archives_earlier_weeks(b1):
     assert res["hevy_archived"] and world.routines["r-old"]["folder_id"] is not None
 
 
-def test_metcon_is_scored_as_total_reps_in_hevy(b1):
-    from coach.integrations.push import METCON_TITLE, TemplateResolver, hevy_routine, metcon_score_note
+def test_each_metcon_is_its_own_hevy_exercise_scored_in_the_right_box(b1):
+    from coach.integrations.push import TemplateResolver, hevy_routine, metcon_score_note, metcon_title
     from coach.models import Metcon, Prescription
 
     ctx, plan, _ = b1
-    resolver = TemplateResolver()
+    resolver, registry = TemplateResolver(), {}
     s = next(s for s in plan.sessions if any(b.metcon for b in s.blocks))
-    r = hevy_routine(s, ctx, resolver)
-    mc = next(e for e in r["exercises"] if e["notes"].startswith("METCON"))
-    assert mc["sets"] == [{"type": "normal"}]  # reps box left empty for the score
-    assert "total reps" in mc["notes"] and METCON_TITLE in resolver.would_create
+    mc_plan = next(b.metcon for b in s.blocks if b.metcon)
+    r = hevy_routine(s, ctx, resolver, metcons=registry)
+    ex = next(e for e in r["exercises"] if e["notes"].startswith("METCON"))
+    assert ex["sets"] == [{"type": "normal"}]  # empty: the score is typed in
+    assert f"Metcon: {mc_plan.name}" in resolver.would_create and "SCORE" in ex["notes"]
 
-    hyrox = Metcon(
-        name="Hyrox intervals",
-        format="intervals",
-        time_cap_min=20,
-        rounds=4,
-        movements=[
-            Prescription(exercise_id="burpee_broad_jump", sets=1, reps=10),
-            Prescription(exercise_id="row_erg", sets=1, distance_m=500),
-            Prescription(exercise_id="echo_bike", sets=1, calories=15),
-        ],
-        stimulus="threshold",
-        score_type="time",
-    )
-    note = metcon_score_note(hyrox)
-    assert "One round = 525 reps; all 4 rounds = 2100" in note and "(1 round + 10 more = 535)" in note
-    assert "finish time" in note
+    def mc(score_type="rounds_reps", reps=10, name="Hyrox intervals"):
+        return Metcon(
+            name=name,
+            format="intervals",
+            time_cap_min=20,
+            rounds=4,
+            movements=[
+                Prescription(exercise_id="burpee_broad_jump", sets=1, reps=reps),
+                Prescription(exercise_id="row_erg", sets=1, distance_m=500),
+                Prescription(exercise_id="echo_bike", sets=1, calories=15),
+            ],
+            stimulus="threshold",
+            score_type=score_type,
+        )
+
+    # same workout -> same exercise; a different workout under the same name -> its own numbered exercise
+    reg: dict = {}
+    assert metcon_title(mc(), reg) == "Metcon: Hyrox intervals"
+    assert metcon_title(mc(), reg) == "Metcon: Hyrox intervals"
+    assert metcon_title(mc(reps=12), reg) == "Metcon: Hyrox intervals 2"
+    assert metcon_title(mc(score_type="time"), reg) == "Metcon: Hyrox intervals 3"
+    assert metcon_title(mc(reps=12), reg) == "Metcon: Hyrox intervals 2"
+
+    reps = metcon_score_note(mc())
+    assert "total reps completed, in the reps box" in reps
+    assert "One round = 525 reps; all 4 rounds = 2100" in reps and "(1 round + 10 more = 535)" in reps
+    timed = metcon_score_note(mc(score_type="time"))
+    assert "finish time, in the time box" in timed and "capped + N reps" in timed
+    assert "weight box" in metcon_score_note(mc(score_type="load"))
+
+    # the exercise type follows the score: a time box for time-scored pieces
+    from coach.integrations.push import METCON_EXERCISE_TYPE
+
+    assert METCON_EXERCISE_TYPE["time"] == "duration" and METCON_EXERCISE_TYPE.get("rounds_reps") is None

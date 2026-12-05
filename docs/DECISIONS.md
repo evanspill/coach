@@ -726,14 +726,20 @@ Each entry: **decision** - why - how to reverse.
     extension rides on an outdoor `run_long`; their Hevy routine then holds just the machine work. Pure run sessions still skip
     Hevy.
 
-112. **Metcon scores live in the Hevy exercise, as total reps** (athlete request, 2026-12-05: "log the number of
-    reps instead of the time ... mimic how CrossFit scores total reps"). The metcon was pushed as a timed custom
-    `Metcon` exercise prefilled with the time cap, and the score went in the workout notes, where nothing reads it
-    reliably. `hevy_routine` now pushes every metcon as a reps-only custom `Metcon (reps)` exercise with one empty
-    set: the athlete types the total reps completed into the reps box, so the score syncs with the session set.
-    Counting follows CrossFit's reps-scored events: each rep and each calorie is one rep; each metre is one rep too
-    (a convention, chosen so distance stations still count when a piece is capped). The note gives the reps in one
-    round, the total for all rounds and a worked "1 round + 10" example. Time-scored pieces use the same box (a capped
-    for-time score is reps in CrossFit too); a finish under the cap adds the time to the workout notes. Running between
-    stations that is only described in the stimulus text is not counted. Costs one custom-exercise slot; the old
-    `Metcon` exercise stays in Hevy with its history.
+112. **Every metcon is its own Hevy exercise, scored in the box that fits** (athlete requests, 2026-12-05: "log the
+    number of reps instead of the time ... mimic how CrossFit scores total reps"; "for time pieces should have a time
+    box ... create a new exercise for each unique Metcon" so scores can be compared over time like a lift's). The
+    metcon was pushed as one shared timed `Metcon` exercise prefilled with the time cap, with the score in the workout
+    notes, where nothing reads it reliably. `hevy_routine` now pushes each metcon as its own custom exercise
+    `Metcon: <name>` with one empty set for the score. Its type follows `score_type`: `time` -> a duration exercise
+    (finish time in the time box; capped -> the cap, plus "capped + N reps" in the notes, as CrossFit scores a capped
+    piece), `load` -> weight and reps, everything else -> reps only (total reps completed). Counting is fixed and
+    stated in every note: each rep, calorie or metre is one rep (the athlete has no preference as long as it is
+    consistent); the note gives the reps in one round, the total for all rounds and a "1 round + 10" example.
+    Runs described only in the stimulus text are not counted. "Same metcon" means the same format, cap, rounds,
+    scoring and movements with their reps/calories/distances; loads are left out because they follow the athlete's
+    progress. The signature -> title map lives in `push_ids` (`hevy-metcon:<signature>`), so a repeated workout
+    always lands on its exercise and a different workout that reuses a name gets a numbered title
+    (`Metcon: 10-min AMRAP 2`) instead of mixing scores. Workout designers should therefore give a repeated
+    benchmark the same name and a new workout a new one. Needs Hevy Pro (unlimited custom exercises; the athlete has
+    it). The old shared `Metcon` exercise stays in Hevy with its history.
