@@ -256,7 +256,7 @@
     "start_time": "09:30",
     "type": "run_long",
     "title": "Make-up: easy run + Z2 bike (from Fri 12-04)",
-    "intent": "Progressive long run (Z2, marathon-pace finish when ready)",
+    "intent": "Make-up easy run by HR (Whoop Zone 2, 138-152): pace is only a guide, then Z2 bike at the gym",
     "location": "outdoor",
     "route": "farmington_river_trail",
     "expected_minutes": 70,
