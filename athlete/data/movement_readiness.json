@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "families": {
     "hinge": {
       "family": "hinge",
@@ -23,29 +23,22 @@
     },
     "squat": {
       "family": "squat",
-      "rung": 0,
-      "exposures": [
+      "rung": 1,
+      "exposures": [],
+      "history": [
         {
-          "date": "2026-11-20",
-          "rung": 0,
-          "session_pain": 0.0,
-          "stiffness_up": false,
-          "clean": true
-        },
-        {
-          "date": "2026-11-28",
-          "rung": 0,
-          "session_pain": 0.0,
-          "stiffness_up": false,
-          "clean": true
+          "date": "2026-12-06",
+          "from_rung": 0,
+          "to_rung": 1,
+          "reason": "advance: 3 clean exposures (pain <= 2/10, no stiffness rise) at rung 0 (11-20, 11-28, 12-05), 20 days at the rung",
+          "evidence": 3
         }
       ],
-      "history": [],
       "hold_until": null,
       "eccentric_tempo_until": null,
       "form_check_cleared": null,
       "pending_form_check": null,
-      "last_exposure_date": "2026-11-28",
+      "last_exposure_date": "2026-12-05",
       "last_exposure_clean": true
     },
     "press": {
@@ -92,6 +85,13 @@
           "session_pain": 0.0,
           "stiffness_up": false,
           "clean": true
+        },
+        {
+          "date": "2026-12-05",
+          "rung": 0,
+          "session_pain": 0.0,
+          "stiffness_up": false,
+          "clean": true
         }
       ],
       "history": [],
@@ -99,7 +99,7 @@
       "eccentric_tempo_until": null,
       "form_check_cleared": null,
       "pending_form_check": null,
-      "last_exposure_date": "2026-12-02",
+      "last_exposure_date": "2026-12-05",
       "last_exposure_clean": true
     },
     "olympic": {
@@ -126,6 +126,13 @@
           "session_pain": 0.0,
           "stiffness_up": false,
           "clean": true
+        },
+        {
+          "date": "2026-12-05",
+          "rung": 0,
+          "session_pain": 0.0,
+          "stiffness_up": false,
+          "clean": true
         }
       ],
       "history": [],
@@ -133,7 +140,7 @@
       "eccentric_tempo_until": null,
       "form_check_cleared": null,
       "pending_form_check": null,
-      "last_exposure_date": "2026-11-30",
+      "last_exposure_date": "2026-12-05",
       "last_exposure_clean": true
     },
     "kipping": {

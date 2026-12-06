@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-06-weekly-plan-2",
+  "kind": "weekly_plan",
+  "created": "2026-12-06",
+  "created_by": "plan-week",
+  "title": "Week 2026-W50 plan (training)",
+  "what": "see week_plans/2026-W50",
+  "why": "Block 1 week 3. Goal: strict pull-ups 10 -> 12.5. Same skeleton as weeks 1-2: hinge + Open skills + easy run Monday, upper + skills + 10-min AMRAP Tuesday, Zone 2 run + bike Wednesday (golf league night), bike sprints + upper + kipping Thursday (golf sim), long run + Z2 bike Friday, squat + Hyrox Saturday, recovery Sunday. New rungs show up: trap bar low handles (hinge 1), landmine press (press 1), kip swings twice (kipping 1). Running is still rebuilding: only Monday's run happened last week, so runs stay short (1.2 / 1.2 / 1.4 mi) and the bike carries the aerobic volume. Hyrox intervals resized to fit the cap.",
+  "before": null,
+  "after": null,
+  "target": "week_plans/2026-W50",
+  "payload": null,
+  "status": "superseded",
+  "history": [
+    {
+      "at": "2026-12-06",
+      "status": "pending",
+      "note": ""
+    },
+    {
+      "at": "2026-12-06",
+      "status": "superseded",
+      "note": "replaced by a newer proposal"
+    }
+  ]
+}
