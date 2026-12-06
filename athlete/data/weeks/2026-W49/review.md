@@ -1,7 +1,7 @@
 # Week 2026-W49 review (training, Block 1 week 2)
 
-- **Adherence:** 3 of 5 training days done as planned, 1 partly, 1 missed. Mon hinge + run done; Tue upper missed (furnace repair) and moved whole to Wed, where strength, skill and accessories were done but the 10-min AMRAP and easy run were skipped (out of time); Thu sprints + upper + kip swings done; Fri long run + Z2 bike missed (contractors at home); Sat squat + Hyrox done. Home repairs, not motivation, drove every miss (journal 12-05). No make-ups.
-- **Running:** 1.2 mi actual vs 3.6 mi planned (Mon only), all easy. Two weeks running the plan has been ~1 of 4 mi: the runs that fall off are the ones tacked on at the end of a long session or on a disrupted day.
+- **Adherence:** 3 of 5 training days done as planned, 1 partly, 1 missed. Mon hinge + run done; Tue upper missed (furnace repair) and moved whole to Wed, where strength, skill and accessories were done but the 10-min AMRAP and easy run were skipped (out of time); Thu sprints + upper + kip swings done; Fri long run + Z2 bike missed (contractors at home); Sat squat + Hyrox done. Home repairs, not motivation, drove every miss (journal 12-05). Friday's easy run + Z2 bike made up Sunday 12-06 (offered by the coach on 12-05, done on a Green day).
+- **Running:** 2.4 mi actual vs 3.6 mi planned (Mon + the Sunday make-up), all easy. Two weeks running the plan has been ~1 of 4 mi: the runs that fall off are the ones tacked on at the end of a long session or on a disrupted day.
 - **Readiness:** green x6. Recovery drifted lower through the week and the 7-day HRV trend sits near the bottom of its band but never below it. HRV-trend count: 0 Yellow days, 0 session changes.
 - **Sleep:** ~7.8 h average. Fine.
 - **Weight trend:** ~90.7 kg, up ~0.8 kg on the week (maintenance target). Only one weigh-in since 11-23: weigh in a few mornings this week so the trend means something.
