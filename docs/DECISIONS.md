@@ -768,3 +768,22 @@ Each entry: **decision** - why - how to reverse.
       per-movement time estimates and is left for a later change.
     Sources: CrossFit Open workout pages and standards on games.crossfit.com (2024 Open 24.2, 2025 Open 25.2/25.3);
     CrossFit's 15 benchmark workouts (crossfit.com/essentials/crossfit-15-benchmarks).
+
+113. **A replaced session edits what was pushed for its day** (athlete report, 2026-12-07: "when a workout gets
+    updated, a new workout gets pushed to Hevy alongside the original. Is it not possible to edit the existing
+    workout, or delete the old one?"). `coach push` already edits in place (Hevy `PUT /routines/{id}`, Intervals
+    bulk upsert by `external_id`), but both are keyed by session id, and a swap that changes the session id (the
+    2026-12-06 recovery walk replaced by a make-up run; 2026-11-20 Z2 bike -> test) created a second routine. The
+    public Hevy API has no DELETE for routines (decision 103), so the old one stayed.
+    - **One session per day** (decision 102): a session pushed earlier for the same date under another id, not
+      archived and not part of the current push, was replaced. Its Hevy routine id and Intervals external id pass
+      to the new session (`_take`), so the existing workout and calendar event are edited, not duplicated.
+      Sessions pushed together never take each other's routine (a future two-a-day keeps both).
+    - **Intervals ids are tracked**: `push_ids` keeps `intervals-ext:<session id>` (the external id actually used),
+      so an inherited id survives later re-pushes. Events pushed before this change are found by their default
+      `coach-<session id>` and need nothing migrated.
+    - **What can't be reused is reported**, not silently left: when the new session has no Hevy routine (an outdoor
+      run replacing a lift) or no Intervals event (a lift replacing a run), or the day became rest, the push result
+      lists it under `stale` and the coach tells the athlete to delete it in the app. Deleting in the app is safe:
+      a later push recreates a routine on 404 (decision 103).
+    - Dry runs only look: nothing is handed over or forgotten.
