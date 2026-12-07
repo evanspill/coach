@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-07-illness",
+  "kind": "illness",
+  "start": "2026-12-07",
+  "resolved_on": null,
+  "flag": null,
+  "symptoms": "above_neck",
+  "region": null,
+  "severity": 2,
+  "cleared_by": null,
+  "description_untrusted": "Athlete 2026-12-07 AM: congested, sore throat, ears feel full. Whoop shows respiratory rate and resting HR elevated (objective sign of systemic load; fever/body aches/chest not yet asked)."
+}

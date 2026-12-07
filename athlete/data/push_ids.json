@@ -42,11 +42,7 @@
   "hevy-archived:2026-12-05-squat-hyrox": "Block 1 (coach)",
   "hevy-archived:2026-12-02-upper-skill-run": "Block 1 (coach)",
   "hevy-archived:2026-12-04-long-run": "Block 1 (coach)",
-  "hevy:2026-12-07-lower-force": "c1e55cfe-ad6c-4ac7-89ba-20f91bee5c9e",
-  "intervals-ext:2026-12-07-lower-force": "coach-2026-12-07-lower-force",
   "hevy-metcon:amrap|10||rounds_reps|strict_pull_up:5::,db_hang_clean_and_press_low:10::,ski_erg::12:": "Metcon: 10-min AMRAP",
-  "hevy:2026-12-08-upper-skill-metcon": "ceb9836a-c7bf-4e28-9a0b-5907a74aed50",
-  "intervals-ext:2026-12-08-upper-skill-metcon": "",
   "hevy:2026-12-09-z2-run": "f86f3ac8-29cd-46f5-a448-9a31bed6e5b8",
   "intervals-ext:2026-12-09-z2-run": "coach-2026-12-09-z2-run",
   "hevy:2026-12-10-sprint-upper": "b572465e-f0f9-42e8-99b2-9e77e7349ecb",
@@ -59,5 +55,9 @@
   "hevy:2026-12-13-recovery": "5cf55961-4e3f-4b6a-b7e1-7c2a2dd6822f",
   "intervals-ext:2026-12-13-recovery": "",
   "hevy-archived:2026-12-06-recovery": "Block 1 (coach)",
-  "hevy-archived:2026-12-06-makeup-run": "Block 1 (coach)"
+  "hevy-archived:2026-12-06-makeup-run": "Block 1 (coach)",
+  "hevy:2026-12-07-sick-recovery": "c1e55cfe-ad6c-4ac7-89ba-20f91bee5c9e",
+  "intervals-ext:2026-12-07-sick-recovery": "",
+  "hevy:2026-12-08-sick-recovery": "ceb9836a-c7bf-4e28-9a0b-5907a74aed50",
+  "intervals-ext:2026-12-08-sick-recovery": ""
 }
