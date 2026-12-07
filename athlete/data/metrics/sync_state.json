@@ -11,13 +11,13 @@
       "whoop_backup_days": 0,
       "weigh_ins": 0,
       "metcon_scores": 0,
-      "sessions": 5
+      "sessions": 8
     },
     "stale": [
       "weight: no weigh-in since 2026-11-30"
     ],
     "errors": {},
-    "changed_files": 0,
+    "changed_files": 1,
     "recovery_today": true,
     "whoop_offline": false
   }
