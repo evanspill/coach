@@ -1585,3 +1585,106 @@ def test_a_cleared_hevy_only_day_leaves_no_empty_record(home):
     st.put("metcon_logs", MetconLog(date=day, results=[MetconResult(source="hevy", total_reps=85)]))
     _store_metcon_results(st, [], day, day)
     assert st.get("metcon_logs", "2026-12-05") is None
+
+
+def test_a_replaced_session_edits_the_routine_and_event_already_pushed_for_its_day(b1):
+    from coach.integrations.push import _push_sessions
+
+    ctx, plan, _ = b1
+    lift = next(s for s in plan.sessions if any(b.kind == "strength" for b in s.blocks))
+    run = next(s for s in plan.sessions if s.type in {"run_easy", "run_long"} and s.location == "outdoor")
+    before = ctx.state.get("push_ids")
+    try:
+        ctx.state.put("push_ids", {})
+        world = MockWorld.load()
+        src = mock_sources(world)
+        first = _push_sessions([lift], ctx, src, dry_run=False)
+        rid = first["hevy"][0]["routine_id"]
+        n_routines = len(world.routines)
+        # a swap on the same day under a new session id: the same routine is edited, nothing new appears
+        swap = lift.model_copy(update={"id": f"{lift.date}-swap", "title": "Swapped"})
+        assert _push_sessions([swap], ctx, src, dry_run=True)["hevy"]  # dry run only reports...
+        assert f"hevy:{lift.id}" in ctx.state.get("push_ids")  # ...and hands nothing over
+        out = _push_sessions([swap], ctx, src, dry_run=False)
+        ids = ctx.state.get("push_ids")
+        assert out["hevy"][0]["routine_id"] == rid and len(world.routines) == n_routines
+        assert "Swapped" in world.routines[rid]["title"]
+        assert f"hevy:{lift.id}" not in ids and ids[f"hevy:{swap.id}"] == rid and "stale" not in out
+        # the same for an Intervals run: the new session keeps the old event's external id
+        r1 = run.model_copy(update={"date": lift.date, "id": f"{lift.date}-run"})
+        out = _push_sessions([r1], ctx, src, dry_run=False)
+        ext = ctx.state.get("push_ids")[f"intervals-ext:{r1.id}"]
+        assert out["intervals"] == [ext] == [f"coach-{r1.id}"]
+        # ...the swapped lift had a routine the outdoor run can't reuse: reported for deleting in the app
+        assert out["stale"] == [
+            {"session": swap.id, "hevy_routine_id": rid, "action": "delete it in the Hevy app"}
+        ]
+        r2 = r1.model_copy(update={"id": f"{lift.date}-run-2", "title": "Make-up run"})
+        n_events = len(world.events)
+        out = _push_sessions([r2], ctx, src, dry_run=False)
+        assert out["intervals"] == [ext] and len(world.events) == n_events
+        assert world.events[ext]["name"] == "Make-up run"
+        # two sessions pushed together for one day never take each other's routine
+        a = lift.model_copy(update={"id": f"{lift.date}-am"})
+        b = lift.model_copy(update={"id": f"{lift.date}-pm"})
+        out = _push_sessions([a, b], ctx, src, dry_run=False)
+        assert len({h["routine_id"] for h in out["hevy"]}) == 2
+    finally:
+        ctx.state.put("push_ids", before or {})
+
+
+def test_replacement_handles_legacy_events_partial_pushes_and_failed_edits(b1, monkeypatch):
+    import dataclasses
+    from types import SimpleNamespace as NS
+
+    from coach.integrations.mock import MockHevy
+    from coach.integrations.push import _push_sessions
+
+    ctx, plan, _ = b1
+    lift = next(s for s in plan.sessions if any(b.kind == "strength" for b in s.blocks))
+    run = next(s for s in plan.sessions if s.type in {"run_easy", "run_long"} and s.location == "outdoor")
+    day = lift.date
+    before = ctx.state.get("push_ids")
+    rec = {"rec": None}
+    monkeypatch.setattr(ctx.state, "day_record", lambda d: rec["rec"])
+    try:
+        world = MockWorld.load()
+        src = mock_sources(world)
+        # legacy, run -> run: nothing tracked, only the day record knows the planned run (event `coach-<id>`)
+        ctx.state.put("push_ids", {})
+        old = run.model_copy(update={"date": day, "id": f"{day}-old-run"})
+        new = run.model_copy(update={"date": day, "id": f"{day}-new-run"})
+        rec["rec"] = NS(session=new, planned_session=old)
+        out = _push_sessions([new], ctx, src, dry_run=False)
+        assert out["intervals"] == [f"coach-{old.id}"]
+        # legacy lift (with a run part) -> run: found by its Hevy key; its untracked event id is passed on
+        ctx.state.put("push_ids", {f"hevy:{day}-legacy-lift": "r-legacy"})
+        rec["rec"] = None
+        r2 = run.model_copy(update={"date": day, "id": f"{day}-run-2"})
+        out = _push_sessions([r2], ctx, src, dry_run=False)
+        assert out["intervals"] == [f"coach-{day}-legacy-lift"]
+        assert out["stale"][0]["hevy_routine_id"] == "r-legacy"
+        # a partial push never takes the session the day record still holds (a two-a-day pushed one at a time)
+        am = lift.model_copy(update={"id": f"{day}-am"})
+        pm = lift.model_copy(update={"id": f"{day}-pm"})
+        ctx.state.put("push_ids", {f"hevy:{am.id}": "r-am"})
+        rec["rec"] = NS(session=am, planned_session=am)
+        out = _push_sessions([pm], ctx, src, dry_run=False)
+        ids = ctx.state.get("push_ids")
+        assert ids[f"hevy:{am.id}"] == "r-am" and ids[f"hevy:{pm.id}"] != "r-am" and "stale" not in out
+        # a failed edit keeps the old routine id, so the next push edits it instead of duplicating it
+
+        class DownHevy(MockHevy):
+            def upsert_routine(self, routine, routine_id=None):
+                raise RuntimeError("500")
+
+        ctx.state.put("push_ids", {f"hevy:{lift.id}": "r-old"})
+        rec["rec"] = None
+        swap = lift.model_copy(update={"id": f"{day}-swap"})
+        with pytest.raises(RuntimeError):
+            _push_sessions([swap], ctx, dataclasses.replace(src, hevy=DownHevy(world)), dry_run=False)
+        assert ctx.state.get("push_ids")[f"hevy:{lift.id}"] == "r-old"
+        out = _push_sessions([swap], ctx, src, dry_run=False)
+        assert out["hevy"][0]["routine_id"] == "r-old"
+    finally:
+        ctx.state.put("push_ids", before or {})

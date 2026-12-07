@@ -768,3 +768,28 @@ Each entry: **decision** - why - how to reverse.
       per-movement time estimates and is left for a later change.
     Sources: CrossFit Open workout pages and standards on games.crossfit.com (2024 Open 24.2, 2025 Open 25.2/25.3);
     CrossFit's 15 benchmark workouts (crossfit.com/essentials/crossfit-15-benchmarks).
+
+113. **A replaced session edits what was pushed for its day** (athlete report, 2026-12-07: "when a workout gets
+    updated, a new workout gets pushed to Hevy alongside the original. Is it not possible to edit the existing
+    workout, or delete the old one?"). `coach push` already edits in place (Hevy `PUT /routines/{id}`, Intervals
+    bulk upsert by `external_id`), but both are keyed by session id, and a swap that changes the session id (the
+    2026-12-06 recovery walk replaced by a make-up run; 2026-11-20 Z2 bike -> test) created a second routine. The
+    public Hevy API has no DELETE for routines (decision 103), so the old one stayed.
+    - **One session per day** (decision 102): a session pushed earlier for the same date under another id, not
+      archived, not part of the current push and not the session the day record still holds, was replaced. Its
+      Hevy routine id and Intervals external id pass to the new session (`_take`), so the existing workout and
+      calendar event are edited, not duplicated. The day-record check keeps a partial push (one session of a future
+      two-a-day at a time) from taking the other session over.
+    - **Intervals ids are tracked**: every push records `intervals-ext:<session id>` (the external id actually used,
+      or "" when the session has no event), so an inherited id survives later re-pushes. A replaced session with
+      no such key was pushed before this change: its event, if any, has the default `coach-<session id>`, which is
+      passed on (a bulk upsert by an unknown external id just creates the event). A run-only session from before
+      the change has no key at all, so the day record's planned session id is also a candidate (code review, PR 31).
+    - **Ids move only after the edit succeeds**: a failed Hevy upsert keeps the old routine id, so the next push
+      edits it rather than creating a duplicate (code review, PR 31).
+    - **What can't be reused is reported**, not silently left: when the new session has no Hevy routine (an outdoor
+      run replacing a lift) or no Intervals event (a lift replacing a run), or the day became rest, the push result
+      lists tracked leftovers under `stale` and the coach tells the athlete to delete them in the app. Deleting in
+      the app is safe: a later push recreates a routine on 404 (decision 103). An untracked pre-change event can't
+      be reported (nothing says it exists).
+    - Dry runs only look: nothing is handed over or forgotten.

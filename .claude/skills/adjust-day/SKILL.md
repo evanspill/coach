@@ -34,7 +34,7 @@ adjusted one; the week plan is assembled from these), yesterday's day record, `h
 ## Writes
 `day_records` (`DayRecord`: readiness, weather call, adjusted session, changes with reasons, recovery, nutrition, gear
 alerts, pushed result) via `coach record add day_records --file /tmp/day.json` (fills loads/paces and validates the
-session), then `coach push --day`.
+session), then `coach push --day`. A swap edits the routine/event already pushed for the day; if the result lists `stale` items (the new session has no Hevy routine or no Intervals event), tell the athlete to delete those in the app (decision 113).
 
 ## Hand off to `replan` when
 2+ missed sessions this week, sustained Red, illness, travel, or the change spans more than today.

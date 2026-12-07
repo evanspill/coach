@@ -507,6 +507,65 @@ def intervals_event(s: Session, ctx: Context) -> dict | None:
     }
 
 
+def replaced_session_ids(ids: dict, s: Session, pushing: set[str], held: str | None = None) -> list[str]:
+    """Session ids pushed earlier for the same date as `s` that are not being pushed now: the day's session was
+    replaced (a swap, a make-up, a rest day). `held` is the session the day record still holds (never replaced, so a
+    partial push can't take it over); archived routines (past days) are left alone."""
+    day = s.date.isoformat()
+    out: list[str] = []
+    for key in ids:
+        for prefix in ("hevy:", "intervals-ext:"):
+            if key.startswith(prefix):
+                sid = key[len(prefix) :]
+                if (
+                    sid[:10] == day
+                    and sid != s.id
+                    and sid != held
+                    and sid not in pushing
+                    and sid not in out
+                    and not ids.get(f"hevy-archived:{sid}")
+                ):
+                    out.append(sid)
+    return sorted(out)
+
+
+def _day_session_ids(ctx: Context, s: Session) -> tuple[str | None, str | None]:
+    """(held, planned) for `s`'s date from its day record: the session the record holds now (adjusted, else
+    planned) and the planned one, if there is a record."""
+    rec = ctx.state.day_record(s.date)
+    if rec is None:
+        return None, None
+    cur = rec.session or rec.planned_session
+    return (cur.id if cur else None), (rec.planned_session.id if rec.planned_session else None)
+
+
+def _take(ids: dict, replaced: list[str], prefix: str, keep: bool = False) -> str | None:
+    """Hand a replaced session's Hevy routine id / Intervals external id to the new session (first one wins).
+    `keep` only looks (dry runs, or before the upsert succeeded). Every push records `intervals-ext:<id>` ("" for a
+    session without an event); a replaced session with no such key was pushed before that and may have an event
+    with the default external id `coach-<session id>`, which is passed on (a bulk upsert by an unknown external id
+    just creates the event)."""
+    legacy = [sid for sid in replaced if f"{prefix}:{sid}" not in ids] if prefix == "intervals-ext" else []
+    for sid in replaced:
+        if val := (ids.get if keep else ids.pop)(f"{prefix}:{sid}", None):
+            return val
+    return f"coach-{legacy[0]}" if legacy else None
+
+
+def _forget_replaced(ids: dict, replaced: list[str]) -> list[dict]:
+    """Drop what is left of replaced sessions; anything still out there could not be reused (the new session has
+    no Hevy routine or no Intervals event) and the API can't delete it, so it is reported for deleting in the app."""
+    stale = []
+    for sid in replaced:
+        if rid := ids.pop(f"hevy:{sid}", None):
+            stale.append({"session": sid, "hevy_routine_id": rid, "action": "delete it in the Hevy app"})
+        if ext := ids.pop(f"intervals-ext:{sid}", None):
+            stale.append(
+                {"session": sid, "intervals_external_id": ext, "action": "delete it in Intervals.icu"}
+            )
+    return stale
+
+
 def _push_sessions(
     sessions: list[Session],
     ctx: Context,
@@ -529,8 +588,19 @@ def _push_sessions(
         this_week = None
         if any(s.type != "rest" for s in sessions):
             this_week = folders.resolve(FOLDER_THIS_WEEK)
+        pushing = {s.id for s in sessions}
         for s in sessions:
+            # a day holds one session (DECISIONS 102): one pushed earlier for this date under another id was
+            # replaced, so its Hevy routine / Intervals event is edited in place rather than duplicated (113)
+            held, planned = _day_session_ids(ctx, s)
+            replaced = replaced_session_ids(ids, s, pushing, held)
+            if planned and planned not in {s.id, held} and planned not in replaced and planned not in pushing:
+                # pushed before push_ids tracked Intervals events (a run-only session has no other key): its event
+                # carries the default `coach-<planned id>`, which `_take` hands on
+                replaced.append(planned)
             if s.type == "rest":
+                if replaced and not dry_run and (gone := _forget_replaced(ids, replaced)):
+                    out.setdefault("stale", []).extend(gone)
                 continue
             # run sessions go to Intervals.icu only, unless part is on a machine (a Z2 bike day is typed run_easy;
             # a long run's bike extension): Hevy then carries those segments (decision 111)
@@ -547,14 +617,33 @@ def _push_sessions(
                             {"session": s.id, "routine": r["title"], "exercises": len(r["exercises"])}
                         )
                     else:
-                        rid = sources.hevy.upsert_routine(r, ids.get(f"hevy:{s.id}"))
+                        inherited = (
+                            None if ids.get(f"hevy:{s.id}") else _take(ids, replaced, "hevy", keep=True)
+                        )
+                        rid = sources.hevy.upsert_routine(r, ids.get(f"hevy:{s.id}") or inherited)
+                        if inherited:  # only once the edit went through: a failed push keeps the old id
+                            _take(ids, replaced, "hevy")
                         ids[f"hevy:{s.id}"] = rid
                         # pushed again (a rescheduled day): it's in the current-week folder now, archive it again later
                         ids.pop(f"hevy-archived:{s.id}", None)
                         out["hevy"].append({"session": s.id, "routine_id": rid})
             e = intervals_event(s, ctx)
             if e:
+                ext = (
+                    ids.get(f"intervals-ext:{s.id}")
+                    or _take(ids, replaced, "intervals-ext", keep=dry_run)
+                    or e["external_id"]
+                )
+                e["external_id"] = ext
+                if not dry_run:
+                    ids[f"intervals-ext:{s.id}"] = ext
                 events.append(e)
+            elif not dry_run:
+                ids.setdefault(
+                    f"intervals-ext:{s.id}", ""
+                )  # tracked, no event: nothing for a successor to inherit
+            if replaced and not dry_run and (gone := _forget_replaced(ids, replaced)):
+                out.setdefault("stale", []).extend(gone)
     finally:  # routines already created keep their ids even if a later one fails (a re-push would duplicate them)
         if not dry_run:
             ctx.state.put("push_ids", ids)
