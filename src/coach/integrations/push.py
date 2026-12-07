@@ -507,9 +507,10 @@ def intervals_event(s: Session, ctx: Context) -> dict | None:
     }
 
 
-def replaced_session_ids(ids: dict, s: Session, pushing: set[str]) -> list[str]:
+def replaced_session_ids(ids: dict, s: Session, pushing: set[str], held: str | None = None) -> list[str]:
     """Session ids pushed earlier for the same date as `s` that are not being pushed now: the day's session was
-    replaced (a swap, a make-up, a rest day). Archived routines (past days) are left alone."""
+    replaced (a swap, a make-up, a rest day). `held` is the session the day record still holds (never replaced, so a
+    partial push can't take it over); archived routines (past days) are left alone."""
     day = s.date.isoformat()
     out: list[str] = []
     for key in ids:
@@ -519,6 +520,7 @@ def replaced_session_ids(ids: dict, s: Session, pushing: set[str]) -> list[str]:
                 if (
                     sid[:10] == day
                     and sid != s.id
+                    and sid != held
                     and sid not in pushing
                     and sid not in out
                     and not ids.get(f"hevy-archived:{sid}")
@@ -527,13 +529,27 @@ def replaced_session_ids(ids: dict, s: Session, pushing: set[str]) -> list[str]:
     return sorted(out)
 
 
+def _day_session_ids(ctx: Context, s: Session) -> tuple[str | None, str | None]:
+    """(held, planned) for `s`'s date from its day record: the session the record holds now (adjusted, else
+    planned) and the planned one, if there is a record."""
+    rec = ctx.state.day_record(s.date)
+    if rec is None:
+        return None, None
+    cur = rec.session or rec.planned_session
+    return (cur.id if cur else None), (rec.planned_session.id if rec.planned_session else None)
+
+
 def _take(ids: dict, replaced: list[str], prefix: str, keep: bool = False) -> str | None:
     """Hand a replaced session's Hevy routine id / Intervals external id to the new session (first one wins).
-    `keep` (dry runs) only looks."""
+    `keep` only looks (dry runs, or before the upsert succeeded). Every push records `intervals-ext:<id>` ("" for a
+    session without an event); a replaced session with no such key was pushed before that and may have an event
+    with the default external id `coach-<session id>`, which is passed on (a bulk upsert by an unknown external id
+    just creates the event)."""
+    legacy = [sid for sid in replaced if f"{prefix}:{sid}" not in ids] if prefix == "intervals-ext" else []
     for sid in replaced:
         if val := (ids.get if keep else ids.pop)(f"{prefix}:{sid}", None):
             return val
-    return None
+    return f"coach-{legacy[0]}" if legacy else None
 
 
 def _forget_replaced(ids: dict, replaced: list[str]) -> list[dict]:
@@ -576,7 +592,12 @@ def _push_sessions(
         for s in sessions:
             # a day holds one session (DECISIONS 102): one pushed earlier for this date under another id was
             # replaced, so its Hevy routine / Intervals event is edited in place rather than duplicated (113)
-            replaced = replaced_session_ids(ids, s, pushing)
+            held, planned = _day_session_ids(ctx, s)
+            replaced = replaced_session_ids(ids, s, pushing, held)
+            if planned and planned not in {s.id, held} and planned not in replaced and planned not in pushing:
+                # pushed before push_ids tracked Intervals events (a run-only session has no other key): its event
+                # carries the default `coach-<planned id>`, which `_take` hands on
+                replaced.append(planned)
             if s.type == "rest":
                 if replaced and not dry_run and (gone := _forget_replaced(ids, replaced)):
                     out.setdefault("stale", []).extend(gone)
@@ -596,9 +617,12 @@ def _push_sessions(
                             {"session": s.id, "routine": r["title"], "exercises": len(r["exercises"])}
                         )
                     else:
-                        rid = sources.hevy.upsert_routine(
-                            r, ids.get(f"hevy:{s.id}") or _take(ids, replaced, "hevy")
+                        inherited = (
+                            None if ids.get(f"hevy:{s.id}") else _take(ids, replaced, "hevy", keep=True)
                         )
+                        rid = sources.hevy.upsert_routine(r, ids.get(f"hevy:{s.id}") or inherited)
+                        if inherited:  # only once the edit went through: a failed push keeps the old id
+                            _take(ids, replaced, "hevy")
                         ids[f"hevy:{s.id}"] = rid
                         # pushed again (a rescheduled day): it's in the current-week folder now, archive it again later
                         ids.pop(f"hevy-archived:{s.id}", None)
@@ -614,6 +638,10 @@ def _push_sessions(
                 if not dry_run:
                     ids[f"intervals-ext:{s.id}"] = ext
                 events.append(e)
+            elif not dry_run:
+                ids.setdefault(
+                    f"intervals-ext:{s.id}", ""
+                )  # tracked, no event: nothing for a successor to inherit
             if replaced and not dry_run and (gone := _forget_replaced(ids, replaced)):
                 out.setdefault("stale", []).extend(gone)
     finally:  # routines already created keep their ids even if a later one fails (a re-push would duplicate them)
