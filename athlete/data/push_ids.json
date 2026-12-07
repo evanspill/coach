@@ -43,10 +43,6 @@
   "hevy-archived:2026-12-02-upper-skill-run": "Block 1 (coach)",
   "hevy-archived:2026-12-04-long-run": "Block 1 (coach)",
   "hevy-metcon:amrap|10||rounds_reps|strict_pull_up:5::,db_hang_clean_and_press_low:10::,ski_erg::12:": "Metcon: 10-min AMRAP",
-  "hevy:2026-12-09-z2-run": "f86f3ac8-29cd-46f5-a448-9a31bed6e5b8",
-  "intervals-ext:2026-12-09-z2-run": "coach-2026-12-09-z2-run",
-  "hevy:2026-12-10-sprint-upper": "b572465e-f0f9-42e8-99b2-9e77e7349ecb",
-  "intervals-ext:2026-12-10-sprint-upper": "",
   "hevy:2026-12-11-long-run": "2ff24a6b-e869-44de-9fcf-26f856f87366",
   "intervals-ext:2026-12-11-long-run": "coach-2026-12-11-long-run",
   "hevy-metcon:intervals|22|3|time|burpee_broad_jump:8::,row_erg:::250,farmers_carry:::50,sandbag_lunge:::20": "Metcon: Hyrox threshold: 3 short rounds",
@@ -59,5 +55,8 @@
   "hevy:2026-12-07-sick-recovery": "c1e55cfe-ad6c-4ac7-89ba-20f91bee5c9e",
   "intervals-ext:2026-12-07-sick-recovery": "",
   "hevy:2026-12-08-sick-recovery": "ceb9836a-c7bf-4e28-9a0b-5907a74aed50",
-  "intervals-ext:2026-12-08-sick-recovery": ""
+  "intervals-ext:2026-12-08-sick-recovery": "",
+  "intervals-ext:2026-12-09-z2-run-sick": "coach-2026-12-09-z2-run",
+  "hevy:2026-12-10-easy-sick": "b572465e-f0f9-42e8-99b2-9e77e7349ecb",
+  "intervals-ext:2026-12-10-easy-sick": ""
 }
