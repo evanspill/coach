@@ -1,7 +1,26 @@
 {
   "date": "2026-12-07",
-  "status": "planned",
-  "readiness": null,
+  "status": "complete",
+  "readiness": {
+    "date": "2026-12-07",
+    "state": "green",
+    "reasons": [
+      "recovery under 67 with HRV trend in band"
+    ],
+    "recovery_score": null,
+    "hrv": {
+      "mean7_ln": null,
+      "baseline_ln": null,
+      "lower_band": null,
+      "upper_band": null,
+      "below_days": 0
+    },
+    "rhr_delta": null,
+    "joints": {},
+    "joint_flags": [],
+    "sustained_red": false,
+    "data_missing": []
+  },
   "weather": null,
   "planned_session_id": "2026-12-07-lower-force",
   "planned_session": {
@@ -517,16 +536,540 @@
     "recovery_note": "",
     "shoe": null
   },
-  "session": null,
-  "changes": [],
-  "recovery_prescription": [],
+  "session": {
+    "id": "2026-12-07-lower-force",
+    "date": "2026-12-07",
+    "start_time": "09:30",
+    "type": "lower",
+    "title": "Lower force + Open skills + easy run",
+    "intent": "Heavy hinge 3-5 reps @ 2 RIR + single-leg + hamstrings, then 1.2 mi easy",
+    "location": "gym",
+    "route": null,
+    "expected_minutes": 95,
+    "key": true,
+    "carb_tier": "high",
+    "blocks": [
+      {
+        "kind": "warmup",
+        "title": "Hinge prep: easy bike, McGill Big 3, glute bridge, 90/90 hips",
+        "items": [
+          {
+            "exercise_id": "bike_erg",
+            "sets": 1,
+            "reps": null,
+            "reps_max": null,
+            "duration_s": 240,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": "Raise: start easy, build to a light sweat (RPE 3-5). Echo bike or any bike if the BikeErg is taken.",
+            "ramp": []
+          },
+          {
+            "exercise_id": "cat_cow",
+            "sets": 1,
+            "reps": 6,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": "PT cat-camel: slow, unloaded, mid-range only",
+            "ramp": []
+          },
+          {
+            "exercise_id": "mcgill_curl_up",
+            "sets": 1,
+            "reps": 5,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": "10 s holds",
+            "ramp": []
+          },
+          {
+            "exercise_id": "side_plank",
+            "sets": 1,
+            "reps": null,
+            "reps_max": null,
+            "duration_s": 20,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": true,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          },
+          {
+            "exercise_id": "bird_dog",
+            "sets": 1,
+            "reps": 6,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": true,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          },
+          {
+            "exercise_id": "glute_bridge",
+            "sets": 2,
+            "reps": 8,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": "2-3 s squeeze at the top; hips, not low back",
+            "ramp": []
+          },
+          {
+            "exercise_id": "hip_90_90",
+            "sets": 1,
+            "reps": 6,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": true,
+            "alternating": null,
+            "notes": "active hip rotation both ways; slow on the left (left external rotation is your tightest: GOWOD 2026-01)",
+            "ramp": []
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "power",
+        "title": "Neural primer",
+        "items": [
+          {
+            "exercise_id": "box_jump",
+            "sets": 3,
+            "reps": 3,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 60,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          },
+          {
+            "exercise_id": "med_ball_scoop_toss",
+            "sets": 2,
+            "reps": 3,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 120,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "skill",
+        "title": "Open skills (10 min, fresh, <= 70%)",
+        "items": [
+          {
+            "exercise_id": "snatch_positions_pvc",
+            "sets": 4,
+            "reps": 3,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 4.0,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 90,
+            "per_side": false,
+            "alternating": null,
+            "notes": "positions first; stop when mechanics degrade",
+            "ramp": []
+          },
+          {
+            "exercise_id": "hollow_hold",
+            "sets": 2,
+            "reps": null,
+            "reps_max": null,
+            "duration_s": 20,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 45,
+            "per_side": false,
+            "alternating": null,
+            "notes": "ribs down, squeeze glutes (primer for the swing)",
+            "ramp": []
+          },
+          {
+            "exercise_id": "kip_swing",
+            "sets": 3,
+            "reps": 5,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 60,
+            "per_side": false,
+            "alternating": null,
+            "notes": "kipping rung 1: small, controlled hollow-to-arch swings from active shoulders, no pull; stop the set if the front of the shoulder pinches",
+            "ramp": []
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "strength",
+        "title": "Main lift",
+        "items": [
+          {
+            "exercise_id": "trap_bar_deadlift_low",
+            "sets": 4,
+            "reps": 4,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 2.0,
+            "load_kg": 96.4,
+            "load_lb": 212.5,
+            "load_note": "212.5 lb",
+            "tempo": null,
+            "rest_s": 180,
+            "per_side": false,
+            "alternating": null,
+            "notes": "hinge rung 1 (new): low handles. Trap bar is 75 lb: count it when loading plates. Log RIR on the top sets",
+            "ramp": [
+              {
+                "reps": 4,
+                "load_kg": 47.6,
+                "load_lb": 105.0,
+                "pct": null
+              },
+              {
+                "reps": 3,
+                "load_kg": 65.8,
+                "load_lb": 145.0,
+                "pct": null
+              },
+              {
+                "reps": 1,
+                "load_kg": 83.9,
+                "load_lb": 185.0,
+                "pct": null
+              }
+            ]
+          },
+          {
+            "exercise_id": "bulgarian_split_squat",
+            "sets": 3,
+            "reps": 8,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 2.0,
+            "load_kg": 20.4,
+            "load_lb": 45.0,
+            "load_note": "45 lb DBs",
+            "tempo": null,
+            "rest_s": 150,
+            "per_side": true,
+            "alternating": null,
+            "notes": null,
+            "ramp": [
+              {
+                "reps": 5,
+                "load_kg": 9.1,
+                "load_lb": 20.0,
+                "pct": null
+              },
+              {
+                "reps": 3,
+                "load_kg": 15.9,
+                "load_lb": 35.0,
+                "pct": null
+              }
+            ]
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "hypertrophy",
+        "title": "Accessories",
+        "items": [
+          {
+            "exercise_id": "seated_leg_curl",
+            "sets": 3,
+            "reps": 10,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 2.0,
+            "load_kg": 65.8,
+            "load_lb": 145.0,
+            "load_note": "start at last used (145 lb), adjust to 2 RIR",
+            "tempo": null,
+            "rest_s": 90,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": [
+              {
+                "reps": 5,
+                "load_kg": 38.6,
+                "load_lb": 85.0,
+                "pct": null
+              }
+            ]
+          },
+          {
+            "exercise_id": "calf_raise",
+            "sets": 3,
+            "reps": 12,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 2.0,
+            "load_kg": 31.8,
+            "load_lb": 70.0,
+            "load_note": "start at last used (70 lb), adjust to 2 RIR",
+            "tempo": null,
+            "rest_s": 90,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": [
+              {
+                "reps": 5,
+                "load_kg": 18.1,
+                "load_lb": 40.0,
+                "pct": null
+              }
+            ]
+          },
+          {
+            "exercise_id": "copenhagen_plank",
+            "sets": 2,
+            "reps": null,
+            "reps_max": null,
+            "duration_s": 20,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 90,
+            "per_side": true,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "run",
+        "title": "Easy treadmill run (after lifting)",
+        "items": [],
+        "run": [
+          {
+            "label": "Easy treadmill run",
+            "zone": "Z2",
+            "duration_min": null,
+            "distance_mi": 1.2,
+            "reps": 1,
+            "recovery_min": null,
+            "modality": "run",
+            "terrain": "treadmill",
+            "pace_s_per_mi": [
+              781,
+              864
+            ],
+            "hr_bpm": [
+              138,
+              152
+            ]
+          }
+        ],
+        "metcon": null,
+        "test_id": null,
+        "notes": "Treadmill sets pace and distance; Garmin Treadmill mode, Calibrate & Save at the end."
+      },
+      {
+        "kind": "cooldown",
+        "title": "~3 min easy + slow breathing to HR < 110, then hangs (decompress after hinge/squat)",
+        "items": [
+          {
+            "exercise_id": "easy_cooldown",
+            "sets": 1,
+            "reps": null,
+            "reps_max": null,
+            "duration_s": 180,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          },
+          {
+            "exercise_id": "dead_hang",
+            "sets": 2,
+            "reps": null,
+            "reps_max": null,
+            "duration_s": 30,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      }
+    ],
+    "tests": [],
+    "recovery_note": "",
+    "shoe": null
+  },
+  "changes": [
+    {
+      "what": "None: lower force + Open skills + easy run as pushed",
+      "why": "Green: recovery mid-range with HRV trend in band, resting HR at baseline, no joint flags. Trap bar is 75 lb: load plates for the trap bar, not the SSB; log RIR on the top sets",
+      "kind": "small"
+    }
+  ],
+  "recovery_prescription": [
+    "Normatec boots 20-30 min at the gym after the session",
+    "Evening 10-15 min soft tissue + mobility (hips/hamstrings/calves): foam roller, lacrosse ball, bands, Theragun",
+    "'Evening mobility (coach)' in Hevy (~10 min; Hyperice heat first if the back is tight) + magnesium tonight"
+  ],
   "nutrition": null,
-  "fueling_cue": "",
+  "fueling_cue": "Pre: 30-60 g carbs + sodium (LMNT) 60-90 min out; beet juice + matcha; during: 45-60 g carbs/h + sodium (session > 75 min); after: 40 g protein + carbs within 2 h (high-carb day).",
   "gear_alerts": [],
   "pushed": null,
   "handoffs": [],
   "approvals_pending": [],
-  "stale_sources": [],
+  "stale_sources": [
+    "weight: no weigh-in since 2026-11-30"
+  ],
   "generated_by": "claude",
-  "notification": ""
+  "notification": "GREEN: HRV trend in range, no joint flags.\nToday: Lower force + Open skills + easy run (~95 min, gym). Trap bar low handles 4x4 @ 2 RIR, 212.5 lb; then 1.2 mi easy by HR.\nFuel: carbs + LMNT 60-90 min out; carbs + sodium during; 40 g protein + carbs after.\nTonight: Normatec after; hips/hamstrings/calves mobility + Evening mobility routine, magnesium.\nChanged: nothing, plan as pushed. Trap bar is 75 lb: count it when loading; log RIR on top sets.\nWeigh-in: none since Nov 30, please weigh in."
 }
