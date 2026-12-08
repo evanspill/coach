@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "status": "planned",
+  "status": "complete",
   "readiness": null,
   "weather": null,
   "planned_session_id": "2026-12-08-upper-skill-metcon",
@@ -759,16 +759,26 @@
       "what": "Planned upper strength + skill + metcon -> rest, optional 20 min Z1 walk + mobility",
       "why": "Illness (head cold) with elevated resting HR and respiratory rate on Whoop: easy movement only, nothing hard; the missed key session is not made up by doubling",
       "kind": "session_type_swap"
+    },
+    {
+      "what": "Kept today as the illness easy day despite a Green recovery",
+      "why": "Cold is still active (above the neck): easy movement only until symptoms ease; Wed easy Z2 run is next if they do",
+      "kind": "small"
     }
   ],
-  "recovery_prescription": [],
+  "recovery_prescription": [
+    "Sleep and fluids first; magnesium tonight",
+    "Skip Normatec; gentle mobility only if it feels good"
+  ],
   "nutrition": null,
-  "fueling_cue": "",
+  "fueling_cue": "Sick day: normal meals with protein at each, plenty of fluids + electrolytes; don't under-eat.",
   "gear_alerts": [],
   "pushed": null,
   "handoffs": [],
   "approvals_pending": [],
-  "stale_sources": [],
+  "stale_sources": [
+    "weight: no weigh-in since 2026-11-30"
+  ],
   "generated_by": "claude",
-  "notification": ""
+  "notification": "GREEN: recovery is back up, but the cold is still active.\nToday: sick day, rest; optional 20 min easy walk + mobility (~35 min, home).\nFuel: normal meals, protein each, plenty of fluids + electrolytes.\nTonight: sleep first, magnesium.\nChanged: nothing new (upper + metcon already moved off for the cold). Tomorrow's easy Z2 run is on if symptoms are easing.\nNeed: how do you feel today? Any fever, chills, body aches or chest symptoms?\nWeight: no weigh-in since Nov 30."
 }
