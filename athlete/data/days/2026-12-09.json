@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "status": "planned",
+  "status": "complete",
   "readiness": null,
   "weather": null,
   "planned_session_id": "2026-12-09-z2-run",
@@ -376,16 +376,26 @@
       "what": "Z2 run + 25 min Z2 bike -> Z2 run only (~40 min)",
       "why": "Head cold (above the neck): easy movement only and less total volume while resting HR is up",
       "kind": "small"
+    },
+    {
+      "what": "Kept the shortened easy Z2 run (no bike top-up) despite a Green recovery",
+      "why": "Head cold still open (above the neck, no update since Monday); recovery and resting HR are back to normal, so easy aerobic work is fine, nothing more",
+      "kind": "small"
     }
   ],
-  "recovery_prescription": [],
+  "recovery_prescription": [
+    "Sleep and fluids first; magnesium tonight",
+    "Gentle mobility only if it feels good; skip Normatec"
+  ],
   "nutrition": null,
-  "fueling_cue": "",
+  "fueling_cue": "Light carb snack 60-90 min before the run; normal meals with protein at each, plenty of fluids + electrolytes.",
   "gear_alerts": [],
   "pushed": null,
   "handoffs": [],
   "approvals_pending": [],
-  "stale_sources": [],
+  "stale_sources": [
+    "weight: no weigh-in since 2026-11-30"
+  ],
   "generated_by": "claude",
-  "notification": ""
+  "notification": "GREEN: recovery and resting HR are back to normal; cold still logged as active.\nToday: easy Z2 treadmill run, 1.2 mi by HR (~50 min with prep + mobility, gym). Only if the cold is easing and there's no fever, body aches or chest symptoms; otherwise walk.\nFuel: light carb snack before, fluids + electrolytes.\nTonight: sleep first, magnesium.\nChanged: nothing new (bike top-up already dropped for the cold).\nNeed: how's the cold today? Reply so I can call Thu/Fri.\nWeight: no weigh-in since Nov 30."
 }
