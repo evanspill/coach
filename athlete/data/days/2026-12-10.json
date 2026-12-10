@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "status": "planned",
+  "status": "complete",
   "readiness": null,
   "weather": null,
   "planned_session_id": "2026-12-10-sprint-upper",
@@ -880,16 +880,24 @@
       "what": "Bike sprints + kipping ladder + upper accessories + Z2 bike -> 30 min easy Z2 bike + mobility",
       "why": "Head cold: nothing hard while symptomatic; sprints are still build-ups this week, so little is lost",
       "kind": "session_type_swap"
+    },
+    {
+      "what": "Kept the easy Z2 bike + mobility day despite a Green recovery",
+      "why": "Cold still logged as open with no update since Monday and no sessions logged Tue/Wed; easy aerobic only until it clears",
+      "kind": "small"
     }
   ],
-  "recovery_prescription": [],
+  "recovery_prescription": [
+    "Sleep and fluids first; magnesium tonight",
+    "Venom on back/shoulders if stiff from the sim round; skip Normatec"
+  ],
   "nutrition": null,
-  "fueling_cue": "",
+  "fueling_cue": "Normal meals with protein at each; small carb snack before the bike; fluids + electrolytes.",
   "gear_alerts": [],
   "pushed": null,
   "handoffs": [],
   "approvals_pending": [],
   "stale_sources": [],
   "generated_by": "claude",
-  "notification": ""
+  "notification": "GREEN: recovery is fine; cold still logged as open, so easy only.\nToday: easy Z2 bike 30 min + back/neck/shoulder mobility (~60 min, gym). Only if the cold is easing with no fever, body aches or chest symptoms; otherwise walk or rest.\nFuel: small carb snack before, fluids + electrolytes.\nTonight: sleep first, magnesium.\nChanged: nothing new (sprints + upper already dropped for the cold).\nNeed: how's the cold, and did you run yesterday? Reply so I can call Fri/Sat."
 }
