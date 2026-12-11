@@ -1,9 +1,9 @@
 {
-  "last_sync": "2026-12-10",
+  "last_sync": "2026-12-11",
   "last_report": {
     "window": [
-      "2026-12-06",
-      "2026-12-10"
+      "2026-12-07",
+      "2026-12-11"
     ],
     "counts": {
       "whoop_daily": 75,
@@ -11,7 +11,7 @@
       "whoop_backup_days": 6,
       "weigh_ins": 1,
       "metcon_scores": 0,
-      "sessions": 4
+      "sessions": 1
     },
     "stale": [],
     "errors": {},
