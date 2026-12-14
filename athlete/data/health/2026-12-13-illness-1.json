@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-13-illness-1",
+  "kind": "illness",
+  "start": "2026-12-13",
+  "resolved_on": "2026-12-13",
+  "flag": null,
+  "symptoms": "below_neck",
+  "region": null,
+  "severity": null,
+  "cleared_by": null,
+  "description_untrusted": "Duplicate created by the chat parser on 2026-12-13; merged into 2026-12-07-illness (same illness: cold that developed a cough). Closed as a duplicate, not a recovery."
+}

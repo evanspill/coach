@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-13-weekly-plan-1",
+  "kind": "weekly_plan",
+  "created": "2026-12-13",
+  "created_by": "plan-week",
+  "title": "Week 2026-W51 plan (deload)",
+  "what": "see week_plans/2026-W51",
+  "why": "Block 1 week 4 (planned deload). The head cold has turned into a cough with congestion, which counts as below the neck: no training until it clears. Every day is rest for now. As soon as the cough and congestion are gone (and no fever for 24 h), the rest of the week becomes the graded return: day 1 Z1 walk, day 2 easy Z2, then deload-volume lifting, which this week was going to be anyway.",
+  "before": null,
+  "after": null,
+  "target": "week_plans/2026-W51",
+  "payload": null,
+  "status": "pending",
+  "history": [
+    {
+      "at": "2026-12-13",
+      "status": "pending",
+      "note": ""
+    }
+  ]
+}

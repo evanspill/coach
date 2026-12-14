@@ -4,9 +4,9 @@
   "start": "2026-12-07",
   "resolved_on": null,
   "flag": null,
-  "symptoms": "above_neck",
+  "symptoms": "below_neck",
   "region": null,
   "severity": 2,
   "cleared_by": null,
-  "description_untrusted": "Athlete 2026-12-07 AM: congested, sore throat, ears feel full. Whoop shows respiratory rate and resting HR elevated (objective sign of systemic load; fever/body aches/chest not yet asked)."
+  "description_untrusted": "Athlete 2026-12-07 AM: congested, sore throat, ears feel full; Whoop respiratory rate and resting HR elevated. Athlete 2026-12-13 PM: out sick the whole week (no training 12-07 to 12-13); the cold lingered and a cough developed; still coughing and congested on 12-13. Cough treated as below the neck (SAFETY: chest symptoms): no training until it resolves, then graded return. Fever not yet asked."
 }

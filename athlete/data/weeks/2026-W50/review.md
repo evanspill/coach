@@ -28,3 +28,6 @@ The cold is still logged as open, so the validator refuses any lifting or metcon
 
 ## Question for the athlete
 - How's the cold: gone, or still above the neck? And what got done this week?
+
+## Update (Sun 12-13 evening, athlete)
+Out sick the whole week: no training 12-07 to 12-13 (adherence 0, all illness, not a miss). The cold developed a cough; still coughing and congested. That counts as below the neck, so the W51 deload draft above is on hold: W51 is saved as rest days (proposal 2026-12-13-weekly-plan-1) and becomes the graded return once the cough clears and there's no fever for 24 h.
