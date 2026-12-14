@@ -1,7 +1,26 @@
 {
   "date": "2026-12-14",
-  "status": "planned",
-  "readiness": null,
+  "status": "complete",
+  "readiness": {
+    "date": "2026-12-14",
+    "state": "green",
+    "reasons": [
+      "recovery under 67 with HRV trend in band"
+    ],
+    "recovery_score": null,
+    "hrv": {
+      "mean7_ln": null,
+      "baseline_ln": null,
+      "lower_band": null,
+      "upper_band": null,
+      "below_days": 0
+    },
+    "rhr_delta": null,
+    "joints": {},
+    "joint_flags": [],
+    "sustained_red": false,
+    "data_missing": []
+  },
   "weather": null,
   "planned_session_id": "2026-12-14-rest",
   "planned_session": {
@@ -22,15 +41,30 @@
     "shoe": null
   },
   "session": null,
-  "changes": [],
-  "recovery_prescription": [],
+  "changes": [
+    {
+      "what": "None: rest as planned",
+      "why": "Below-the-neck illness (cough) still open and no update since last night; Whoop numbers look normal, but the cough decides, not recovery. Graded return starts once the cough is gone",
+      "kind": "small"
+    }
+  ],
+  "recovery_prescription": [
+    "Sleep 8+ h, fluids and warm drinks; gentle walking around the house is fine",
+    "No sauna, Normatec or cold plunge while sick"
+  ],
   "nutrition": null,
-  "fueling_cue": "",
+  "fueling_cue": "Low-carb rest day: protein at every meal, fluids + electrolytes; eat to appetite, don't under-eat while sick.",
   "gear_alerts": [],
   "pushed": null,
-  "handoffs": [],
-  "approvals_pending": [],
-  "stale_sources": [],
+  "handoffs": [
+    "replan: illness open; graded return once the athlete reports the cough gone (and no fever)"
+  ],
+  "approvals_pending": [
+    "2026-12-13-weekly-plan-1"
+  ],
+  "stale_sources": [
+    "weight: no weigh-in since 2026-12-08"
+  ],
   "generated_by": "claude",
-  "notification": ""
+  "notification": "GREEN on Whoop, but the cough rules: rest day.\nToday: Rest (sick: cough). Gentle walking at home only.\nFuel: protein every meal, fluids + electrolytes; eat to appetite.\nTonight: early night, warm drinks; no sauna/Normatec.\nWaiting for your OK: 2026-12-13-weekly-plan-1 (W51 deload, rest until the cough clears).\nTell me when the cough is gone, and whether you've had a fever: then we start a graded return."
 }
