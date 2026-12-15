@@ -1,12 +1,12 @@
 {
-  "last_sync": "2026-12-14",
+  "last_sync": "2026-12-15",
   "last_report": {
     "window": [
-      "2026-12-10",
-      "2026-12-14"
+      "2026-12-11",
+      "2026-12-15"
     ],
     "counts": {
-      "whoop_daily": 75,
+      "whoop_daily": 74,
       "nutrition_daily": 0,
       "whoop_backup_days": 7,
       "weigh_ins": 0,
@@ -14,11 +14,12 @@
       "sessions": 0
     },
     "stale": [
+      "whoop: today's recovery not available yet",
       "weight: no weigh-in since 2026-12-08"
     ],
     "errors": {},
     "changed_files": 1,
-    "recovery_today": true,
+    "recovery_today": false,
     "whoop_offline": false
   }
 }
