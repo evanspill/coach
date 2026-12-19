@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "status": "planned",
+  "status": "waiting_for_recovery",
   "readiness": null,
   "weather": null,
   "planned_session_id": "2026-12-19-rest",
@@ -22,15 +22,31 @@
     "shoe": null
   },
   "session": null,
-  "changes": [],
-  "recovery_prescription": [],
+  "changes": [
+    {
+      "what": "None: rest as planned",
+      "why": "Below-the-neck illness (cough) still open, no athlete update since 12-13 evening; illness decides, not recovery. Day 13 since the cold started: a doctor check is advised this weekend if the cough is still there",
+      "kind": "small"
+    }
+  ],
+  "recovery_prescription": [
+    "Sleep 8+ h, fluids and warm drinks; gentle walking around the house is fine",
+    "No sauna, Normatec or cold plunge while sick"
+  ],
   "nutrition": null,
-  "fueling_cue": "",
+  "fueling_cue": "Low-carb rest day: protein at every meal, fluids + electrolytes; eat to appetite, don't under-eat while sick.",
   "gear_alerts": [],
   "pushed": null,
-  "handoffs": [],
-  "approvals_pending": [],
-  "stale_sources": [],
+  "handoffs": [
+    "replan: illness open; graded return once the athlete reports the cough gone (and no fever)"
+  ],
+  "approvals_pending": [
+    "2026-12-13-weekly-plan-1"
+  ],
+  "stale_sources": [
+    "whoop: today's recovery not available yet",
+    "weight: no weigh-in since 2026-12-08"
+  ],
   "generated_by": "claude",
-  "notification": ""
+  "notification": "WAITING for Whoop recovery, but the cough rules: rest day either way.\nToday: Rest (sick: cough). Gentle walking at home only.\nFuel: protein every meal, fluids + electrolytes; eat to appetite.\nTonight: early night, warm drinks; no sauna/Normatec.\nWaiting for your OK: 2026-12-13-weekly-plan-1 (W51 deload, rest until the cough clears).\nDay 13: is the cough gone, any fever? If it's still there, please see a doctor this weekend."
 }
