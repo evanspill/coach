@@ -1,0 +1,44 @@
+{
+  "week_id": "2026-W52",
+  "block_id": "2026-27-B1",
+  "week_index": 5,
+  "week_type": "training",
+  "start": "2026-12-21",
+  "deviations": [
+    {
+      "field": "sessions",
+      "planned": "training week: lower heavy, upper heavy, glycolytic metcon, long run 3.3 mi, 8.8 mi total",
+      "actual": "rest every day until the cough clears",
+      "reason": "cough (below the neck, SAFETY) still open with no update since 12-13: no training until it clears and 24 h fever-free; then graded return (day 1 Z1 walk, day 2 easy Z2, day 3+ deload-volume lifting), rebuilt by replan when the athlete reports it's clear"
+    },
+    {
+      "field": "run_miles",
+      "planned": "8.8",
+      "actual": "0.0",
+      "reason": "sick with a cough (below the neck); after two weeks off the run ramp restarts from the graded return, not from 8.8 mi"
+    },
+    {
+      "field": "key_sessions",
+      "planned": "lower_heavy, upper_heavy, glycolytic, long_run",
+      "actual": "none",
+      "reason": "sick with a cough (below the neck): no training until it clears"
+    }
+  ],
+  "generated_by": "claude",
+  "approval": "pending",
+  "rationale": "Block 1 week 5 (training week in the outline). The cough logged 12-13 is still open and there has been no update since, so the illness rule holds: rest every day. The day you report the cough and congestion gone (and no fever for 24 h), the rest of the week becomes the graded return: day 1 Z1 walk, day 2 easy Z2, then the first returning sessions at deload volume (W51's deload never happened). Christmas week: tell me about any travel or gym closures.",
+  "illness_dates": [
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27"
+  ],
+  "travel_dates": [],
+  "focus_points": [
+    "Tell me how the cough is: gone, better, same or worse, and whether you've had a fever.",
+    "Two weeks of cough: please see a doctor this week if it is still there, sooner for fever, breathlessness or chest pain."
+  ]
+}
