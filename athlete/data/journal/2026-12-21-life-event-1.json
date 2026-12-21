@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-21-life-event-1",
+  "date": "2026-12-21",
+  "kind": "life_event",
+  "text": "Illness subsided; ready to resume training (athlete, 12-21). Fever not reported.",
+  "tags": [
+    "illness",
+    "return"
+  ],
+  "session_id": null,
+  "source": "chat"
+}
