@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-21-weekly-plan-2",
+  "kind": "weekly_plan",
+  "created": "2026-12-21",
+  "created_by": "plan-week",
+  "title": "Week 2026-W52 plan (deload)",
+  "what": "see week_plans/2026-W52",
+  "why": "Cough has cleared (athlete, 12-21). Athlete trains Mon-Thu only (Christmas weekend off) and chose to skip the Z1 walk day. Mon easy Z2 bike, then deload-volume lifting Tue/Wed/Thu with one light metcon; Fri-Sun rest. Intensity kept (2 RIR), volume about half. Running restarts next week.",
+  "before": null,
+  "after": null,
+  "target": "week_plans/2026-W52",
+  "payload": null,
+  "status": "pending",
+  "history": [
+    {
+      "at": "2026-12-21",
+      "status": "pending",
+      "note": ""
+    }
+  ]
+}

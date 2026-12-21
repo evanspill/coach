@@ -13,36 +13,36 @@
     },
     {
       "field": "hard_sets",
-      "planned": "training ranges (quads 8-16, hamstrings 6-14, back 10-20 ...)",
-      "actual": "deload volume (quads 6, hamstrings 4, back 6)",
-      "reason": "first week back after a below-the-neck illness: graded return at deload volume, intensity kept"
+      "planned": "training ranges",
+      "actual": "deload volume",
+      "reason": "first week back after a below-the-neck illness, intensity kept"
     },
     {
       "field": "sessions",
       "planned": "lower heavy, upper heavy, glycolytic metcon, Z2 run, squat + Hyrox, long run, recovery",
-      "actual": "Mon Z1 walk, Tue Z2 bike, Wed lower force, Thu upper + light AMRAP, Fri easy run (optional), Sat SSB squat + Z2 bike, Sun recovery",
-      "reason": "graded return after a below-the-neck illness (day 1 Z1, day 2 easy Z2, day 3+ deload volume); no Hyrox or sprints in the first week back"
+      "actual": "Mon Z2 bike, Tue lower force, Wed upper + light AMRAP, Thu SSB squat + Z2 bike, Fri-Sun rest",
+      "reason": "graded return after illness, compressed at the athlete's request (skip the Z1 walk day, train Mon-Thu only over the Christmas weekend)"
     },
     {
       "field": "run_miles",
       "planned": "8.8",
-      "actual": "1.4",
-      "reason": "no running for three weeks (illness); running restarts low and ramps from here, never by catching up"
+      "actual": "0.0",
+      "reason": "three weeks without running and only Mon-Thu available; aerobic work on the bike this week, running restarts next week"
     },
     {
       "field": "key_sessions",
       "planned": "lower_heavy, upper_heavy, glycolytic, long_run",
-      "actual": "lower force (Wed) only",
-      "reason": "graded return: long run and full glycolytic work return next week"
+      "actual": "lower force (Tue), upper (Wed), squat (Thu)",
+      "reason": "graded return; long run and full glycolytic work return next week"
     }
   ],
   "generated_by": "claude",
   "approval": "pending",
-  "rationale": "Cough has cleared (athlete, 12-21). Graded return: Mon Z1 walk, Tue easy Z2 bike, then deload-volume lifting Wed/Thu/Sat with one light metcon, a short optional easy run on Christmas Day, Sunday recovery. Intensity is kept (2 RIR) but volume is about half, so the first week back rebuilds tolerance without risking a relapse.",
+  "rationale": "Cough has cleared (athlete, 12-21). Athlete trains Mon-Thu only (Christmas weekend off) and chose to skip the Z1 walk day. Mon easy Z2 bike, then deload-volume lifting Tue/Wed/Thu with one light metcon; Fri-Sun rest. Intensity kept (2 RIR), volume about half. Running restarts next week.",
   "illness_dates": [],
   "travel_dates": [],
   "focus_points": [
-    "Any cough coming back, fever, chest tightness or unusual breathlessness: stop and tell me.",
+    "Any cough coming back, fever, chest tightness or unusual breathlessness: stop and tell me. Lifting Tuesday only if Monday's bike felt easy.",
     "Log each session in Hevy with a session RPE, and RIR on the trap bar top sets."
   ]
 }

@@ -3,24 +3,43 @@
   "status": "planned",
   "readiness": null,
   "weather": null,
-  "planned_session_id": "2026-12-22-graded-return-z2",
+  "planned_session_id": "2026-12-22-lower-force",
   "planned_session": {
-    "id": "2026-12-22-graded-return-z2",
+    "id": "2026-12-22-lower-force",
     "date": "2026-12-22",
     "start_time": "09:30",
-    "type": "run_easy",
-    "title": "Graded return: easy Z2",
-    "intent": "Day 2 back: easy aerobic only (Z2 bike). Lift on Wednesday only if today felt easy and the cough stayed away.",
+    "type": "lower",
+    "title": "Lower force",
+    "intent": "Deload-volume lower day (first week back): trap bar 2x4 @2 RIR, step-ups; only if Monday felt easy and the cough stayed away.",
     "location": "gym",
     "route": null,
-    "expected_minutes": 45,
-    "key": false,
-    "carb_tier": "moderate",
+    "expected_minutes": 65,
+    "key": true,
+    "carb_tier": "high",
     "blocks": [
       {
         "kind": "warmup",
-        "title": "Full-body prep: cat-camel, McGill Big 3, tibs, pogos, couch stretch, shoulders",
+        "title": "Hinge prep: easy bike, McGill Big 3, glute bridge, 90/90 hips",
         "items": [
+          {
+            "exercise_id": "bike_erg",
+            "sets": 1,
+            "reps": null,
+            "reps_max": null,
+            "duration_s": 240,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": "Raise: start easy, build to a light sweat (RPE 3-5). Echo bike or any bike if the BikeErg is taken.",
+            "ramp": []
+          },
           {
             "exercise_id": "cat_cow",
             "sets": 1,
@@ -37,7 +56,7 @@
             "rest_s": 15,
             "per_side": false,
             "alternating": null,
-            "notes": "PT cat-camel: slow, unloaded",
+            "notes": "PT cat-camel: slow, unloaded, mid-range only",
             "ramp": []
           },
           {
@@ -98,84 +117,8 @@
             "ramp": []
           },
           {
-            "exercise_id": "tib_raise",
-            "sets": 1,
-            "reps": 15,
-            "reps_max": null,
-            "duration_s": null,
-            "distance_m": null,
-            "calories": null,
-            "rir": null,
-            "load_kg": null,
-            "load_lb": null,
-            "load_note": "by feel",
-            "tempo": null,
-            "rest_s": 15,
-            "per_side": false,
-            "alternating": null,
-            "notes": null,
-            "ramp": []
-          },
-          {
-            "exercise_id": "ankle_rocker",
+            "exercise_id": "glute_bridge",
             "sets": 2,
-            "reps": 20,
-            "reps_max": null,
-            "duration_s": null,
-            "distance_m": null,
-            "calories": null,
-            "rir": null,
-            "load_kg": null,
-            "load_lb": null,
-            "load_note": "bodyweight",
-            "tempo": null,
-            "rest_s": 15,
-            "per_side": false,
-            "alternating": null,
-            "notes": null,
-            "ramp": []
-          },
-          {
-            "exercise_id": "couch_stretch",
-            "sets": 1,
-            "reps": null,
-            "reps_max": null,
-            "duration_s": 45,
-            "distance_m": null,
-            "calories": null,
-            "rir": null,
-            "load_kg": null,
-            "load_lb": null,
-            "load_note": "bodyweight",
-            "tempo": null,
-            "rest_s": 15,
-            "per_side": true,
-            "alternating": null,
-            "notes": null,
-            "ramp": []
-          },
-          {
-            "exercise_id": "band_pull_apart",
-            "sets": 1,
-            "reps": 15,
-            "reps_max": null,
-            "duration_s": null,
-            "distance_m": null,
-            "calories": null,
-            "rir": null,
-            "load_kg": null,
-            "load_lb": null,
-            "load_note": null,
-            "tempo": null,
-            "rest_s": 15,
-            "per_side": false,
-            "alternating": null,
-            "notes": null,
-            "ramp": []
-          },
-          {
-            "exercise_id": "thoracic_open_book",
-            "sets": 1,
             "reps": 8,
             "reps_max": null,
             "duration_s": null,
@@ -187,6 +130,282 @@
             "load_note": "bodyweight",
             "tempo": null,
             "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": "2-3 s squeeze at the top; hips, not low back",
+            "ramp": []
+          },
+          {
+            "exercise_id": "hip_90_90",
+            "sets": 1,
+            "reps": 6,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": true,
+            "alternating": null,
+            "notes": "active hip rotation both ways; slow on the left (left external rotation is your tightest: GOWOD 2026-01)",
+            "ramp": []
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "power",
+        "title": "Neural primer",
+        "items": [
+          {
+            "exercise_id": "med_ball_scoop_toss",
+            "sets": 3,
+            "reps": 3,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 60,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          },
+          {
+            "exercise_id": "med_ball_scoop_toss",
+            "sets": 2,
+            "reps": 3,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 120,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "skill",
+        "title": "Open skills (10 min, fresh, <= 70%)",
+        "items": [
+          {
+            "exercise_id": "snatch_positions_pvc",
+            "sets": 4,
+            "reps": 3,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 4.0,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 90,
+            "per_side": false,
+            "alternating": null,
+            "notes": "positions first; stop when mechanics degrade",
+            "ramp": []
+          },
+          {
+            "exercise_id": "kip_swing",
+            "sets": 3,
+            "reps": null,
+            "reps_max": null,
+            "duration_s": 20,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 45,
+            "per_side": false,
+            "alternating": null,
+            "notes": "hollow/arch holds now; kip swings once the rung opens",
+            "ramp": []
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "strength",
+        "title": "Main lift",
+        "items": [
+          {
+            "exercise_id": "trap_bar_deadlift_low",
+            "sets": 2,
+            "reps": 4,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 2.0,
+            "load_kg": 96.4,
+            "load_lb": 212.5,
+            "load_note": "212.5 lb",
+            "tempo": null,
+            "rest_s": 180,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": [
+              {
+                "reps": 4,
+                "load_kg": 47.6,
+                "load_lb": 105.0,
+                "pct": null
+              },
+              {
+                "reps": 3,
+                "load_kg": 65.8,
+                "load_lb": 145.0,
+                "pct": null
+              },
+              {
+                "reps": 1,
+                "load_kg": 83.9,
+                "load_lb": 185.0,
+                "pct": null
+              }
+            ]
+          },
+          {
+            "exercise_id": "step_up_db",
+            "sets": 2,
+            "reps": 8,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 2.0,
+            "load_kg": 18.1,
+            "load_lb": 40.0,
+            "load_note": "40 lb DBs",
+            "tempo": null,
+            "rest_s": 150,
+            "per_side": true,
+            "alternating": null,
+            "notes": null,
+            "ramp": [
+              {
+                "reps": 5,
+                "load_kg": 9.1,
+                "load_lb": 20.0,
+                "pct": null
+              },
+              {
+                "reps": 3,
+                "load_kg": 13.6,
+                "load_lb": 30.0,
+                "pct": null
+              }
+            ]
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "hypertrophy",
+        "title": "Accessories",
+        "items": [
+          {
+            "exercise_id": "seated_leg_curl",
+            "sets": 2,
+            "reps": 10,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 2.0,
+            "load_kg": 65.8,
+            "load_lb": 145.0,
+            "load_note": "start at last used (145 lb), adjust to 2 RIR",
+            "tempo": null,
+            "rest_s": 90,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": [
+              {
+                "reps": 5,
+                "load_kg": 38.6,
+                "load_lb": 85.0,
+                "pct": null
+              }
+            ]
+          },
+          {
+            "exercise_id": "calf_raise",
+            "sets": 2,
+            "reps": 12,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 2.0,
+            "load_kg": 31.8,
+            "load_lb": 70.0,
+            "load_note": "start at last used (70 lb), adjust to 2 RIR",
+            "tempo": null,
+            "rest_s": 90,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": [
+              {
+                "reps": 5,
+                "load_kg": 18.1,
+                "load_lb": 40.0,
+                "pct": null
+              }
+            ]
+          },
+          {
+            "exercise_id": "copenhagen_plank",
+            "sets": 1,
+            "reps": null,
+            "reps_max": null,
+            "duration_s": 20,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 90,
             "per_side": true,
             "alternating": null,
             "notes": null,
@@ -199,33 +418,8 @@
         "notes": ""
       },
       {
-        "kind": "run",
-        "title": "Easy Z2 bike",
-        "items": [],
-        "run": [
-          {
-            "label": "Easy Z2 bike",
-            "zone": "Z2",
-            "duration_min": 30.0,
-            "distance_mi": null,
-            "reps": 1,
-            "recovery_min": null,
-            "modality": "bike",
-            "terrain": "flat",
-            "pace_s_per_mi": null,
-            "hr_bpm": [
-              138,
-              152
-            ]
-          }
-        ],
-        "metcon": null,
-        "test_id": null,
-        "notes": ""
-      },
-      {
         "kind": "cooldown",
-        "title": "~3 min easy + slow breathing to HR < 110, then hangs",
+        "title": "~3 min easy + slow breathing to HR < 110, then hangs (decompress after hinge/squat)",
         "items": [
           {
             "exercise_id": "easy_cooldown",
