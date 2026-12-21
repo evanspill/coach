@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "status": "planned",
+  "status": "waiting_for_recovery",
   "readiness": null,
   "weather": null,
   "planned_session_id": "2026-12-21-graded-return-z2",
@@ -277,15 +277,27 @@
     "shoe": null
   },
   "session": null,
-  "changes": [],
-  "recovery_prescription": [],
+  "changes": [
+    {
+      "what": "None: plan runs as written",
+      "why": "First day back after the cough; Whoop recovery not in yet, plan stands until it is",
+      "kind": "small"
+    }
+  ],
+  "recovery_prescription": [
+    "Easy evening mobility (Evening mobility routine), 10-15 min",
+    "Sleep 8+ h; skip sauna/cold plunge for one more day while you test the lungs"
+  ],
   "nutrition": null,
-  "fueling_cue": "",
+  "fueling_cue": "Moderate-carb day: normal breakfast 1-2 h before; water on the bike; protein-rich meal after.",
   "gear_alerts": [],
   "pushed": null,
   "handoffs": [],
   "approvals_pending": [],
-  "stale_sources": [],
+  "stale_sources": [
+    "whoop: today's recovery not available yet",
+    "weight: no weigh-in in the last 10 days"
+  ],
   "generated_by": "claude",
-  "notification": ""
+  "notification": "WAITING: Whoop recovery not in yet; train the plan as written and tell me when it's in.\nToday: Graded return, easy Z2 bike (~45 min, gym). Stop if the cough comes back or you're breathless.\nFuel: normal breakfast 1-2 h before, water on the bike, protein after.\nTonight: evening mobility, early night.\nAlso: please log a weigh-in (none in 10+ days)."
 }
