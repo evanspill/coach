@@ -2,24 +2,23 @@
   "last_sync": "2026-12-22",
   "last_report": {
     "window": [
-      "2026-12-18",
+      "2026-12-19",
       "2026-12-22"
     ],
     "counts": {
-      "whoop_daily": 73,
+      "whoop_daily": 3,
       "nutrition_daily": 0,
-      "whoop_backup_days": 7,
+      "whoop_backup_days": 0,
       "weigh_ins": 0,
       "metcon_scores": 0,
-      "sessions": 3
+      "sessions": 2
     },
     "stale": [
-      "whoop: no recovery since 2026-12-20",
       "weight: no weigh-in in the last 10 days"
     ],
     "errors": {},
-    "changed_files": 1,
-    "recovery_today": false,
-    "whoop_offline": true
+    "changed_files": 0,
+    "recovery_today": true,
+    "whoop_offline": false
   }
 }
