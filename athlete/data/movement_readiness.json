@@ -103,7 +103,7 @@
         }
       ],
       "history": [],
-      "hold_until": null,
+      "hold_until": "2027-01-11",
       "eccentric_tempo_until": null,
       "form_check_cleared": null,
       "pending_form_check": null,
@@ -151,7 +151,7 @@
         }
       ],
       "history": [],
-      "hold_until": null,
+      "hold_until": "2027-01-11",
       "eccentric_tempo_until": null,
       "form_check_cleared": null,
       "pending_form_check": null,
@@ -194,5 +194,5 @@
       "last_exposure_clean": true
     }
   },
-  "note": "2026-12-03: overhead held at rung 0 despite 3 clean exposures: the PVC overhead squat screen (2026-11-22) showed limited shoulder flexion / T-spine; hold until the transition-week retest (notes 2026-11-22). 2026-12-23: olympic also held at rung 0 for the same screen/retest although it has enough clean exposures; 12-22 exposures logged as clean because no pain was reported (no check-in)"
+  "note": "2026-12-03: overhead held at rung 0 despite 3 clean exposures: the PVC overhead squat screen (2026-11-22) showed limited shoulder flexion / T-spine; hold until the transition-week retest (notes 2026-11-22). 2026-12-23: olympic also held at rung 0 for the same screen/retest although it has enough clean exposures; 12-22 exposures logged as clean because no pain was reported (no check-in). 2026-12-23: overhead and olympic hold set to 2027-01-11, when the PVC overhead squat screen is retested (moved up from the March transition week)"
 }

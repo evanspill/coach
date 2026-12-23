@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-23-config-change-1",
+  "kind": "config_change",
+  "created": "2026-12-23",
+  "created_by": "plan-block",
+  "title": "Align skill work, metcons and ladders with the CrossFit goals",
+  "what": "skills.yaml: peg board has no drills, so it is never auto-programmed. training.yaml: the rotating skill slot is replaced by named goal ladders. Block 1: cleans Mon, kipping + double-unders (+ handstand once unlocked) on the upper day, snatch before squats, kipping + toes-to-bar on the sprint day. Block 2: clean, overhead squat, kipping, double-under, handstand, toes-to-bar, ring muscle-up, wall walk, snatch and overhead ladders. Marathon block: clean, kipping and overhead once a week. Kip swings are set in reps, not 20 s holds. Short metcon pool adds double-unders, DB thrusters and DB snatches (locked ones regress). exercises.yaml: first-load estimates from DB bench: standing landmine press 1.2 -> 0.7, half-kneeling 0.9 -> 0.6.",
+  "why": "Athlete confirmed the CrossFit goals and asked in chat (2026-12-23) for the adjustments so that programming works toward them. The old rotation picked skills in list order, never trained cleans or double-unders, turned handstand/wall-walk turns into hollow holds, and the ladders mostly stopped after the Open. Landmine ratios: 60 lb was prescribed and 40-45 lb done on the half-kneeling press; the standing ratio is a low-confidence starting guess until logged. Checked: tests, 120-day simulations and a 330-day simulation (no added problems vs the old settings).",
+  "before": null,
+  "after": null,
+  "target": null,
+  "payload": null,
+  "status": "approved",
+  "history": [
+    {
+      "at": "2026-12-23",
+      "status": "approved",
+      "note": "athlete asked for these adjustments in chat 2026-12-23"
+    }
+  ]
+}

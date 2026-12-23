@@ -40,7 +40,7 @@ skills:
     gate: {family: kipping, rung: 4}
   peg_board:
     name: Peg board
-    drills: [peg_board_ascent, strict_pull_up]
+    drills: []  # not a CrossFit goal skill: never auto-programmed (athlete, 2026-12-23)
     levels: [strict pull + hang, partial ascent, full ascent, 2+ full ascents]
     competent_level: 2
     current_level: 0

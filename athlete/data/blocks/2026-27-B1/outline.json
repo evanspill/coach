@@ -373,7 +373,7 @@
           11
         ]
       },
-      "notes": ""
+      "notes": "Retest the PVC overhead squat screen (ohs_pvc_screen) in Monday's warm-up, side + front video. Pass: thighs at least parallel, heels down, pipe stays over mid-foot (not in front of the ears). Pass -> the overhead and olympic holds end and each climbs one rung at a time; miss -> keep the mobility work and retest in 2-3 weeks."
     },
     {
       "week_index": 9,
@@ -688,6 +688,11 @@
       "at": "2026-11-23",
       "reason": "single-run spike cap (DECISIONS 105: no run more than 10% over the longest run of the last 30 days)",
       "change": "week 9 long run 4.5 -> 4.4 mi"
+    },
+    {
+      "at": "2026-12-23",
+      "reason": "athlete confirmed the CrossFit goals; overhead access is the main limiter and the March retest came after the Open",
+      "change": "PVC overhead squat screen retest moved to week 8 (2027-01-11), before Open prep"
     }
   ]
 }
