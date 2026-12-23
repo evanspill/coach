@@ -1,10 +1,18 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-23",
   "families": {
     "hinge": {
       "family": "hinge",
       "rung": 1,
-      "exposures": [],
+      "exposures": [
+        {
+          "date": "2026-12-22",
+          "rung": 1,
+          "session_pain": 0.0,
+          "stiffness_up": false,
+          "clean": true
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
@@ -18,7 +26,7 @@
       "eccentric_tempo_until": null,
       "form_check_cleared": null,
       "pending_form_check": null,
-      "last_exposure_date": "2026-11-30",
+      "last_exposure_date": "2026-12-22",
       "last_exposure_clean": true
     },
     "squat": {
@@ -133,6 +141,13 @@
           "session_pain": 0.0,
           "stiffness_up": false,
           "clean": true
+        },
+        {
+          "date": "2026-12-22",
+          "rung": 0,
+          "session_pain": 0.0,
+          "stiffness_up": false,
+          "clean": true
         }
       ],
       "history": [],
@@ -140,7 +155,7 @@
       "eccentric_tempo_until": null,
       "form_check_cleared": null,
       "pending_form_check": null,
-      "last_exposure_date": "2026-12-05",
+      "last_exposure_date": "2026-12-22",
       "last_exposure_clean": true
     },
     "kipping": {
@@ -149,6 +164,13 @@
       "exposures": [
         {
           "date": "2026-12-03",
+          "rung": 1,
+          "session_pain": 0.0,
+          "stiffness_up": false,
+          "clean": true
+        },
+        {
+          "date": "2026-12-22",
           "rung": 1,
           "session_pain": 0.0,
           "stiffness_up": false,
@@ -168,9 +190,9 @@
       "eccentric_tempo_until": null,
       "form_check_cleared": null,
       "pending_form_check": null,
-      "last_exposure_date": "2026-12-03",
+      "last_exposure_date": "2026-12-22",
       "last_exposure_clean": true
     }
   },
-  "note": "2026-12-03: overhead held at rung 0 despite 3 clean exposures: the PVC overhead squat screen (2026-11-22) showed limited shoulder flexion / T-spine; hold until the transition-week retest (notes 2026-11-22)"
+  "note": "2026-12-03: overhead held at rung 0 despite 3 clean exposures: the PVC overhead squat screen (2026-11-22) showed limited shoulder flexion / T-spine; hold until the transition-week retest (notes 2026-11-22). 2026-12-23: olympic also held at rung 0 for the same screen/retest although it has enough clean exposures; 12-22 exposures logged as clean because no pain was reported (no check-in)"
 }

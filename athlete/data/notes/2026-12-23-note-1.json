@@ -1,0 +1,7 @@
+{
+  "id": "2026-12-23-note-1",
+  "date": "2026-12-23",
+  "category": "response",
+  "text": "Standing landmine press (landmine_press) has never been logged; its load comes from estimate_from DB bench x 1.2 and gave 90 lb for 2x5 on 2026-12-23. The half-kneeling ratio (0.9) already overshot (60 lb prescribed, 45 lb done 2026-11-24). Swapped to DB bench 2026-12-23. Before programming the standing landmine press, find a starting load by RIR in the session or lower the ratio (config change: needs athlete OK).",
+  "source": "coach"
+}
