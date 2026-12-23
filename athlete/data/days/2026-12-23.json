@@ -3,9 +3,9 @@
   "status": "complete",
   "readiness": {
     "date": "2026-12-23",
-    "state": "yellow",
+    "state": "green",
     "reasons": [
-      "recovery under 67 with HRV trend below band"
+      "recovery under 67 with HRV trend in band"
     ],
     "recovery_score": null,
     "hrv": {
@@ -571,10 +571,10 @@
     "start_time": "09:30",
     "type": "upper",
     "title": "Upper strength + skill + metcon",
-    "intent": "Deload-volume upper day (first week back): strength at 2 working sets, kip swing fresh, then easy Zone 2 instead of the AMRAP (Yellow).",
+    "intent": "Deload-volume upper day (first week back): strength at 2 working sets, skills fresh, one light 6-min AMRAP.",
     "location": "gym",
     "route": null,
-    "expected_minutes": 100,
+    "expected_minutes": 70,
     "key": true,
     "carb_tier": "moderate",
     "blocks": [
@@ -931,29 +931,109 @@
         "notes": ""
       },
       {
-        "kind": "run",
-        "title": "40 min Z2 (replaces the AMRAP)",
-        "items": [],
-        "run": [
+        "kind": "conditioning",
+        "title": "Metcon ramp: easy erg building to workout pace, then one light practice round",
+        "items": [
           {
-            "label": "40 min Z2 bike",
-            "zone": "Z2",
-            "duration_min": 40.0,
-            "distance_mi": null,
-            "reps": 1,
-            "recovery_min": null,
-            "modality": "bike",
-            "terrain": "flat",
-            "pace_s_per_mi": null,
-            "hr_bpm": [
-              138,
-              152
-            ]
+            "exercise_id": "bike_erg",
+            "sets": 1,
+            "reps": null,
+            "reps_max": null,
+            "duration_s": 150,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 60,
+            "per_side": false,
+            "alternating": null,
+            "notes": "2 min easy, last 30 s at the pace you'll hold in the workout. Any erg. Then one easy practice round of the workout's movements at light load, rest ~1 min and start.",
+            "ramp": []
           }
         ],
+        "run": [],
         "metcon": null,
         "test_id": null,
-        "notes": "Any erg works. Stop if the cough returns or you are unusually breathless."
+        "notes": ""
+      },
+      {
+        "kind": "conditioning",
+        "title": "6-min AMRAP",
+        "items": [],
+        "run": [],
+        "metcon": {
+          "name": "Bike / Pull-up / DB Clean & Press 6",
+          "format": "amrap",
+          "time_cap_min": 6.0,
+          "rounds": null,
+          "movements": [
+            {
+              "exercise_id": "echo_bike",
+              "sets": 1,
+              "reps": null,
+              "reps_max": null,
+              "duration_s": null,
+              "distance_m": null,
+              "calories": 10,
+              "rir": null,
+              "load_kg": null,
+              "load_lb": null,
+              "load_note": null,
+              "tempo": null,
+              "rest_s": null,
+              "per_side": false,
+              "alternating": null,
+              "notes": null,
+              "ramp": []
+            },
+            {
+              "exercise_id": "strict_pull_up",
+              "sets": 1,
+              "reps": 5,
+              "reps_max": null,
+              "duration_s": null,
+              "distance_m": null,
+              "calories": null,
+              "rir": null,
+              "load_kg": null,
+              "load_lb": null,
+              "load_note": "bodyweight",
+              "tempo": null,
+              "rest_s": null,
+              "per_side": false,
+              "alternating": null,
+              "notes": null,
+              "ramp": []
+            },
+            {
+              "exercise_id": "db_hang_clean_and_press_low",
+              "sets": 1,
+              "reps": 10,
+              "reps_max": null,
+              "duration_s": null,
+              "distance_m": null,
+              "calories": null,
+              "rir": null,
+              "load_kg": null,
+              "load_lb": null,
+              "load_note": "by feel",
+              "tempo": null,
+              "rest_s": null,
+              "per_side": false,
+              "alternating": null,
+              "notes": null,
+              "ramp": []
+            }
+          ],
+          "stimulus": "First metcon back after illness: ~75-80% effort, smooth and steady, no redlining; stop if coughing or breathless",
+          "scaling": "Only movements at or below current rungs/skill levels; scale reps before load",
+          "score_type": "rounds_reps"
+        },
+        "test_id": null,
+        "notes": ""
       },
       {
         "kind": "cooldown",
@@ -1015,13 +1095,13 @@
       "kind": "small"
     },
     {
-      "what": "6-min AMRAP (and its ramp) -> 40 min Zone 2 bike; strength kept",
-      "why": "Yellow readiness (recovery under 67 with HRV trend below band)",
+      "what": "Peg board ascent dropped",
+      "why": "never done before (athlete, 12-23), not needed for the Open, and the day has enough pulling for the first week back",
       "kind": "small"
     },
     {
-      "what": "Peg board ascent dropped",
-      "why": "never done before (athlete, 12-23), not needed for the Open, and the day has enough pulling for the first week back",
+      "what": "6-min AMRAP back in as planned (the 40 min Zone 2 swap from earlier today is undone)",
+      "why": "sleep corrected in Whoop (athlete); readiness re-scored Green: recovery just under the green line, HRV trend in band",
       "kind": "small"
     }
   ],
@@ -1036,10 +1116,10 @@
     "fat_g": 72,
     "carbs_g": 364,
     "scaled": false,
-    "peri_workout": "Pre: 30-60 g carbs + sodium (LMNT) 60-90 min out; beet juice + matcha; during: 45-60 g carbs/h + sodium (session > 75 min); after: 40 g protein + carbs within 2 h.",
+    "peri_workout": "Pre: 30-60 g carbs + sodium (LMNT) 60-90 min out; beet juice + matcha; after: 40 g protein + carbs within 2 h.",
     "note": "weekly target (chat: MacroFactor maintenance, 209 g protein / 94 g fat / 288 g carbs per day (2834 kcal))"
   },
-  "fueling_cue": "Pre: 30-60 g carbs + sodium (LMNT) 60-90 min out; beet juice + matcha; during: 45-60 g carbs/h + sodium (session > 75 min); after: 40 g protein + carbs within 2 h.",
+  "fueling_cue": "Pre: 30-60 g carbs + sodium (LMNT) 60-90 min out; beet juice + matcha; after: 40 g protein + carbs within 2 h.",
   "gear_alerts": [],
   "pushed": null,
   "handoffs": [],
@@ -1048,5 +1128,5 @@
     "weight: no weigh-in in the last 10 days"
   ],
   "generated_by": "claude",
-  "notification": "YELLOW: recovery is moderate and the HRV trend just slipped below range.\nToday: Upper strength + kip swing + 40 min Zone 2 bike (~100 min, gym). DB bench and strict pull-ups 2x5 @ 2 RIR.\nChanged: AMRAP -> 40 min Zone 2 (Yellow); peg board dropped (new to you, not needed for the Open); landmine press -> DB bench (untested load estimate).\nFuel: carbs + sodium before and during, protein + carbs within 2 h after.\nTonight: evening mobility (T-spine/shoulders/hips), magnesium."
+  "notification": "GREEN: sleep corrected in Whoop, HRV trend back in range.\nToday: Upper strength + kip swing + light 6-min AMRAP (~70 min, gym). DB bench and strict pull-ups 2x5 @ 2 RIR.\nChanged: AMRAP back in; peg board stays out; landmine press -> DB bench (untested load estimate).\nAMRAP: smooth, about 75-80% effort. Stop if the cough returns or you're unusually breathless.\nFuel: carbs + sodium 60-90 min before, protein + carbs within 2 h after.\nTonight: evening mobility (T-spine/shoulders/hips), magnesium."
 }
