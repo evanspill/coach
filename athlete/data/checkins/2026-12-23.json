@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-23",
+  "joints": {},
+  "sleep_quality": null,
+  "fatigue": null,
+  "stress": null,
+  "soreness": null,
+  "mood": null,
+  "motivation": null,
+  "session_rpe": null,
+  "session_minutes": null,
+  "enjoyment": null,
+  "bar_speed_mps": null,
+  "session_pain": {
+    "kipping": 0.0
+  },
+  "stiffness_up": [],
+  "sleep_note": null,
+  "notes": "\"Kip swings felt good today\" (athlete, chat, in reply to a 0-10 shoulder/back question): taken as no pain, no number given.",
+  "source": "chat"
+}
