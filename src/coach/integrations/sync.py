@@ -182,10 +182,37 @@ def metcon_results(s: SessionRecord) -> list[MetconResult]:
     return out
 
 
+def _same_score(old: MetconResult, new: MetconResult) -> bool:
+    """Whether a stored Hevy result still holds the score Hevy has now. Chat may have detailed it: total reps
+    split into rounds + reps, or the reps Hevy's notes left out of a capped piece."""
+    detailed = old.score_type == "rounds_reps" and new.score_type == "total_reps"
+    reps_ok = old.total_reps == new.total_reps or "total_reps" in new.missing
+    return (
+        old.source == "hevy"
+        and old.name == new.name
+        and (old.score_type == new.score_type or detailed)
+        and (old.time_s, old.load_kg) == (new.time_s, new.load_kg)
+        and reps_ok
+    )
+
+
+def _keep_details(old: list[MetconResult], new: list[MetconResult]) -> list[MetconResult]:
+    """Hevy's results, each keeping the details chat added to it while its score is unchanged (RPE: Hevy's if given)."""
+    left = list(old)
+    out = []
+    for n in new:
+        o = next((x for x in left if _same_score(x, n)), None)
+        if o is not None:
+            left.remove(o)
+            n = o.model_copy(update={"rpe": n.rpe if n.rpe is not None else o.rpe, "kind": n.kind})
+        out.append(n)
+    return out
+
+
 def _store_metcon_results(state: Store, sessions: list[SessionRecord], start: dt.date, end: dt.date) -> int:
     """Hevy is the source of truth for its own scores: on every day of the synced window, that day's Hevy-read results
     are replaced by what Hevy holds now (none when a score was cleared or the workout deleted). Chat-logged results
-    stay. Call only when Hevy answered, so a failed fetch never wipes scores."""
+    stay, and so do details chat added to a Hevy result whose score hasn't changed. Call only when Hevy answered, so a failed fetch never wipes scores."""
     by_day: dict[dt.date, list[MetconResult]] = {}
     for s in sessions:
         if res := metcon_results(s):
@@ -196,7 +223,7 @@ def _store_metcon_results(state: Store, sessions: list[SessionRecord], start: dt
         res = by_day.get(day, [])
         if log is not None or res:
             old = log.results if log else []
-            new = [r for r in old if r.source != "hevy"] + res
+            new = [r for r in old if r.source != "hevy"] + _keep_details(old, res)
             if not new:  # nothing left (a Hevy-only day cleared): no empty record
                 state.delete("metcon_logs", day.isoformat())
             elif new != old:

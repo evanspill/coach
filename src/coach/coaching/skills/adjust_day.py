@@ -7,14 +7,23 @@ from coach.coaching.context import Context
 from coach.coaching.fill import load_changes
 from coach.coaching.skills import design as D
 from coach.coaching.skills import fuel
-from coach.coaching.skills.design import Picker
+from coach.coaching.skills.design import Picker, merge_swapped
 from coach.coaching.skills.plan_week import finalize
 from coach.engine import gear as G
 from coach.engine import loads as L
 from coach.engine import nutrition as nut
 from coach.engine import testing as T
 from coach.engine.weather import weather_call
-from coach.models import Change, DayRecord, Deviation, RunSegment, Session, SessionBlock, WeekPlan
+from coach.models import (
+    Change,
+    DayRecord,
+    Deviation,
+    Prescription,
+    RunSegment,
+    Session,
+    SessionBlock,
+    WeekPlan,
+)
 from coach.models.records import WeatherCall
 
 HARD_TYPES = {
@@ -43,6 +52,7 @@ def _z2_block(location: str, minutes: int = 40, zone: str = "Z2") -> SessionBloc
 def _resubstitute(s: Session, P: Picker, changes: list[Change], why: str) -> None:
     """Swap anything no longer allowed (rungs, joint flags, equipment) using regressions."""
     for b in s.blocks:
+        swapped: list[Prescription] = []
         items = list(b.items) + (list(b.metcon.movements) if b.metcon else [])
         for it in items:
             ex = P.lib.get(it.exercise_id)
@@ -58,12 +68,20 @@ def _resubstitute(s: Session, P: Picker, changes: list[Change], why: str) -> Non
                     )
                 )
                 it.exercise_id = new
+                if not in_metcon:
+                    swapped.append(it)
             elif new is None:
                 changes.append(Change(what=f"dropped {ex.name if ex else it.exercise_id}", why=why))
                 if in_metcon:
                     b.metcon.movements.remove(it)  # type: ignore[union-attr]
                 else:
                     b.items.remove(it)
+        merged = merge_swapped(b.items, swapped)
+        for it in b.items:
+            if not any(it is m for m in merged):
+                name = getattr(P.lib.get(it.exercise_id), "name", it.exercise_id)
+                changes.append(Change(what=f"{name}: one entry, not two", why="the swap duplicated it"))
+        b.items = merged
 
 
 def _weather_route(s: Session, wc: WeatherCall, changes: list[Change]) -> None:

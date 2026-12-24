@@ -1688,3 +1688,46 @@ def test_replacement_handles_legacy_events_partial_pushes_and_failed_edits(b1, m
         assert out["hevy"][0]["routine_id"] == "r-old"
     finally:
         ctx.state.put("push_ids", before or {})
+
+
+def test_sync_keeps_details_chat_added_until_the_hevy_score_changes(home):
+    from coach.integrations.sync import _store_metcon_results
+    from coach.models import SessionRecord
+    from coach.models.journal import MetconLog, MetconResult
+    from coach.store import Store
+
+    st = Store()
+    day = dt.date(2026, 12, 23)
+
+    def synced(notes="", **box):
+        s = SessionRecord.model_validate(
+            {
+                "id": "hevy:x",
+                "date": "2026-12-23",
+                "start": "2026-12-23T12:00:00",
+                "sport": "metcon",
+                "title": "t",
+                "duration_min": 60,
+                "notes_untrusted": notes,
+                "sets": [{"exercise_name": "Metcon: AMRAP 6", **box}],
+            }
+        )
+        _store_metcon_results(st, [s], day, day)
+        return st.get("metcon_logs", day.isoformat()).results
+
+    def stored(**kw):
+        res = MetconResult(source="hevy", name="AMRAP 6", movement_notes=[{"note": "35 lb DBs"}], **kw)
+        st.put("metcon_logs", MetconLog(date=day, results=[res]))
+        return res
+
+    res = stored(score_type="rounds_reps", total_reps=75, rounds=3, extra_reps=0, rpe=7)
+    assert synced(reps=75) == [res]
+    assert synced("rpe 8", reps=75) == [res.model_copy(update={"rpe": 8})]  # Hevy's RPE wins when given
+    got = synced(reps=80)  # corrected in Hevy: the old split no longer describes the score
+    assert len(got) == 1 and got[0].total_reps == 80
+    assert got[0].score_type == "total_reps" and got[0].rounds is None and not got[0].movement_notes
+
+    res = stored(score_type="time_capped", time_s=600, total_reps=37)  # reps given in chat
+    assert synced("capped", duration_s=600) == [res]
+    assert synced("capped + 40 reps", duration_s=600)[0].total_reps == 40
+    assert synced("not capped", duration_s=600)[0].score_type == "time"
