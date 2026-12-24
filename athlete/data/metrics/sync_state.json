@@ -10,14 +10,14 @@
       "nutrition_daily": 0,
       "whoop_backup_days": 0,
       "weigh_ins": 0,
-      "metcon_scores": 0,
-      "sessions": 3
+      "metcon_scores": 1,
+      "sessions": 4
     },
     "stale": [
       "weight: no weigh-in in the last 10 days"
     ],
     "errors": {},
-    "changed_files": 0,
+    "changed_files": 1,
     "recovery_today": true,
     "whoop_offline": false
   }

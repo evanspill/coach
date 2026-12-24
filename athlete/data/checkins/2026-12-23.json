@@ -7,8 +7,8 @@
   "soreness": null,
   "mood": null,
   "motivation": null,
-  "session_rpe": null,
-  "session_minutes": null,
+  "session_rpe": 7.0,
+  "session_minutes": 67.1,
   "enjoyment": null,
   "bar_speed_mps": null,
   "session_pain": {
@@ -16,6 +16,6 @@
   },
   "stiffness_up": [],
   "sleep_note": null,
-  "notes": "\"Kip swings felt good today\" (athlete, chat, in reply to a 0-10 shoulder/back question): taken as no pain, no number given.",
+  "notes": "\"Kip swings felt good today\" (athlete, chat, in reply to a 0-10 shoulder/back question): taken as no pain, no number given. DB bench 2x5 at 75 lb per hand: 2 RIR (athlete). DB hang cleans in the AMRAP: 35 lb per hand.",
   "source": "chat"
 }

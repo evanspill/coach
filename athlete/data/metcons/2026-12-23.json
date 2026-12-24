@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-23",
+  "results": [
+    {
+      "kind": "metcon",
+      "score_type": "rounds_reps",
+      "name": "Bike / Pull-up / DB Clean & Press 6",
+      "source": "hevy",
+      "total_reps": 75,
+      "load_kg": null,
+      "time_s": null,
+      "rounds": 3,
+      "extra_reps": 0,
+      "calories": null,
+      "rpe": null,
+      "open_workout": null,
+      "movement_notes": [
+        {
+          "note": "6-min AMRAP: 10 cal Echo bike, 5 strict pull-ups, 10 DB hang cleans (35 lb per hand). 75 total reps = 3 full rounds, counting calories as reps. Effort target ~75-80%; metcon RPE not given (session RPE 7)."
+        }
+      ],
+      "missing": [],
+      "raw_text_untrusted": ""
+    }
+  ]
+}
