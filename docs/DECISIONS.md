@@ -793,3 +793,16 @@ Each entry: **decision** - why - how to reverse.
       the app is safe: a later push recreates a routine on 404 (decision 103). An untracked pre-change event can't
       be reported (nothing says it exists).
     - Dry runs only look: nothing is handed over or forgotten.
+114. **Sync keeps chat details on a Hevy score; a swap never lists an exercise twice** (athlete reports, 2026-12-24).
+    - **Metcon details:** the athlete gave the rounds, dumbbell load and session context for the 2026-12-23 AMRAP in
+      chat, and they were added to that day's Hevy-read result; every later sync rebuilt the result from Hevy and
+      erased them. A stored Hevy result now keeps its details while Hevy still holds the same score for that metcon
+      (same name, time, load and reps; total reps detailed as rounds + reps count as the same score, and so do reps
+      given in chat for a capped piece whose notes have none). When the score changes in Hevy, the result is replaced
+      whole, because the old details no longer describe it. An RPE in the Hevy notes wins; one removed from the notes
+      stays, since it can't be told from an RPE given in chat. Clearing a score still removes the result (112).
+    - **Duplicate exercises:** on deload weeks the box jumps in the lower primer swap to the med ball scoop toss, which
+      the primer already has, so the session listed it twice (12-22 and 12-24). When a swap lands on an exercise
+      already in the block, one entry stays, the one with more sets; the sets are not added up, because swaps
+      happen on deloads and joint flags, when less is the safe side. This covers sessions built from templates and
+      daily joint-flag/rung swaps (reported as a change). Repeats written on purpose are left alone, as are metcons.

@@ -114,10 +114,32 @@ def _from_spec(
     )
 
 
+def merge_swapped(items: list[Prescription], swapped: list[Prescription]) -> list[Prescription]:
+    """A swap can land on an exercise the block already has (deload: box jump -> med ball toss, next to the toss).
+    Keep one entry, the one with more sets (the earlier on a tie). Repeats no swap caused are left alone."""
+    out = list(items)
+    for sw in swapped:
+        i = next((n for n, x in enumerate(out) if x is sw), None)
+        if i is None:  # already merged away
+            continue
+        j = next((n for n, x in enumerate(out) if n != i and x.exercise_id == sw.exercise_id), None)
+        if j is not None:
+            first, second = sorted((i, j))
+            out.pop(first if out[second].sets > out[first].sets else second)
+    return out
+
+
 def items_block(kind: str, specs, P: Picker, title: str = "", scale_fn=None) -> SessionBlock:
-    return SessionBlock(
-        kind=kind, title=title, items=_items(*(_from_spec(sp, P, kind, scale_fn) for sp in specs))
-    )
+    items: list[Prescription] = []
+    swapped: list[Prescription] = []
+    for sp in specs:
+        it = _from_spec(sp, P, kind, scale_fn)
+        if it is None:
+            continue
+        items.append(it)
+        if not sp.family and it.exercise_id != sp.exercise:
+            swapped.append(it)
+    return SessionBlock(kind=kind, title=title, items=merge_swapped(items, swapped))
 
 
 def warmup(kind: str, P: Picker) -> SessionBlock:

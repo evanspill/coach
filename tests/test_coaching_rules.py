@@ -876,3 +876,44 @@ def test_submit_day_record_lists_recalculated_loads(home):
     own = rec.model_copy(update={"changes": [Change(what=f"{ex.name} swapped load", why="coach")]})
     submit(ctx.state, ctx.cfg, "day_records", own.model_dump(mode="json"), day)
     assert [c.why for c in ctx.state.day_record(day).changes] == ["coach"]
+
+
+def test_a_deload_swap_never_lists_an_exercise_twice(b1):
+    """Box jumps swap to the med ball toss the primer already has (athlete report, 2026-12-24)."""
+    from coach.coaching.skills import design as D
+
+    ctx, _, _ = b1
+    specs = ctx.cfg.training.item_set("primer_lower").items
+    assert [(s.exercise, s.sets) for s in specs] == [("box_jump", 3), ("med_ball_scoop_toss", 2)]
+    blk = D.item_set_block("power", "primer_lower", D.Picker(ctx, "deload"))
+    assert [(i.exercise_id, i.sets) for i in blk.items] == [("med_ball_scoop_toss", 3)]
+    blk = D.item_set_block("power", "primer_lower", D.Picker(ctx, "training"))
+    assert [i.exercise_id for i in blk.items] == ["box_jump", "med_ball_scoop_toss"]
+
+
+def test_merge_swapped_keeps_the_entry_with_more_sets_and_deliberate_repeats():
+    from coach.coaching.skills.design import merge_swapped
+
+    def p(sets, ex="a"):
+        return Prescription(exercise_id=ex, sets=sets, reps=5)
+
+    small, big, other = p(2), p(4), p(3, "b")
+    assert merge_swapped([small, other, big], [small]) == [other, big]
+    assert merge_swapped([big, other, small], [small]) == [big, other]
+    assert merge_swapped([small, big], []) == [small, big]  # written twice on purpose
+    three = [p(3), p(3), p(3)]
+    merged = merge_swapped(three, three[1:])
+    assert len(merged) == 1 and merged[0] is three[0]
+
+
+def test_a_joint_flag_swap_onto_an_exercise_in_the_block_is_merged_and_reported(b1):
+    from coach.coaching.skills.adjust_day import _resubstitute
+    from coach.coaching.skills.design import Picker
+
+    ctx, _, _ = b1
+    s = _warmup_session([("power", {"exercise_id": "box_jump", "sets": 3, "reps": 3})])
+    s.blocks[0].items.append(Prescription(exercise_id="med_ball_scoop_toss", sets=2, reps=3))
+    changes = []
+    _resubstitute(s, Picker(ctx, "training", restricted={"high_impact"}), changes, "joint flag")
+    assert [(i.exercise_id, i.sets) for i in s.blocks[0].items] == [("med_ball_scoop_toss", 3)]
+    assert [c.what for c in changes][-1].endswith("one entry, not two")
