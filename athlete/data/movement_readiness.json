@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "families": {
     "hinge": {
       "family": "hinge",
@@ -100,6 +100,13 @@
           "session_pain": 0.0,
           "stiffness_up": false,
           "clean": true
+        },
+        {
+          "date": "2026-12-23",
+          "rung": 0,
+          "session_pain": 0.0,
+          "stiffness_up": false,
+          "clean": true
         }
       ],
       "history": [],
@@ -107,7 +114,7 @@
       "eccentric_tempo_until": null,
       "form_check_cleared": null,
       "pending_form_check": null,
-      "last_exposure_date": "2026-12-05",
+      "last_exposure_date": "2026-12-23",
       "last_exposure_clean": true
     },
     "olympic": {
@@ -175,6 +182,13 @@
           "session_pain": 0.0,
           "stiffness_up": false,
           "clean": true
+        },
+        {
+          "date": "2026-12-23",
+          "rung": 1,
+          "session_pain": 0.0,
+          "stiffness_up": false,
+          "clean": true
         }
       ],
       "history": [
@@ -190,9 +204,9 @@
       "eccentric_tempo_until": null,
       "form_check_cleared": null,
       "pending_form_check": null,
-      "last_exposure_date": "2026-12-22",
+      "last_exposure_date": "2026-12-23",
       "last_exposure_clean": true
     }
   },
-  "note": "2026-12-03: overhead held at rung 0 despite 3 clean exposures: the PVC overhead squat screen (2026-11-22) showed limited shoulder flexion / T-spine; hold until the transition-week retest (notes 2026-11-22). 2026-12-23: olympic also held at rung 0 for the same screen/retest although it has enough clean exposures; 12-22 exposures logged as clean because no pain was reported (no check-in). 2026-12-23: overhead and olympic hold set to 2027-01-11, when the PVC overhead squat screen is retested (moved up from the March transition week)"
+  "note": "2026-12-03: overhead held at rung 0 despite 3 clean exposures: the PVC overhead squat screen (2026-11-22) showed limited shoulder flexion / T-spine; hold until the transition-week retest (notes 2026-11-22). 2026-12-23: olympic also held at rung 0 for the same screen/retest although it has enough clean exposures; 12-22 exposures logged as clean because no pain was reported (no check-in). 2026-12-23: overhead and olympic hold set to 2027-01-11, when the PVC overhead squat screen is retested (moved up from the March transition week). 2026-12-24: 12-23 exposures logged: kipping (athlete: felt good) and overhead (no pain reported, no rating). DB bench 12-23 is a rung-0 press, so it does not count toward press rung 1. Kipping stays at rung 1: form check not cleared, re-film 2026-12-28"
 }

@@ -1,7 +1,28 @@
 {
   "date": "2026-12-24",
-  "status": "planned",
-  "readiness": null,
+  "status": "waiting_for_recovery",
+  "readiness": {
+    "date": "2026-12-24",
+    "state": "unknown",
+    "reasons": [
+      "today's Whoop recovery not available yet"
+    ],
+    "recovery_score": null,
+    "hrv": {
+      "mean7_ln": null,
+      "baseline_ln": null,
+      "lower_band": null,
+      "upper_band": null,
+      "below_days": 0
+    },
+    "rhr_delta": null,
+    "joints": {},
+    "joint_flags": [],
+    "sustained_red": false,
+    "data_missing": [
+      "whoop_recovery"
+    ]
+  },
   "weather": null,
   "planned_session_id": "2026-12-24-squat-hyrox",
   "planned_session": {
@@ -475,16 +496,507 @@
     "recovery_note": "",
     "shoe": null
   },
-  "session": null,
-  "changes": [],
-  "recovery_prescription": [],
-  "nutrition": null,
-  "fueling_cue": "",
+  "session": {
+    "id": "2026-12-24-squat-hyrox",
+    "date": "2026-12-24",
+    "start_time": "09:30",
+    "type": "full_body",
+    "title": "Squat + easy Z2 bike",
+    "intent": "Deload-volume squat day (first week back): SSB squat 2x5, hip thrust, then 30 min easy bike. Hyrox intervals return next week.",
+    "location": "gym",
+    "route": null,
+    "expected_minutes": 85,
+    "key": true,
+    "carb_tier": "high",
+    "blocks": [
+      {
+        "kind": "warmup",
+        "title": "Squat prep: easy bike, McGill Big 3, ankles, hips, band walks, paused squat",
+        "items": [
+          {
+            "exercise_id": "bike_erg",
+            "sets": 1,
+            "reps": null,
+            "reps_max": null,
+            "duration_s": 240,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": "Raise: start easy, build to a light sweat (RPE 3-5). Echo bike or any bike if the BikeErg is taken.",
+            "ramp": []
+          },
+          {
+            "exercise_id": "cat_cow",
+            "sets": 1,
+            "reps": 6,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": "PT cat-camel: slow, unloaded, mid-range only",
+            "ramp": []
+          },
+          {
+            "exercise_id": "mcgill_curl_up",
+            "sets": 1,
+            "reps": 5,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": "10 s holds",
+            "ramp": []
+          },
+          {
+            "exercise_id": "side_plank",
+            "sets": 1,
+            "reps": null,
+            "reps_max": null,
+            "duration_s": 20,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": true,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          },
+          {
+            "exercise_id": "bird_dog",
+            "sets": 1,
+            "reps": 6,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": true,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          },
+          {
+            "exercise_id": "ankle_rocker",
+            "sets": 1,
+            "reps": 8,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": true,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          },
+          {
+            "exercise_id": "hip_90_90",
+            "sets": 1,
+            "reps": 6,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": true,
+            "alternating": null,
+            "notes": "active hip rotation both ways; slow on the left (left external rotation is your tightest: GOWOD 2026-01)",
+            "ramp": []
+          },
+          {
+            "exercise_id": "lateral_band_walk",
+            "sets": 1,
+            "reps": 10,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": true,
+            "alternating": null,
+            "notes": "10 steps each way, knees out",
+            "ramp": []
+          },
+          {
+            "exercise_id": "bodyweight_squat",
+            "sets": 1,
+            "reps": 6,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": "bodyweight",
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": "3 s pause at the bottom, heels down, spine neutral",
+            "ramp": []
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "power",
+        "title": "Neural primer",
+        "items": [
+          {
+            "exercise_id": "med_ball_scoop_toss",
+            "sets": 3,
+            "reps": 3,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 60,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          },
+          {
+            "exercise_id": "med_ball_scoop_toss",
+            "sets": 2,
+            "reps": 3,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 120,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": []
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "skill",
+        "title": "Olympic positions (fresh, <= 70%)",
+        "items": [
+          {
+            "exercise_id": "snatch_positions_pvc",
+            "sets": 4,
+            "reps": 3,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 4.0,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 90,
+            "per_side": false,
+            "alternating": null,
+            "notes": "positions first; stop when mechanics degrade",
+            "ramp": []
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "strength",
+        "title": "",
+        "items": [
+          {
+            "exercise_id": "ssb_squat",
+            "sets": 2,
+            "reps": 5,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 2.0,
+            "load_kg": 109.1,
+            "load_lb": 240.5,
+            "load_note": "240.5 lb",
+            "tempo": null,
+            "rest_s": 180,
+            "per_side": false,
+            "alternating": null,
+            "notes": "First free SSB squat (no box) and first squat since 12-05. The load is estimated from your box squat: if the last warm-up single feels slow or your back rounds, go lighter. Stop each set at 2 RIR.",
+            "ramp": [
+              {
+                "reps": 5,
+                "load_kg": 53.5,
+                "load_lb": 118.0,
+                "pct": null
+              },
+              {
+                "reps": 3,
+                "load_kg": 76.2,
+                "load_lb": 168.0,
+                "pct": null
+              },
+              {
+                "reps": 1,
+                "load_kg": 94.3,
+                "load_lb": 208.0,
+                "pct": null
+              }
+            ]
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "hypertrophy",
+        "title": "",
+        "items": [
+          {
+            "exercise_id": "hip_thrust",
+            "sets": 2,
+            "reps": 10,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 2.0,
+            "load_kg": 93.0,
+            "load_lb": 205.0,
+            "load_note": "start at last used (205 lb), adjust to 2 RIR",
+            "tempo": null,
+            "rest_s": 90,
+            "per_side": false,
+            "alternating": null,
+            "notes": null,
+            "ramp": [
+              {
+                "reps": 5,
+                "load_kg": 47.6,
+                "load_lb": 105.0,
+                "pct": null
+              },
+              {
+                "reps": 3,
+                "load_kg": 70.3,
+                "load_lb": 155.0,
+                "pct": null
+              }
+            ]
+          },
+          {
+            "exercise_id": "half_kneeling_landmine_press",
+            "sets": 2,
+            "reps": 8,
+            "reps_max": null,
+            "duration_s": null,
+            "distance_m": null,
+            "calories": null,
+            "rir": 3.0,
+            "load_kg": 18.1,
+            "load_lb": 40.0,
+            "load_note": "40 lb on the sleeve",
+            "tempo": null,
+            "rest_s": 90,
+            "per_side": false,
+            "alternating": null,
+            "notes": "overhead ladder exposure: smooth, ribs down, pain-free range",
+            "ramp": [
+              {
+                "reps": 5,
+                "load_kg": 9.1,
+                "load_lb": 20.0,
+                "pct": null
+              },
+              {
+                "reps": 3,
+                "load_kg": 13.6,
+                "load_lb": 30.0,
+                "pct": null
+              }
+            ]
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "run",
+        "title": "Easy Z2 bike",
+        "items": [],
+        "run": [
+          {
+            "label": "Easy Z2 bike",
+            "zone": "Z2",
+            "duration_min": 30.0,
+            "distance_mi": null,
+            "reps": 1,
+            "recovery_min": null,
+            "modality": "bike",
+            "terrain": "flat",
+            "pace_s_per_mi": null,
+            "hr_bpm": [
+              138,
+              152
+            ]
+          }
+        ],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      },
+      {
+        "kind": "cooldown",
+        "title": "5-8 min easy walk/jog/bike to HR < ~110, then slow breathing",
+        "items": [
+          {
+            "exercise_id": "easy_cooldown",
+            "sets": 1,
+            "reps": null,
+            "reps_max": null,
+            "duration_s": 360,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": "keep moving easily until HR is under ~110 (5-8 min), don't sit or lie down straight away",
+            "ramp": []
+          },
+          {
+            "exercise_id": "child_pose_breathing",
+            "sets": 1,
+            "reps": null,
+            "reps_max": null,
+            "duration_s": 60,
+            "distance_m": null,
+            "calories": null,
+            "rir": null,
+            "load_kg": null,
+            "load_lb": null,
+            "load_note": null,
+            "tempo": null,
+            "rest_s": 15,
+            "per_side": false,
+            "alternating": null,
+            "notes": "slow nasal breathing, long exhales",
+            "ramp": []
+          }
+        ],
+        "run": [],
+        "metcon": null,
+        "test_id": null,
+        "notes": ""
+      }
+    ],
+    "tests": [],
+    "recovery_note": "",
+    "shoe": null
+  },
+  "changes": [
+    {
+      "what": "SSB squat: note added to go lighter if the last warm-up feels slow; sets, reps and load as planned",
+      "why": "first time without the box and first squat in 19 days (illness); the load is estimated from the box squat",
+      "kind": "small"
+    }
+  ],
+  "recovery_prescription": [
+    "'Evening mobility (coach)' routine in Hevy (~10 min, hips/hamstrings/calves; Hyperice heat first if the back or shoulder is tight) + magnesium bisglycinate at night"
+  ],
+  "nutrition": {
+    "date": "2026-12-24",
+    "carb_tier": "high",
+    "kcal": 3380,
+    "protein_g": 182,
+    "fat_g": 72,
+    "carbs_g": 500,
+    "scaled": false,
+    "peri_workout": "Pre: 30-60 g carbs + sodium (LMNT) 60-90 min out; beet juice + matcha; during: 45-60 g carbs/h + sodium (session > 75 min); after: 40 g protein + carbs within 2 h.",
+    "note": "weekly target (chat: MacroFactor maintenance, 209 g protein / 94 g fat / 288 g carbs per day (2834 kcal))"
+  },
+  "fueling_cue": "Pre: 30-60 g carbs + sodium (LMNT) 60-90 min out; beet juice + matcha; during: 45-60 g carbs/h + sodium (session > 75 min); after: 40 g protein + carbs within 2 h.",
   "gear_alerts": [],
   "pushed": null,
   "handoffs": [],
   "approvals_pending": [],
-  "stale_sources": [],
+  "stale_sources": [
+    "whoop: today's recovery not available yet",
+    "weight: no weigh-in in the last 10 days"
+  ],
   "generated_by": "claude",
-  "notification": ""
+  "notification": "WAITING: Whoop recovery isn't in yet. Train the plan as written and tell me when it's in.\nToday: Squat + easy Zone 2 bike, deload volume (~85 min, gym). Safety squat bar 2x5 @ 2 RIR.\nChanged: note added to the squat. It's your first time without the box and first squat since 12-05, so go lighter if the last warm-up feels slow.\nFuel: carbs + sodium 60-90 min before, carbs + sodium during, protein + carbs within 2 h after.\nTonight: evening mobility (hips/hamstrings/calves), magnesium.\nPlease: log a weigh-in, and tell me the squat RIR and any pain. Christmas Fri-Sun is rest."
 }
