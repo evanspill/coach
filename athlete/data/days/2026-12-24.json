@@ -1,11 +1,11 @@
 {
   "date": "2026-12-24",
-  "status": "waiting_for_recovery",
+  "status": "complete",
   "readiness": {
     "date": "2026-12-24",
-    "state": "unknown",
+    "state": "yellow",
     "reasons": [
-      "today's Whoop recovery not available yet"
+      "recovery under 67 with HRV trend below band"
     ],
     "recovery_score": null,
     "hrv": {
@@ -19,9 +19,7 @@
     "joints": {},
     "joint_flags": [],
     "sustained_red": false,
-    "data_missing": [
-      "whoop_recovery"
-    ]
+    "data_missing": []
   },
   "weather": null,
   "planned_session_id": "2026-12-24-squat-hyrox",
@@ -712,25 +710,6 @@
             "alternating": null,
             "notes": null,
             "ramp": []
-          },
-          {
-            "exercise_id": "med_ball_scoop_toss",
-            "sets": 2,
-            "reps": 3,
-            "reps_max": null,
-            "duration_s": null,
-            "distance_m": null,
-            "calories": null,
-            "rir": null,
-            "load_kg": null,
-            "load_lb": null,
-            "load_note": null,
-            "tempo": null,
-            "rest_s": 120,
-            "per_side": false,
-            "alternating": null,
-            "notes": null,
-            "ramp": []
           }
         ],
         "run": [],
@@ -972,6 +951,16 @@
       "what": "SSB squat: note added to go lighter if the last warm-up feels slow; sets, reps and load as planned",
       "why": "first time without the box and first squat in 19 days (illness); the load is estimated from the box squat",
       "kind": "small"
+    },
+    {
+      "what": "Med ball scoop toss: one entry, 3x3 (was 3x3 plus a second 2x3)",
+      "why": "duplicate: the deload swap replaced box jumps with the toss the primer already had; deload volume needs only one",
+      "kind": "small"
+    },
+    {
+      "what": "None for Yellow: 2x5 squat and easy Zone 2 bike stay as planned",
+      "why": "the HRV trend dipped below its band; the session has no metcon or threshold work to swap out",
+      "kind": "small"
     }
   ],
   "recovery_prescription": [
@@ -994,9 +983,8 @@
   "handoffs": [],
   "approvals_pending": [],
   "stale_sources": [
-    "whoop: today's recovery not available yet",
     "weight: no weigh-in in the last 10 days"
   ],
   "generated_by": "claude",
-  "notification": "WAITING: Whoop recovery isn't in yet. Train the plan as written and tell me when it's in.\nToday: Squat + easy Zone 2 bike, deload volume (~85 min, gym). Safety squat bar 2x5 @ 2 RIR.\nChanged: note added to the squat. It's your first time without the box and first squat since 12-05, so go lighter if the last warm-up feels slow.\nFuel: carbs + sodium 60-90 min before, carbs + sodium during, protein + carbs within 2 h after.\nTonight: evening mobility (hips/hamstrings/calves), magnesium.\nPlease: log a weigh-in, and tell me the squat RIR and any pain. Christmas Fri-Sun is rest."
+  "notification": "YELLOW: HRV trend just below its normal band.\nToday: Squat + easy Zone 2 bike, deload volume (~85 min, gym). Safety squat bar 2x5 @ 2 RIR.\nChanged: one med ball scoop toss entry, 3x3 (the second was a duplicate). Nothing else: no hard conditioning to swap out.\nFuel: carbs + sodium 60-90 min before, carbs + sodium during, protein + carbs within 2 h after.\nTonight: evening mobility (hips/hamstrings/calves), magnesium.\nPlease: log a weigh-in, and tell me the squat RIR and any pain."
 }
