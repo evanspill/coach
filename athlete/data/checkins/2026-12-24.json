@@ -1,6 +1,9 @@
 {
   "date": "2026-12-24",
-  "joints": {},
+  "joints": {
+    "back": 1,
+    "shoulders": 1
+  },
   "sleep_quality": null,
   "fatigue": null,
   "stress": null,
@@ -11,9 +14,13 @@
   "session_minutes": null,
   "enjoyment": null,
   "bar_speed_mps": null,
-  "session_pain": {},
+  "session_pain": {
+    "squat": 0.0,
+    "overhead": 0.0,
+    "olympic": 0.0
+  },
   "stiffness_up": [],
   "sleep_note": null,
-  "notes": "SSB squat 2x5 at 228 lb (240.5 planned): pretty hard, 1-2 reps left at most (athlete). 30 min Z2 bike done but not checked off in Hevy. Back/shoulder pain asked, not answered yet.",
+  "notes": "SSB squat 2x5 at 228 lb (240.5 planned): pretty hard, 1-2 reps left at most (athlete). 30 min Z2 bike done but not checked off in Hevy. No pain (athlete, in reply to a 0-10 back/shoulder question).",
   "source": "chat"
 }
