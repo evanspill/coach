@@ -1,7 +1,31 @@
 {
   "date": "2026-12-25",
-  "status": "planned",
-  "readiness": null,
+  "status": "waiting_for_recovery",
+  "readiness": {
+    "date": "2026-12-25",
+    "state": "unknown",
+    "reasons": [
+      "today's Whoop recovery not available yet"
+    ],
+    "recovery_score": null,
+    "hrv": {
+      "mean7_ln": null,
+      "baseline_ln": null,
+      "lower_band": null,
+      "upper_band": null,
+      "below_days": 0
+    },
+    "rhr_delta": null,
+    "joints": {
+      "back": 1,
+      "shoulders": 1
+    },
+    "joint_flags": [],
+    "sustained_red": false,
+    "data_missing": [
+      "whoop_recovery"
+    ]
+  },
   "weather": null,
   "planned_session_id": "2026-12-25-rest",
   "planned_session": {
@@ -21,16 +45,53 @@
     "recovery_note": "",
     "shoe": null
   },
-  "session": null,
-  "changes": [],
-  "recovery_prescription": [],
-  "nutrition": null,
-  "fueling_cue": "",
+  "session": {
+    "id": "2026-12-25-rest",
+    "date": "2026-12-25",
+    "start_time": "09:30",
+    "type": "rest",
+    "title": "Rest (Christmas)",
+    "intent": "Christmas holiday weekend: no training (athlete). Walks with family are welcome.",
+    "location": "gym",
+    "route": null,
+    "expected_minutes": 0,
+    "key": false,
+    "carb_tier": "low",
+    "blocks": [],
+    "tests": [],
+    "recovery_note": "",
+    "shoe": null
+  },
+  "changes": [
+    {
+      "what": "None: rest as planned",
+      "why": "Christmas rest day; recovery does not change a rest day",
+      "kind": "small"
+    }
+  ],
+  "recovery_prescription": [
+    "'Evening mobility (coach)' routine in Hevy (~10 min, 4-5 nights a week; Hyperice heat first if the back or shoulder is tight) + magnesium bisglycinate at night"
+  ],
+  "nutrition": {
+    "date": "2026-12-25",
+    "carb_tier": "low",
+    "kcal": 2470,
+    "protein_g": 182,
+    "fat_g": 72,
+    "carbs_g": 273,
+    "scaled": false,
+    "peri_workout": "Rest day: protein spread over 4 meals; magnesium tonight.",
+    "note": "weekly target (chat: MacroFactor maintenance, 209 g protein / 94 g fat / 288 g carbs per day (2834 kcal))"
+  },
+  "fueling_cue": "Rest day: protein spread over 4 meals; magnesium tonight.",
   "gear_alerts": [],
   "pushed": null,
   "handoffs": [],
   "approvals_pending": [],
-  "stale_sources": [],
+  "stale_sources": [
+    "whoop: today's recovery not available yet",
+    "weight: no weigh-in in the last 10 days"
+  ],
   "generated_by": "claude",
-  "notification": ""
+  "notification": "PENDING: Whoop recovery isn't in yet, and it doesn't change today.\nToday: Rest (Christmas). A walk with family is a bonus, not a session.\nFuel: protein spread over 4 meals.\nTonight: evening mobility (~10 min), magnesium.\nNext: rest through Mon (travel); training resumes Tue 12-29. Next week's plan comes Sunday for your OK."
 }
